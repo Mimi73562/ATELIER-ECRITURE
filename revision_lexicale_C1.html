@@ -70,6 +70,7 @@ select{min-height:44px;border:1px solid var(--line);border-radius:12px;backgroun
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cons{color:#9fb0ff}}
 .phr{font:600 clamp(21px,2.6vw,28px)/1.35 Fraunces,Georgia,serif;margin:0 0 26px}
 .phr b{background:linear-gradient(transparent 60%,var(--ac) 60%);color:inherit;padding:0 2px}
+.phr .gap.sm{min-width:2.6em}
 .phr .gap{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--co);color:var(--co)}
 .opts{display:grid;gap:10px}
 .opt{display:flex;gap:14px;align-items:center;text-align:left;border:1.5px solid var(--line);background:transparent;border-radius:14px;padding:12px 16px;min-height:54px;font-size:17px}
@@ -1425,7 +1426,7 @@ sesquicentenaire|sesqui-|cent cinquantième anniversaire|La ville a fêté le [s
 bicentenaire|bi-|deux centième anniversaire|En 1989, la France célébrait le [bicentenaire] de la Révolution.
 synchronisme|syn-|coïncidence de faits dans le temps|Le parfait [synchronisme] des danseurs a ébloui le public.
 anachronisme|ana-|erreur qui place un fait hors de son époque|Une montre au poignet d'un légionnaire romain : quel [anachronisme] !
-juxtaposer|juxta-|placer côte à côte, sans lien|Dans ce poème, l'auteur se contente de [juxtaposer] des images sans les relier.
+juxtaposer|juxta-|placer côte à côte, sans lien|Sans conjonction de coordination, on peut [juxtaposer] deux propositions en les séparant par une virgule.
 transposer|trans-|faire passer dans un autre domaine|Le cinéaste a choisi de [transposer] l'intrigue du roman dans le Paris d'aujourd'hui.
 superposer|super-|placer l'un au-dessus de l'autre|Pour gagner de la place, on peut [superposer] les deux lits.
 vice-roi|vice-|gouverneur qui tient la place du roi|Le [vice-roi] des Indes gouvernait au nom de la Couronne britannique.
@@ -1753,9 +1754,9 @@ verbiage|-age|abondance de paroles creuses|Derrière ce [verbiage], il n'y a auc
 babillage|-age|bavardage léger et enfantin|Le [babillage] du bébé amuse ses parents.
 criailler|-ailler|crier sans cesse pour des riens|Les mouettes ne cessent de [criailler] au-dessus du port.
 toussoter|-oter|tousser légèrement et souvent|Gêné, l'orateur se mit à [toussoter] avant de répondre.
-vivoter|-oter|vivre petitement, avec peine|Depuis la crise, ce petit commerce [vivote].
-sautiller|-iller|faire de petits sauts répétés|Le moineau [sautillait] sur le rebord de la fenêtre.
-mordiller|-iller|mordre légèrement et souvent|Le chiot [mordille] tout ce qu'il trouve.
+vivoter|-oter|vivre petitement, avec peine|Depuis la crise, ce petit commerce ne fait que [vivoter].
+sautiller|-iller|faire de petits sauts répétés|Le moineau ne cessait de [sautiller] sur le rebord de la fenêtre.
+mordiller|-iller|mordre légèrement et souvent|Le chiot passe son temps à [mordiller] tout ce qu'il trouve.
 écrivailler|-ailler|écrire beaucoup et mal|Il passe ses nuits à [écrivailler] des romans que personne ne lit.`};
 
 </script>
@@ -1773,7 +1774,12 @@ const NAT={N:'nom',V:'verbe',A:'adjectif',D:'adverbe'};
 const ITEMS=[];
 for(const [f,txt] of Object.entries(window.SYN_RAW||{}))for(const l of txt.trim().split('\n')){const [w,r,t,n,p]=l.split('|');ITEMS.push({id:'S:'+w+'>'+r,m:t==='s'?'syn':'ant',w,r,n,p,f:'Fiche '+f})}
 for(const [f,txt] of Object.entries(window.EXPR_RAW||{}))for(const l of txt.trim().split('\n')){const [e,p,d,lit]=l.split('|');ITEMS.push({id:'E:'+e,m:'exp',w:e,r:d,lit,p,f:'Série du '+f})}
-for(const [f,txt] of Object.entries(window.AFF_RAW||{}))for(const l of txt.trim().split('\n')){const [w,a,d,p]=l.split('|');const r=(p.match(/\[([^\]]+)\]/)||[,w])[1];ITEMS.push({id:'A:'+w,m:'aff',w,r,a,d,n:f,p,f:f==='P'?'Préfixes':'Suffixes'})}
+const dk=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function cut(form,lab,n){const f=dk(form);
+ if(n==='P'){const c=lab.split(' ')[0].replace(/-/g,'');const al=[c.replace(/[()]/g,''),c.replace(/\(.*?\)/g,'')].map(dk).sort((a,b)=>b.length-a.length);for(const x of al)for(let k=x.length;k>0;k--)if(f.startsWith(x.slice(0,k)))return {pre:'',b:form.slice(0,k),post:form.slice(k)}}
+ else{const x=dk(lab.replace(/-/g,''));for(let k=x.length;k>1;k--){const i=f.lastIndexOf(x.slice(0,k));if(i>0)return {pre:form.slice(0,i),b:form.slice(i,i+k),post:form.slice(i+k)}}}
+ return {pre:'',b:form,post:''}}
+for(const [f,txt] of Object.entries(window.AFF_RAW||{}))for(const l of txt.trim().split('\n')){const [w,a,d,p]=l.split('|');const fm=(p.match(/\[([^\]]+)\]/)||[,w])[1];const s=cut(fm,a,f);ITEMS.push({id:'A:'+w,m:'aff',w,r:s.b,fm,pre:s.pre,post:s.post,a,d,n:f,p,f:f==='P'?'Préfixes':'Suffixes'})}
 for(const [f,txt] of Object.entries(window.FAM_RAW||{}))for(const l of txt.trim().split('\n')){const [b,r,p]=l.split('|');ITEMS.push({id:'F:'+b+'>'+r,m:'fam',w:b,r,p,f:'Série du '+f})}
 const REL={},OPP={},SYNM={};
 const add=(o,a,b)=>{(o[a]=o[a]||new Set).add(b);(o[b]=o[b]||new Set).add(a)};
@@ -1821,7 +1827,7 @@ function score(){$('#sc').innerHTML=`${S.ok}<small> / ${S.done}</small>`}
 function errs(){$('#errs').innerHTML=S.errs.length?S.errs.map(e=>`<li><b>${esc(e.w)}</b> → ${esc(e.r)}</li>`).join(''):'<li class="small">Aucune erreur pour l\'instant.</li>'}
 
 function distr(it){
- if(it.m==='aff'){const tail=w=>w.slice(-5);const same=ITEMS.filter(x=>x.m==='aff'&&x.id!==it.id&&(it.n==='P'?tail(x.w)===tail(it.w):x.a===it.a));const rest=shuf(ITEMS.filter(x=>x.m==='aff'&&x.n===it.n&&x.id!==it.id&&!same.includes(x)));return [it.w,...[...shuf(same),...rest].slice(0,3).map(x=>x.w)]}
+ if(it.m==='aff'){const pool=ITEMS.filter(x=>x.m==='aff'&&x.n===it.n&&dk(x.r)!==dk(it.r));const mate=pool.filter(x=>it.n==='P'?dk(x.post)===dk(it.post):false);const out=[];for(const x of [...shuf(mate),...shuf(pool)]){if(out.length>=3)break;if(!out.some(o=>dk(o)===dk(x.r)))out.push(x.r)}return [it.r,...out]}
  if(it.m==='exp'){const o=shuf(ITEMS.filter(x=>x.m==='exp'&&x.id!==it.id)).slice(0,2).map(x=>x.r);return [it.r,it.lit,...o]}
  const ban=new Set([it.w,it.r,...(REL[it.w]||[]),...(REL[it.r]||[])]);
  for(const x of [...ban])for(const y of (REL[x]||[]))ban.add(y);
@@ -1837,7 +1843,7 @@ function distr(it){
 function cons(it){
  if(it.m==='syn')return 'Trouvez le synonyme du mot en gras, dans le sens qu\'il prend ici.';
  if(it.m==='ant')return 'Trouvez l\'antonyme du mot en gras, dans le sens qu\'il prend ici.';
- if(it.m==='aff')return S.cm==='qcm'?'Choisissez le mot qui complète la phrase (forme du dictionnaire).':S.cm==='car'?'Quel mot complète la phrase ?':`Complétez avec le mot formé sur le ${it.n==='P'?'préfixe':'suffixe'} ${it.a}, à la forme qui convient (accords, conjugaison).`;
+ if(it.m==='aff'){const t=it.n==='P'?'préfixe':'suffixe';return S.cm==='qcm'?`Choisissez le ${t} qui complète le mot.`:S.cm==='car'?`Quel ${t} complète le mot ?`:`Complétez le mot avec le ${t} qui convient.`}
  if(it.m==='fam')return `Complétez avec un mot de la famille de « ${it.w.toLowerCase()} », à la forme qui convient.`;
  return S.mode==='sai'?'Quelle expression correspond à ce sens ?':'Choisissez le sens de l\'expression en gras.';
 }
@@ -1850,9 +1856,9 @@ function show(){
  if(mode==='qcm'&&it.m==='fam')mode='sai';
  S.cm=mode;
  let h=head()+`<p class="cons">${esc(cons(it))}</p>`;
- const phr=it.m==='aff'?esc(it.p).replace(/\[[^\]]+\]/,'<span class="gap">&nbsp;</span>'):it.m==='fam'?esc(it.p).replace('___','<span class="gap">&nbsp;</span>')+` <span class="small">(${esc(it.w)})</span>`:em(it.p);
+ const phr=it.m==='aff'?esc(it.p).replace(/\[[^\]]+\]/,()=>`${esc(it.pre)}<span class="gap sm">&nbsp;</span>${esc(it.post)}`):it.m==='fam'?esc(it.p).replace('___','<span class="gap">&nbsp;</span>')+` <span class="small">(${esc(it.w)})</span>`:em(it.p);
  if(mode==='car'){
-  h+=`<p class="phr">${it.m==='exp'?em(it.p):phr}</p>${it.m==='aff'?`<p class="hint">${it.n==='P'?'Préfixe':'Suffixe'} : <code>${esc(it.a)}</code> · sens : ${esc(it.d)}</p>`:''}<button class="flip" id="fl"><span class="small">Touchez pour retourner la carte</span></button><div class="next" id="cn" style="display:none"><button class="go" data-k="1">Je savais</button><button class="btn2" data-k="0">À revoir</button></div>`;
+  h+=`<p class="phr">${it.m==='exp'?em(it.p):phr}</p>${it.m==='aff'?`<p class="hint">Sens du mot : ${esc(it.d)}</p>`:''}<button class="flip" id="fl"><span class="small">Touchez pour retourner la carte</span></button><div class="next" id="cn" style="display:none"><button class="go" data-k="1">Je savais</button><button class="btn2" data-k="0">À revoir</button></div>`;
  }else if(mode==='sai'&&it.m==='exp'){
   const opts=shuf([it.w,...shuf(ITEMS.filter(x=>x.m==='exp'&&x.id!==it.id)).slice(0,3).map(x=>x.w)]);S.opts=opts;S.good=it.w;
   h+=`<p class="phr">« ${esc(it.r)} »</p><div class="opts">${opts.map((o,k)=>`<button class="opt" data-o="${k}"><kbd>${'ABCD'[k]}</kbd><span>${esc(o)}</span></button>`).join('')}</div>`;
@@ -1860,10 +1866,10 @@ function show(){
   const r=it.r;const len=r.replace(/[^\p{L}]/gu,'').length;
   const pre=r.match(/^(s'|se )/)?r.match(/^(s'|se )/)[0]:'';
   const first=r.slice(pre.length,pre.length+1);
-  h+=`<p class="phr">${phr}</p><div class="hint">${it.m==='aff'?`${it.n==='P'?'Préfixe':'Suffixe'} : <code>${esc(it.a)}</code> · sens : ${esc(it.d)} · `:`Commence par <code>${esc(pre+first)}…</code> · `}${len} lettres${it.m!=='fam'&&it.m!=='aff'?' · forme du dictionnaire':''}</div><form class="inrow" id="fm"><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Votre réponse"><button class="go">Valider</button></form>`;
+  h+=`<p class="phr">${phr}</p><div class="hint">${it.m==='aff'?`Sens du mot : ${esc(it.d)} · `:`Commence par <code>${esc(pre+first)}…</code> · `}${len} lettres${it.m!=='fam'&&it.m!=='aff'?' · forme du dictionnaire':''}</div><form class="inrow" id="fm"><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Votre réponse"><button class="go">Valider</button></form>`;
  }else{
-  const opts=shuf(distr(it));S.opts=opts;S.good=it.m==='aff'?it.w:it.r;
-  h+=`<p class="phr">${it.m==='exp'?em(it.p):phr}</p><div class="opts">${opts.map((o,k)=>`<button class="opt" data-o="${k}"><kbd>${'ABCD'[k]}</kbd><span>${esc(o)}</span></button>`).join('')}</div>`;
+  const opts=shuf(distr(it));S.opts=opts;S.good=it.r;
+  h+=`<p class="phr">${it.m==='exp'?em(it.p):phr}</p><div class="opts">${opts.map((o,k)=>`<button class="opt" data-o="${k}"><kbd>${'ABCD'[k]}</kbd><span>${esc(it.m==='aff'?(it.n==='P'?o+'-':'-'+o):o)}</span></button>`).join('')}</div>`;
  }
  h+=`<div class="fb" id="fb"></div>`;
  $('#card').innerHTML=h;
@@ -1872,7 +1878,7 @@ function show(){
 function explain(it){
  if(it.m==='exp')return `<b>${esc(it.w)}</b> : ${esc(it.r)}.<br><span class="small">Piège à éviter (sens littéral) : ${esc(it.lit)}.</span>`;
  if(it.m==='fam')return `${esc(it.w)} → <b>${esc(it.r)}</b>`;
- if(it.m==='aff')return `${esc(it.p).replace(/\[([^\]]+)\]/,'<b>$1</b>')}<br><span class="small">${esc(it.w)} (${it.n==='P'?'préfixe':'suffixe'} ${esc(it.a)}) : ${esc(it.d)}.</span>`;
+ if(it.m==='aff')return `${esc(it.p).replace(/\[[^\]]+\]/,()=>esc(it.pre)+'<b><u>'+esc(it.r)+'</u></b>'+esc(it.post))}<br><span class="small">${esc(it.w)} — ${it.n==='P'?'préfixe':'suffixe'} ${esc(it.a)} : ${esc(it.d)}.</span>`;
  const other=[...((it.m==='syn'?SYNM:OPP)[it.w]||[])].filter(x=>x!==it.r);
  return `<b>${esc(it.w)}</b> ${it.m==='syn'?'≈':'≠'} <b>${esc(it.r)}</b>${other.length?` <span class="small">(aussi : ${esc(other.join(', '))})</span>`:''}`;
 }
@@ -1890,7 +1896,7 @@ function pick(k){
  mark(ok);
 }
 function submit(){
- if(S.ans)return;const v=norm($('#in').value);if(!v)return;
+ if(S.ans)return;let v=norm($('#in').value);if(S.cur.m==='aff')v=v.replace(/-/g,'');if(!v)return;
  const g=norm(S.cur.r);
  if(v===g)return mark(true);
  if(deacc(v)===deacc(g))return mark(false,'Presque : attention aux accents.');
@@ -1914,7 +1920,7 @@ $('#card').addEventListener('click',e=>{
  if(e.target.closest('#again'))return start();
  if(e.target.closest('#redo'))return start(true);
  const fl=e.target.closest('#fl');
- if(fl&&!S.flip){S.flip=true;const it=S.cur;fl.innerHTML=it.m==='aff'?`<div><div class="big">${esc(it.r)}</div><p class="small">${esc(it.w)}</p></div>`:it.m==='exp'?`<div><div class="big">${esc(it.r)}</div><p class="small">Piège littéral : ${esc(it.lit)}</p></div>`:`<div><div class="big">${esc(it.r)}</div><p class="small">${it.m==='syn'?'synonyme':it.m==='ant'?'antonyme':'famille de « '+esc(it.w.toLowerCase())+' »'}</p></div>`;$('#cn').style.display='flex';return}
+ if(fl&&!S.flip){S.flip=true;const it=S.cur;fl.innerHTML=it.m==='aff'?`<div><div class="big">${esc(it.n==='P'?it.r+'-':'-'+it.r)}</div><p class="small">${esc(it.pre)}<b>${esc(it.r)}</b>${esc(it.post)}</p></div>`:it.m==='exp'?`<div><div class="big">${esc(it.r)}</div><p class="small">Piège littéral : ${esc(it.lit)}</p></div>`:`<div><div class="big">${esc(it.r)}</div><p class="small">${it.m==='syn'?'synonyme':it.m==='ant'?'antonyme':'famille de « '+esc(it.w.toLowerCase())+' »'}</p></div>`;$('#cn').style.display='flex';return}
  const c=e.target.closest('#cn button');if(c&&!S.ans){S.ans=true;const ok=c.dataset.k==='1';S.done++;if(ok){S.ok++;BOX[S.cur.id]=Math.min(5,bx(S.cur.id)+1)}else{BOX[S.cur.id]=1;S.errs.unshift({w:S.cur.w,r:S.cur.r})}save();score();errs();kpis();S.i++;show()}
 });
 $('#card').addEventListener('submit',e=>{e.preventDefault();submit()});
