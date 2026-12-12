@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révision lexicale C1</title>
+<meta name="claude:search" content="Plateforme de révision du lexique français niveau C1 : synonymes et antonymes en contexte, mots de la même famille et expressions imagées. On choisit l'un des quatre modules et on s'entraîne en QCM, en saisie avec initiale imposée ou avec des cartes, avec un suivi de mémorisation par boîtes . Bandeau bleu cobalt, carte d'exercice blanche au centre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1018);--ink:light-dark(#111318,#eef0f6);--mut:light-dark(#5b6070,#a4a9b8);--line:light-dark(#e3e5ec,#262a38);--card:light-dark(#ffffff,#161a26);--co:light-dark(#1f3fd1,#2a49d8);--co2:light-dark(#e9edff,#1a2140);--ac:#ffcf33;--ok:light-dark(#0b7a43,#3ddc8a);--ko:light-dark(#c62828,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{background:var(--co);color:#fff;padding-bottom:0}
+#top h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+#top p{margin:10px 0 0;max-width:62ch;color:#dfe5ff}
+.hd{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+.kpis{display:flex;gap:28px;flex-wrap:wrap}
+.kpi b{display:block;font:800 34px/1 Fraunces,Georgia,serif}
+.kpi span{font-size:13px;color:#dfe5ff}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:28px}
+@media(max-width:620px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tabs button{border:0;background:rgba(255,255,255,.12);color:#fff;padding:14px 16px;min-height:64px;border-radius:14px 14px 0 0;font-weight:700;font-size:17px;text-align:left}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tabs small{display:block;font-weight:500;font-size:13px;opacity:.75}
+</style>
+<header id="top" class="band">
+ <div class="wrap">
+  <div class="hd">
+   <div>
+    <h1>Révision lexicale C1</h1>
+    <p>Toutes les fiches de la banque : synonymes et antonymes en contexte, mots de la même famille, expressions imagées. Chaque réponse fait monter ou redescendre le mot dans sa boîte de mémorisation.</p>
+   </div>
+   <div class="kpis" id="kpis"></div>
+  </div>
+  <div class="tabs" role="tablist" id="mods"></div>
+ </div>
+</header>
+
+<style>
+#play{padding-top:24px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--card)}
+.seg button{border:0;background:transparent;padding:8px 14px;min-height:40px;border-radius:9px;font-weight:600;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--co);color:#fff}
+select{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;font-size:16px}
+.go{border:0;background:var(--ink);color:var(--bg);border-radius:12px;padding:0 20px;min-height:44px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3.4vw,40px);box-shadow:0 10px 30px -18px rgba(20,30,90,.35)}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--mut);font-size:14px;flex-wrap:wrap}
+.prog{height:6px;background:var(--co2);border-radius:9px;margin:12px 0 26px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--co);transition:width .3s}
+.cons{font-weight:600;color:var(--co);margin:0 0 10px;font-size:15px}
+:root[data-theme=dark] .cons{color:#9fb0ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cons{color:#9fb0ff}}
+.phr{font:600 clamp(21px,2.6vw,28px)/1.35 Fraunces,Georgia,serif;margin:0 0 26px}
+.phr b{background:linear-gradient(transparent 60%,var(--ac) 60%);color:inherit;padding:0 2px}
+.phr .gap{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--co);color:var(--co)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;border:1.5px solid var(--line);background:transparent;border-radius:14px;padding:12px 16px;min-height:54px;font-size:17px}
+.opt:hover{border-color:var(--co)}
+.opt kbd{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--co2);font:700 14px Inter,sans-serif}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.opt.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 10%,transparent)}
+.hint{font-size:15px;color:var(--mut);margin-bottom:10px}
+.hint code{font:700 18px/1 ui-monospace,Menlo,monospace;color:var(--ink);letter-spacing:.18em}
+.inrow{display:flex;gap:10px;flex-wrap:wrap}
+.inrow input{flex:1 1 220px;min-height:52px;border:1.5px solid var(--line);border-radius:14px;padding:0 16px;font-size:18px;background:transparent}
+.fb{margin-top:20px;padding:16px 18px;border-radius:14px;background:var(--co2);display:none}
+.fb.on{display:block}
+.fb strong{display:block;font-size:17px;margin-bottom:4px}
+.fb .y{color:var(--ok)}.fb .n{color:var(--ko)}
+.next{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.flip{min-height:200px;display:grid;place-items:center;text-align:center;border:1.5px dashed var(--line);border-radius:16px;padding:20px;cursor:pointer;background:transparent;width:100%}
+.flip .big{font:800 clamp(26px,3vw,34px)/1.1 Fraunces,Georgia,serif;color:var(--co)}
+:root[data-theme=dark] .flip .big{color:#9fb0ff}
+.end h2{font-size:clamp(30px,4vw,44px)}
+.end ul{padding-left:18px}
+.btn2{border:1.5px solid var(--line);background:transparent;border-radius:12px;padding:0 18px;min-height:44px;font-weight:600}
+aside h3{font-size:20px;margin-bottom:12px}
+.box{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card);margin-bottom:16px}
+.score{font:800 48px/1 Fraunces,Georgia,serif}
+.score small{font:500 15px Inter,sans-serif;color:var(--mut)}
+.lb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:14px}
+.lb .t{height:10px;background:var(--co2);border-radius:6px;overflow:hidden}
+.lb .t i{display:block;height:100%;background:var(--co)}
+.errs{font-size:14px;margin:0;padding:0;list-style:none;max-height:260px;overflow:auto}
+.errs li{padding:6px 0;border-top:1px solid var(--line)}
+.small{font-size:13px;color:var(--mut)}
+</style>
+<main id="play" class="band">
+ <div class="wrap grid">
+  <section>
+   <div class="bar">
+    <div class="seg" id="modes" aria-label="Mode"></div>
+        <select id="nat" aria-label="Nature"></select>
+    <select id="len" aria-label="Nombre de questions"><option value="10">10 questions</option><option value="20" selected>20 questions</option><option value="40">40 questions</option></select>
+    <button class="go" id="start">Nouvelle session</button>
+   </div>
+   <div class="card" id="card"></div>
+  </section>
+  <aside>
+   <div class="box"><h3>Session</h3><div class="score" id="sc">0<small> / 0</small></div><p class="small" id="scl">Raccourcis : touches 1 à 4, Entrée pour valider et continuer.</p></div>
+   <div class="box"><h3>Boîtes de mémorisation</h3><div class="lb" id="boxes"></div><p class="small">Une bonne réponse fait monter le mot d'une boîte, une erreur le renvoie en boîte 1. Les mots des petites boîtes reviennent plus souvent.</p><button class="btn2" id="rev" style="width:100%;margin-top:6px">Réviser mes erreurs</button></div>
+   <div class="box"><h3>À retravailler</h3><ul class="errs" id="errs"><li class="small">Aucune erreur pour l'instant.</li></ul></div>
+  </aside>
+ </div>
+</main>
+
+
+<script>
+// Synonymes (s) et antonymes (a) — fiches 1 à 13. Format : mot|réponse|type|nature|phrase (*mot*)
+// Nature : N nom, V verbe, A adjectif, D adverbe
+window.SYN_RAW = {
+1:`essuyer|subir|s|V|L'équipe a *essuyé* une lourde défaite à domicile.
+morgue|arrogance|s|N|Il toisait ses collaborateurs avec une *morgue* insupportable.
+inexorablement|implacablement|s|D|Le niveau des océans monte *inexorablement*.
+acéré|incisif|s|A|Le chroniqueur a un esprit *acéré* qui ne laisse rien passer.
+entériner|ratifier|s|V|Le conseil a *entériné* la décision prise en commission.
+rigoureux|clément|a|A|Après un hiver *rigoureux*, les récoltes ont tardé.
+célérité|lenteur|a|N|Le dossier a été traité avec une *célérité* remarquable.
+attiser|apaiser|a|V|Ces déclarations n'ont fait qu'*attiser* les tensions.
+scrupuleusement|négligemment|a|D|Elle a *scrupuleusement* respecté le protocole.
+prolixe|laconique|a|A|Un orateur *prolixe* lasse vite son auditoire.
+couver|nourrir|s|V|Il *couvait* depuis longtemps le projet de tout quitter.
+spécieux|fallacieux|s|A|Il a avancé un argument *spécieux* pour se justifier.
+engouement|enthousiasme|s|N|L'*engouement* du public pour le vinyle ne faiblit pas.
+incidemment|accessoirement|s|D|Il a *incidemment* mentionné qu'il quittait l'entreprise.
+tutoyer|côtoyer|s|V|À vingt ans, ce grimpeur *tutoie* déjà les plus hauts sommets.
+fustiger|blâmer|s|V|Le rapport *fustige* l'inaction des pouvoirs publics.
+véreux|malhonnête|s|A|Un promoteur *véreux* a escroqué des dizaines de familles.
+pléthore|surabondance|s|N|Face à la *pléthore* de candidats, le jury a durci la sélection.
+atermoyer|temporiser|s|V|Le gouvernement continue d'*atermoyer* au lieu de trancher.
+suranné|désuet|s|A|Ce vocabulaire *suranné* fait sourire les élèves.
+lénifiant|alarmant|a|A|Le discours *lénifiant* du ministre n'a rassuré personne.
+ébranler|conforter|a|V|Cette affaire a *ébranlé* la confiance des électeurs.
+désinvolture|gravité|a|N|Il a abordé ce drame avec une *désinvolture* choquante.
+évasivement|catégoriquement|a|D|Interrogé sur ses intentions, il a répondu *évasivement*.
+désamorcer|envenimer|a|V|Le médiateur a su *désamorcer* le conflit.
+écueil|obstacle|s|N|Le principal *écueil* de cette réforme reste son coût.
+délié|subtil|s|A|Il fallait un esprit *délié* pour démêler cette affaire.
+pallier|compenser|s|V|Des bénévoles tentent de *pallier* le manque de personnel.
+sciemment|délibérément|s|D|Il a *sciemment* dissimulé ces informations.
+limoger|congédier|s|V|Le directeur a été *limogé* après le scandale.
+prodigue|économe|a|A|Fils *prodigue*, il dilapida l'héritage en deux ans.
+éphémère|pérenne|a|A|Ce succès *éphémère* n'a pas survécu à l'été.
+exhaustif|lacunaire|a|A|Le rapport dresse un inventaire *exhaustif* des risques.
+encenser|dénigrer|a|V|La critique a *encensé* son premier roman.
+opulence|indigence|a|N|Ils vivaient dans une *opulence* ostentatoire.
+délétère|sain|a|A|Il règne dans ce service un climat *délétère*.
+durcir|assouplir|a|V|Le gouvernement a *durci* les conditions d'accès au titre de séjour.
+parcimonie|largesse|a|N|Les crédits sont distribués avec *parcimonie*.
+habilement|gauchement|a|D|Elle a *habilement* contourné la question.
+fortuit|prémédité|a|A|Leur rencontre, purement *fortuite*, a changé sa vie.
+aube|orée|s|N|À l'*aube* du XXIe siècle, Internet bouleversa nos habitudes.
+fulgurant|foudroyant|s|A|Sa carrière a connu une ascension *fulgurante*.
+épouser|embrasser|s|V|Très jeune, il a *épousé* la cause des sans-abri.
+âprement|farouchement|s|D|Les deux camps ont *âprement* défendu leurs positions.
+mansuétude|indulgence|s|N|Le juge a fait preuve de *mansuétude* envers l'accusé.
+galvaniser|électriser|s|V|Le discours du capitaine a *galvanisé* l'équipe.
+pugnace|combatif|s|A|Une avocate *pugnace* qui ne lâche jamais rien.
+déconvenue|déception|s|N|Les résultats ont été une cruelle *déconvenue* pour le parti.
+aguerri|chevronné|s|A|Seul un pilote *aguerri* peut tenter cet atterrissage.
+inopinément|soudainement|s|D|Le ministre est arrivé *inopinément* sur le chantier.`,
+2:`aval|accord|s|N|Le projet a enfin reçu l'*aval* du ministère.
+égratigner|épingler|s|V|Dans sa chronique, il *égratigne* au passage le patronat.
+alambiqué|contourné|s|A|Son raisonnement *alambiqué* a perdu l'auditoire.
+subrepticement|furtivement|s|D|Il a glissé *subrepticement* le billet dans sa poche.
+émousser|affaiblir|s|V|Le temps a peu à peu *émoussé* sa colère.
+acerbe|bienveillant|a|A|Ses remarques *acerbes* ont blessé toute l'équipe.
+frilosité|audace|a|N|La *frilosité* des banques freine l'innovation.
+minimiser|exagérer|a|V|Le porte-parole a tenté de *minimiser* l'incident.
+fébrilement|posément|a|D|Il fouillait *fébrilement* ses poches à la recherche de son passeport.
+assainir|grever|a|V|Ces économies visent à *assainir* les finances publiques.
+chantre|apôtre|s|N|Ce philosophe s'est fait le *chantre* de la décroissance.
+entamer|amoindrir|s|V|Ces scandales ont sérieusement *entamé* sa crédibilité.
+probant|concluant|s|A|Les premiers essais cliniques se sont révélés *probants*.
+vertement|sèchement|s|D|Il s'est fait *vertement* reprendre par son supérieur.
+gabegie|dilapidation|s|N|La Cour des comptes dénonce la *gabegie* des fonds publics.
+vilipender|discréditer|s|V|La presse a *vilipendé* l'entraîneur après la défaite.
+laxisme|permissivité|s|N|On reproche au proviseur son *laxisme* face aux retards.
+patent|manifeste|s|A|L'échec de cette politique est désormais *patent*.
+édulcorer|adoucir|s|V|Sous la pression, le rapport final a été *édulcoré*.
+amertume|rancœur|s|N|Il a quitté son poste sans la moindre *amertume*.
+exsangue|florissant|a|A|Au sortir de la guerre, l'économie était *exsangue*.
+proscrire|autoriser|a|V|Le règlement *proscrit* l'usage du portable en classe.
+complaisance|sévérité|a|N|Le correcteur a noté les copies avec trop de *complaisance*.
+opportunément|malencontreusement|a|D|La pluie est arrivée *opportunément* pour les agriculteurs.
+ternir|redorer|a|V|Ce scandale a durablement *terni* l'image de la marque.
+fief|bastion|s|N|Cette ville reste le *fief* des écologistes.
+sibyllin|énigmatique|s|A|Il a répondu par un message *sibyllin*.
+juguler|enrayer|s|V|Les autorités peinent à *juguler* l'épidémie.
+benoîtement|ingénument|s|D|Il a *benoîtement* avoué ne rien connaître au dossier.
+apanage|privilège|s|N|La culture ne doit pas rester l'*apanage* d'une élite.
+taciturne|volubile|a|A|D'ordinaire *taciturne*, il s'est mis à raconter sa jeunesse.
+rétif|docile|a|A|Cet élève, *rétif* à toute discipline, a été exclu.
+fragiliser|affermir|a|V|Cette défaite *fragilise* la position du capitaine.
+marasme|stagnation|s|N|Le secteur du bâtiment est plongé dans le *marasme*.
+stérile|constructif|a|A|Après trois heures de débat *stérile*, la séance fut levée.
+ombrageux|placide|a|A|D'un caractère *ombrageux*, il se vexe pour un rien.
+accréditer|infirmer|a|V|Ces témoignages *accréditent* la thèse de l'accident.
+allégresse|affliction|a|N|La victoire fut accueillie dans l'*allégresse* générale.
+mollement|vigoureusement|a|D|L'opposition n'a protesté que *mollement*.
+substantiel|dérisoire|a|A|Elle a obtenu une augmentation *substantielle*.
+manne|aubaine|s|N|Le tourisme est une véritable *manne* pour la région.
+défricher|explorer|s|V|Ce chercheur a *défriché* un champ d'études nouveau.
+ampoulé|emphatique|s|A|Un style *ampoulé* alourdit inutilement le discours.
+prestement|lestement|s|D|Le serveur a *prestement* débarrassé la table.
+endiguer|contenir|s|V|Le gouvernement prend des mesures pour *endiguer* la hausse des prix.
+s'enliser|s'embourber|s|V|Les négociations *s'enlisent* depuis des mois.
+intransigeant|accommodant|a|A|Sur la question des salaires, le syndicat reste *intransigeant*.
+tergiverser|hésiter|s|V|Cessez de *tergiverser* et prenez enfin une décision.
+aléatoire|incertain|s|A|Le succès de l'opération reste très *aléatoire*.
+concession|compromis|s|N|Chaque camp a dû faire des *concessions* pour signer l'accord.`,
+3:`terreau|terrain|s|N|La misère est le *terreau* de tous les extrémismes.
+ébruiter|divulguer|s|V|Il ne fallait surtout pas *ébruiter* l'affaire.
+feutré|ouaté|s|A|Une atmosphère *feutrée* régnait dans la bibliothèque.
+allègrement|cavalièrement|s|D|Le promoteur a *allègrement* ignoré toutes les règles d'urbanisme.
+velléité|intention|s|N|Il a eu quelques *velléités* de réforme, vite abandonnées.
+limpide|abscons|a|A|Son raisonnement est *limpide*, même pour un néophyte.
+effervescence|torpeur|a|N|La ville est en pleine *effervescence* avant le festival.
+cautionner|réprouver|a|V|Je ne peux pas *cautionner* de telles méthodes.
+hâtivement|soigneusement|a|D|Ce rapport, rédigé *hâtivement*, comporte de nombreuses erreurs.
+intraitable|conciliant|a|A|Sur la sécurité, la direction se montre *intraitable*.
+fourmiller|abonder|s|V|Ce manuscrit *fourmille* d'erreurs.
+vivier|réservoir|s|N|L'université est un *vivier* de jeunes talents.
+accablant|écrasant|s|A|Les preuves réunies contre lui sont *accablantes*.
+instamment|vivement|s|D|Je vous prie *instamment* de répondre avant vendredi.
+transiger|composer|s|V|Il refuse de *transiger* sur ses principes.
+se fourvoyer|s'égarer|s|V|Les enquêteurs *se sont fourvoyés* sur une fausse piste.
+candeur|naïveté|s|N|Elle a posé la question avec une *candeur* désarmante.
+lucratif|rentable|s|A|Le trafic d'œuvres d'art est une activité très *lucrative*.
+spolier|dépouiller|s|V|Des familles entières ont été *spoliées* de leurs biens.
+vertigineux|faramineux|s|A|Les loyers atteignent des montants *vertigineux*.
+chétif|vigoureux|a|A|Un arbre *chétif* poussait entre les pavés.
+freiner|stimuler|a|V|La hausse des taux *freine* l'investissement.
+souplesse|rigidité|a|N|Ce dispositif offre une grande *souplesse* aux salariés.
+fougueusement|froidement|a|D|Il défendit *fougueusement* son projet devant le jury.
+dilapider|thésauriser|a|V|Il a *dilapidé* sa fortune au jeu.
+prémices|amorces|s|N|On observe les *prémices* d'une reprise économique.
+falot|terne|s|A|Le héros, personnage *falot*, peine à captiver le lecteur.
+éclabousser|compromettre|s|V|Le scandale a *éclaboussé* tout le gouvernement.
+tacitement|implicitement|s|D|Ils ont *tacitement* accepté ces conditions.
+éluder|esquiver|s|V|Le ministre a habilement *éludé* la question gênante.
+revêche|avenant|a|A|Une concierge *revêche* accueille les visiteurs.
+téméraire|prudent|a|A|Ce projet *téméraire* a ruiné l'entreprise.
+dissuader|décourager|s|V|Ses amis l'ont *dissuadé* de démissionner.
+orgueil|modestie|a|N|Son *orgueil* l'empêche de reconnaître ses torts.
+stable|précaire|a|A|Elle cherche avant tout un emploi *stable*.
+bancal|cohérent|a|A|Un raisonnement *bancal* ne convaincra pas le jury.
+attiédir|exalter|a|V|Les échecs successifs ont *attiédi* son enthousiasme.
+opacité|transparence|a|N|Les supporters dénoncent l'*opacité* des comptes du club.
+ponctuellement|systématiquement|a|D|Ces contrôles n'ont lieu que *ponctuellement*.
+laborieux|aisé|a|A|Les négociations ont été *laborieuses*.
+carcan|corset|s|N|Le *carcan* administratif étouffe les initiatives locales.
+végéter|stagner|s|V|Depuis dix ans, l'entreprise *végète*.
+cocasse|comique|s|A|Une situation *cocasse* a fait rire toute la salle.
+incessamment|prochainement|s|D|Le ministre doit annoncer *incessamment* sa réforme.
+dépoussiérer|moderniser|s|V|Le nouveau directeur veut *dépoussiérer* le musée.
+conspuer|huer|s|V|L'arbitre a été *conspué* par les supporters.
+tollé|protestation|s|N|Cette décision a provoqué un véritable *tollé*.
+incendiaire|apaisant|a|A|Ses propos *incendiaires* ont enflammé la foule.
+désavouer|renier|s|V|Le parti a publiquement *désavoué* son candidat.
+revirement|volte-face|s|N|Le *revirement* du gouvernement a surpris les observateurs.`,
+4:`mirage|leurre|s|N|La croissance infinie n'est qu'un *mirage*.
+saupoudrer|disperser|s|V|L'État *saupoudre* les crédits au lieu de les cibler.
+péremptoire|tranchant|s|A|Il s'exprime toujours sur un ton *péremptoire*.
+pertinemment|parfaitement|s|D|Il savait *pertinemment* qu'il mentait.
+brider|entraver|s|V|Ces normes excessives *brident* l'innovation.
+acariâtre|débonnaire|a|A|Une voisine *acariâtre* se plaint de tout.
+cécité|clairvoyance|a|N|La *cécité* des dirigeants face à la crise est inquiétante.
+dissiper|susciter|a|V|Cette déclaration a *dissipé* tous les doutes.
+sporadiquement|constamment|a|D|Des affrontements éclatent *sporadiquement* dans la région.
+exhumer|enfouir|a|V|L'historien a *exhumé* des archives oubliées.
+égide|patronage|s|N|Sous l'*égide* de l'ONU, les négociations ont repris.
+éconduire|repousser|s|V|Il a poliment *éconduit* le visiteur importun.
+clairsemé|restreint|s|A|Un public *clairsemé* applaudit faiblement.
+crûment|brutalement|s|D|Il lui a dit *crûment* ce qu'il pensait.
+cristalliser|concentrer|s|V|Cette réforme *cristallise* toutes les colères.
+assidu|appliqué|s|A|Un élève *assidu* progresse régulièrement.
+rudiments|bases|s|N|Il possède les *rudiments* de la langue arabe.
+chevronné|aguerri|s|A|Une alpiniste *chevronnée* conduit l'expédition.
+exigu|spacieux|a|A|Ils vivent à quatre dans un studio *exigu*.
+ténacité|persévérance|s|N|Sa *ténacité* a fini par payer.
+obtus|perspicace|a|A|Un esprit *obtus* refuse toute nouveauté.
+apathie|ardeur|a|N|L'*apathie* des électeurs inquiète les partis.
+dédaigner|convoiter|a|V|Il *dédaigne* les honneurs et les décorations.
+ostensiblement|discrètement|a|D|Il bâillait *ostensiblement* pendant le discours.
+galvauder|valoriser|a|V|Le mot « génie » est aujourd'hui *galvaudé*.
+clivage|fossé|s|N|Le *clivage* entre villes et campagnes se creuse.
+mitigé|partagé|s|A|Le film a reçu un accueil *mitigé*.
+colporter|répandre|s|V|Il *colporte* des rumeurs sur ses collègues.
+sommairement|expéditivement|s|D|Les prisonniers ont été jugés *sommairement*.
+étoffer|enrichir|s|V|Il faudrait *étoffer* votre argumentation.
+fastueux|somptueux|s|A|Le mariage a donné lieu à une réception *fastueuse*.
+péricliter|décliner|s|V|Le commerce de centre-ville *périclite*.
+déclin|essor|a|N|Le *déclin* de l'industrie textile a vidé la vallée.
+secrètement|ouvertement|a|D|Il négociait *secrètement* avec la concurrence.
+mielleux|brusque|a|A|Il parle d'un ton *mielleux* qui sonne faux.
+exacerber|atténuer|a|V|La crise a *exacerbé* les inégalités.
+pénurie|abondance|a|N|La *pénurie* de médicaments inquiète les pharmaciens.
+nonchalamment|attentivement|a|D|Il feuilletait *nonchalamment* le dossier.
+anodin|grave|a|A|Une remarque en apparence *anodine* a déclenché la dispute.
+garde-fou|rempart|s|N|La loi doit servir de *garde-fou* contre les abus.
+miner|ronger|s|V|Les soucis *minent* sa santé.
+chimérique|utopique|s|A|Ce projet *chimérique* n'a jamais vu le jour.
+pieusement|précieusement|s|D|Elle conserve *pieusement* les lettres de son père.
+fléchir|plier|s|V|Le gouvernement a fini par *fléchir* devant la rue.
+foisonner|pulluler|s|V|Les initiatives citoyennes *foisonnent* dans le quartier.
+endémique|chronique|s|A|Le chômage *endémique* de la région décourage les jeunes.
+aléa|imprévu|s|N|Les *aléas* de la météo compliquent les récoltes.
+pâtir|souffrir|s|V|Les petits commerces *pâtissent* de la crise.
+novateur|innovant|s|A|Ce dispositif *novateur* a séduit le jury.`,
+5:`fleuron|joyau|s|N|Cette usine est le *fleuron* de l'industrie régionale.
+émailler|ponctuer|s|V|Son discours était *émaillé* de citations latines.
+fumeux|confus|s|A|Il expose des théories *fumeuses* sur l'économie.
+viscéralement|profondément|s|D|Il est *viscéralement* attaché à sa terre natale.
+ménager|épargner|s|V|Il faut *ménager* les susceptibilités de chacun.
+pusillanime|intrépide|a|A|Un gouvernement *pusillanime* n'ose rien réformer.
+embellie|détérioration|a|N|On note une *embellie* sur le marché de l'emploi.
+amorcer|achever|a|V|Le pays a *amorcé* sa transition énergétique.
+succinctement|longuement|a|D|Présentez *succinctement* votre projet.
+rudimentaire|sophistiqué|a|A|Les secouristes disposaient d'un matériel *rudimentaire*.
+détonateur|déclencheur|s|N|Cette hausse fut le *détonateur* de la révolte.
+caresser|chérir|s|V|Il *caresse* depuis l'enfance le rêve de devenir écrivain.
+retors|rusé|s|A|Un négociateur *retors* a obtenu toutes les concessions.
+inlassablement|infatigablement|s|D|Elle répète *inlassablement* les mêmes consignes.
+tisser|établir|s|V|Il a *tissé* des liens solides avec ses partenaires.
+réticent|réservé|s|A|Les parents restent *réticents* face au projet.
+dissension|désaccord|s|N|De profondes *dissensions* sont apparues au sein du parti.
+nuancer|relativiser|s|V|Les chercheurs invitent à *nuancer* ces résultats.
+inéluctable|inévitable|s|A|Le déclin de cette industrie semblait *inéluctable*.
+concertation|consultation|s|N|Le projet a été adopté sans la moindre *concertation*.
+creux|dense|a|A|Un discours *creux* ne convainc personne.
+aménité|rudesse|a|N|Il nous a reçus avec *aménité*.
+étouffer|révéler|a|V|Le ministère a tenté d'*étouffer* l'affaire.
+prématurément|tardivement|a|D|Le poète est mort *prématurément*.
+endurcir|attendrir|a|V|Les épreuves l'ont *endurci*.
+revers|échec|s|N|Ce *revers* électoral affaiblit le parti.
+surfait|surestimé|s|A|Ce restaurant très médiatisé est franchement *surfait*.
+phagocyter|absorber|s|V|Le grand groupe a *phagocyté* ses concurrents.
+sobrement|simplement|s|D|La pièce était *sobrement* meublée.
+désarçonner|déconcerter|s|V|La question du journaliste l'a *désarçonné*.
+aride|fertile|a|A|Sur ce sol *aride*, rien ne pousse sans irrigation.
+effaroucher|effrayer|s|V|Le moindre bruit *effarouche* les oiseaux.
+tumulte|vacarme|s|N|Sa voix se perdit dans le *tumulte* de la gare.
+hostile|favorable|a|A|L'opinion publique reste *hostile* au projet.
+larvé|déclaré|a|A|Un conflit *larvé* oppose les deux services.
+escamoter|aborder|a|V|Le débat a *escamoté* les vraies questions.
+morosité|dynamisme|a|N|La *morosité* économique pèse sur la consommation.
+chichement|confortablement|a|D|Ils vivent *chichement* de sa maigre retraite.
+véniel|lourd|a|A|Il ne s'agit que d'une faute *vénielle*.
+ossature|armature|s|N|L'*ossature* du roman repose sur trois récits croisés.
+balayer|écarter|s|V|Le ministre a *balayé* les critiques d'un revers de main.
+truculent|pittoresque|s|A|Ce personnage *truculent* anime tout le village.
+indûment|illégitimement|s|D|Il a perçu *indûment* des allocations.
+dégrossir|ébaucher|s|V|Il faut d'abord *dégrossir* le sujet avant d'entrer dans les détails.
+flâner|déambuler|s|V|Le dimanche, nous aimons *flâner* sur les quais.
+bigarré|bariolé|s|A|Une foule *bigarrée* envahit le marché.
+effluve|émanation|s|N|Les *effluves* du marché aux épices embaumaient la rue.
+humer|respirer|s|V|Il *huma* longuement le parfum du café.
+cacophonie|charivari|s|N|Les annonces contradictoires créent une *cacophonie* gouvernementale.`,
+6:`louvoyer|biaiser|s|V|Le ministre *louvoie* pour éviter de répondre.
+insensiblement|imperceptiblement|s|D|Les mentalités évoluent *insensiblement*.
+cinglant|mordant|s|A|Il lui a adressé une réplique *cinglante*.
+gangrène|plaie|s|N|La corruption est la *gangrène* de ce pays.
+éventer|dévoiler|s|V|Le secret a été *éventé* avant l'annonce officielle.
+pondéré|impulsif|a|A|Un homme *pondéré* comme lui ne s'emporte jamais.
+s'étioler|s'accroître|a|V|Son intérêt pour la politique *s'est étiolé* avec les années.
+effritement|raffermissement|a|N|On constate un *effritement* du pouvoir d'achat.
+tièdement|chaleureusement|a|D|La proposition a été accueillie *tièdement*.
+enjoliver|noircir|a|V|Dans ses mémoires, il a tendance à *enjoliver* la réalité.
+ingrat|reconnaissant|a|A|Un fils *ingrat* qui oublie tout ce qu'il doit à ses parents.
+opiniâtreté|obstination|s|N|Il a travaillé avec une *opiniâtreté* admirable.
+caprice|fantaisie|s|N|Ce voyage en jet privé était un *caprice* de milliardaire.
+léguer|transmettre|s|V|Il a *légué* sa collection au musée.
+fourbu|épuisé|s|A|Après la randonnée, ils sont rentrés *fourbus*.
+faconde|verve|s|N|Sa *faconde* séduit les auditoires les plus difficiles.
+escompter|espérer|s|V|Les résultats ne sont pas ceux qu'on *escomptait*.
+épidermique|superficiel|s|A|Son rejet de la réforme est purement *épidermique*.
+imperturbablement|impassiblement|s|D|Il écoutait *imperturbablement* les reproches.
+flambée|envolée|s|N|La *flambée* des prix de l'énergie inquiète les ménages.
+hermétique|accessible|a|A|Sa poésie *hermétique* décourage les lecteurs.
+aiguiser|tempérer|a|V|Ce premier succès a *aiguisé* son appétit de conquête.
+effronterie|retenue|a|N|Il a répondu au juge avec *effronterie*.
+fugitivement|durablement|a|D|Un sourire passa *fugitivement* sur son visage.
+dégeler|refroidir|a|V|Ces discussions ont *dégelé* les relations entre les deux pays.
+renfermé|expansif|a|A|Cet adolescent *renfermé* ne parle à personne.
+sombre|radieux|a|A|Les experts prédisent un avenir *sombre* pour le secteur.
+dissimuler|étaler|a|V|Il *dissimule* soigneusement sa fortune.
+indifférence|intérêt|a|N|La réforme a été votée dans l'*indifférence* générale.
+aigrement|sereinement|a|D|Ils ont discuté *aigrement* de l'héritage.
+ressort|mobile|s|N|La jalousie est le *ressort* de ce crime.
+éreinter|démolir|s|V|La critique a *éreinté* le dernier film du cinéaste.
+probe|intègre|s|A|Un magistrat *probe* ne se laisse pas corrompre.
+dûment|correctement|s|D|Joignez le formulaire *dûment* rempli.
+creuset|carrefour|s|N|Marseille est un *creuset* de cultures.
+ténu|solide|a|A|Un lien *ténu* unit ces deux affaires.
+corroborer|contredire|a|V|Les analyses ADN *corroborent* son témoignage.
+liesse|consternation|a|N|L'annonce fut accueillie dans la *liesse*.
+allusivement|explicitement|a|D|Il n'a évoqué le scandale qu'*allusivement*.
+doucher|raviver|a|V|La défaite a *douché* les espoirs des supporters.
+incrédulité|scepticisme|s|N|La nouvelle a été accueillie avec *incrédulité*.
+étayer|appuyer|s|V|Il *étaye* sa thèse par de nombreux exemples.
+graduellement|progressivement|s|D|Les restrictions seront levées *graduellement*.
+apogée|sommet|s|N|L'empire atteignit son *apogée* au XVIe siècle.
+rocambolesque|invraisemblable|s|A|Il nous a raconté une histoire *rocambolesque*.
+polariser|accaparer|s|V|Ce débat *polarise* l'attention des médias.
+forfanterie|vantardise|s|N|Sa *forfanterie* agace ses coéquipiers.
+inconsidérément|imprudemment|s|D|Il a dépensé *inconsidérément* ses économies.
+écorner|abîmer|s|V|Ce scandale a sérieusement *écorné* son image.`,
+7:`se lézarder|se fissurer|s|V|L'alliance commence à *se lézarder*.
+vernis|masque|s|N|Sous un *vernis* de politesse, il cache un profond mépris.
+tatillon|pointilleux|s|A|Un contrôleur *tatillon* a vérifié chaque facture.
+incontinent|aussitôt|s|D|Ayant appris la nouvelle, il partit *incontinent*.
+hérisser|irriter|s|V|Cette remarque condescendante l'a *hérissé*.
+amène|bourru|a|A|Le directeur, toujours *amène*, salue chacun.
+décrier|vanter|a|V|Cette méthode, longtemps *décriée*, revient à la mode.
+vacuité|profondeur|a|N|La *vacuité* de son discours a déçu ses partisans.
+précipitamment|tranquillement|a|D|Ils ont quitté la salle *précipitamment*.
+assombrir|égayer|a|V|Cette nouvelle a *assombri* la fête.
+levain|ferment|s|N|L'injustice est le *levain* de la révolte.
+tancer|réprimander|s|V|Le professeur a *tancé* les élèves bavards.
+rocailleux|rauque|s|A|Le vieil homme parlait d'une voix *rocailleuse*.
+goulûment|avidement|s|D|L'enfant dévorait *goulûment* son goûter.
+égrener|énumérer|s|V|Le maire *égrène* les noms des victimes.
+engloutir|dévorer|s|V|Les travaux ont *englouti* tout le budget.
+suave|âcre|a|A|Un parfum *suave* flottait dans le jardin.
+endormir|éveiller|a|V|Ce discours rassurant vise à *endormir* la vigilance des citoyens.
+gaucherie|aisance|a|N|Il s'exprime avec une *gaucherie* touchante.
+épisodiquement|régulièrement|a|D|Elle ne vient qu'*épisodiquement* aux réunions.
+émietter|centraliser|a|V|Le pouvoir est *émietté* entre plusieurs agences.
+bourbier|guêpier|s|N|L'armée s'est enlisée dans un véritable *bourbier*.
+abhorrer|exécrer|s|V|Il *abhorre* l'hypocrisie.
+ronflant|pompeux|s|A|Il s'est attribué un titre *ronflant*.
+sournoisement|insidieusement|s|D|La maladie progresse *sournoisement*.
+s'entêter|s'obstiner|s|V|Il *s'entête* à refuser toute aide.
+timoré|hardi|a|A|Un dirigeant *timoré* laisse passer les occasions.
+frugalement|copieusement|a|D|Les moines dînent *frugalement*.
+huppé|populaire|a|A|Ils habitent un quartier *huppé* de la capitale.
+débâcle|triomphe|a|N|Les élections ont tourné à la *débâcle* pour le parti.
+négliger|cultiver|a|V|Absorbé par son travail, il *néglige* ses amitiés.
+effleurer|survoler|s|V|Le rapport ne fait qu'*effleurer* le sujet.
+leitmotiv|refrain|s|N|La sécurité est devenue le *leitmotiv* de sa campagne.
+obséquieux|servile|s|A|Un employé *obséquieux* courbe l'échine devant le patron.
+diligemment|promptement|s|D|La requête a été traitée *diligemment*.
+ressasser|ruminer|s|V|Il *ressasse* sans cesse ses vieilles rancunes.
+houleux|paisible|a|A|La réunion a donné lieu à un débat *houleux*.
+alourdir|alléger|a|V|Cette mesure *alourdit* les charges des entreprises.
+inertie|réactivité|a|N|On reproche à l'administration son *inertie*.
+résolument|timidement|a|D|L'entreprise s'est engagée *résolument* dans le numérique.
+aviver|calmer|a|V|Cette décision a *avivé* les tensions sociales.
+pulluler|proliférer|s|V|Les fausses informations *pullulent* sur les réseaux.
+notablement|sensiblement|s|D|La situation s'est *notablement* améliorée.`,
+8:`démêler|élucider|s|V|Les enquêteurs tentent de *démêler* cette affaire.
+fronde|révolte|s|N|La *fronde* des députés s'étend à tout le parti.
+lapidaire|concis|s|A|Il a répondu par une formule *lapidaire*.
+obligeamment|aimablement|s|D|Un passant nous a *obligeamment* indiqué le chemin.
+entacher|souiller|s|V|Ces soupçons *entachent* sa réputation.
+insolent|chancelant|a|A|À quatre-vingts ans, il affiche une santé *insolente*.
+gonfler|minorer|a|V|Les chiffres de fréquentation ont été *gonflés*.
+euphorie|abattement|a|N|L'*euphorie* de la victoire est vite retombée.
+momentanément|définitivement|a|D|Le service est *momentanément* interrompu.
+coulant|inflexible|a|A|Le professeur est plutôt *coulant* sur les retards.
+méticuleusement|minutieusement|s|D|Elle a *méticuleusement* vérifié chaque citation.
+subjuguer|captiver|s|V|La pianiste a *subjugué* le public.
+consécration|reconnaissance|s|N|Ce prix marque la *consécration* de sa carrière.
+grignoter|rogner|s|V|L'inflation *grignote* le pouvoir d'achat.
+havre|refuge|s|N|Ce jardin est un *havre* de paix en pleine ville.
+vétuste|délabré|s|A|Les élèves étudient dans des locaux *vétustes*.
+irrémédiablement|irréversiblement|s|D|La confiance est *irrémédiablement* rompue.
+bousculer|bouleverser|s|V|Le numérique *bouscule* nos habitudes de lecture.
+maussade|enjoué|a|A|Il est d'humeur *maussade* depuis ce matin.
+consolider|se déliter|a|V|Cette crise a paradoxalement *consolidé* l'alliance.
+mesquinerie|magnanimité|a|N|Sa *mesquinerie* l'a coupé de ses amis.
+distraitement|religieusement|a|D|Il écoutait *distraitement* la conférence.
+cordial|glacial|a|A|L'accueil fut *cordial*.
+ascension|dégringolade|a|N|L'*ascension* du parti dans les sondages est spectaculaire.
+acclamer|siffler|a|V|Le public a *acclamé* les comédiens.
+facilement|péniblement|a|D|Il a *facilement* obtenu son diplôme.
+humilité|suffisance|a|N|Malgré son succès, elle a gardé une grande *humilité*.
+s'épanouir|se flétrir|a|V|Elle *s'épanouit* dans son nouveau métier.
+lubie|toquade|s|N|Sa dernière *lubie* : élever des lamas.
+disséquer|éplucher|s|V|Les journalistes ont *disséqué* le budget ligne par ligne.
+racoleur|accrocheur|s|A|Ce titre *racoleur* vise surtout à faire des clics.
+abusivement|improprement|s|D|Ce terme est souvent employé *abusivement*.
+brocarder|railler|s|V|Les humoristes *brocardent* volontiers les élus.
+farfelu|sensé|a|A|Son idée, d'abord jugée *farfelue*, s'est révélée géniale.
+plébisciter|bouder|a|V|Les lecteurs ont *plébiscité* ce roman.
+profusion|rareté|a|N|Le marché offre une *profusion* de fruits exotiques.
+approximativement|précisément|a|D|Le coût est évalué *approximativement*.
+brumeux|lumineux|a|A|Son raisonnement *brumeux* a dérouté le jury.
+haranguer|exhorter|s|V|Le tribun *harangue* la foule.
+nuée|multitude|s|N|Une *nuée* de journalistes attendait le ministre.
+hétéroclite|disparate|s|A|La brocante présente un ensemble *hétéroclite* d'objets.
+ressusciter|restituer|s|V|Ce film *ressuscite* l'ambiance des années soixante.
+jalon|repère|s|N|Cet accord constitue un *jalon* important vers la paix.
+dépouillé|épuré|s|A|Elle écrit dans un style *dépouillé*.
+obscurément|confusément|s|D|Il sentait *obscurément* qu'on lui mentait.
+croupir|dormir|s|V|Le dossier *croupit* dans un tiroir depuis des années.`,
+9:`écorcher|estropier|s|V|Il *écorche* tous les noms étrangers.
+sérail|milieu|s|N|Ce ministre est un pur produit du *sérail* politique.
+tapageur|voyant|s|A|Une publicité *tapageuse* couvre la façade.
+vaillamment|courageusement|s|D|Les pompiers ont lutté *vaillamment* contre l'incendie.
+ourdir|tramer|s|V|Ils ont *ourdi* un complot contre le roi.
+palliatif|expédient|s|N|Cette aide n'est qu'un *palliatif* à la crise du logement.
+dévoyer|détourner|s|V|On accuse le parti d'avoir *dévoyé* l'idéal républicain.
+fécond|fructueux|s|A|La rencontre a donné lieu à un échange *fécond*.
+sensiblement|notablement|s|D|Les prix ont *sensiblement* augmenté.
+sésame|passeport|s|N|Le diplôme n'est plus un *sésame* pour l'emploi.
+épineux|facile|a|A|Le gouvernement hérite d'un dossier *épineux*.
+amadouer|braquer|a|V|Il a su *amadouer* ses adversaires par des promesses.
+ferveur|tiédeur|a|N|Les fidèles prient avec *ferveur*.
+hardiment|craintivement|a|D|Il s'avança *hardiment* vers le jury.
+voilé|clair|a|A|Il a adressé au ministre une critique à peine *voilée*.
+minutieux|méticuleux|s|A|Un travail *minutieux* de restauration.
+dextérité|habileté|s|N|Le chirurgien opère avec une grande *dextérité*.
+scruter|examiner|s|V|Les marchés *scrutent* les annonces de la banque centrale.
+dépositaire|gardien|s|N|Il se considère comme le *dépositaire* de la tradition.
+piétiner|patiner|s|V|L'enquête *piétine* depuis des mois.
+brèche|faille|s|N|Les pirates ont exploité une *brèche* dans le système.
+poignant|bouleversant|s|A|Le film livre un témoignage *poignant*.
+crânement|bravement|s|D|Il a *crânement* affronté ses détracteurs.
+cimenter|souder|s|V|L'épreuve a *cimenté* l'amitié des deux hommes.
+embraser|pacifier|a|V|Cette bavure a *embrasé* les banlieues.
+fruste|raffiné|a|A|Ses manières *frustes* choquaient la bourgeoisie.
+zénith|nadir|a|N|Sa carrière est au *zénith*.
+massivement|faiblement|a|D|Les électeurs se sont *massivement* mobilisés.
+effacé|exubérant|a|A|D'un tempérament *effacé*, il fuit les réceptions.
+bucolique|champêtre|s|A|Le peintre aime les paysages *bucoliques*.
+déambuler|flâner|s|V|Les touristes *déambulent* dans les ruelles.
+oasis|havre|s|N|Ce parc est une *oasis* de fraîcheur.
+mécène|bienfaiteur|s|N|Un riche *mécène* a financé la restauration.
+étriller|malmener|s|V|Les critiques ont *étrillé* la mise en scène.
+grandiloquent|boursouflé|s|A|Un discours *grandiloquent* et vide.
+magistralement|brillamment|s|D|L'orchestre a interprété l'œuvre *magistralement*.
+adouber|consacrer|s|V|Le jeune candidat a été *adoubé* par l'ancien président.
+résorber|creuser|a|V|Le gouvernement veut *résorber* le déficit.
+essor|recul|a|N|On assiste à l'*essor* du télétravail.
+rassis|emporté|a|A|Il faut un esprit *rassis* pour juger cette affaire.
+clandestinement|ouvertement|a|D|Ils ont franchi la frontière *clandestinement*.
+dispendieux|économique|a|A|Ce mode de vie est très *dispendieux*.
+durable|fugace|a|A|Il a laissé une impression *durable*.
+lucidité|aveuglement|a|N|Elle analyse la situation avec *lucidité*.
+vaguement|nettement|a|D|Je me souviens *vaguement* de cette soirée.
+enfreindre|respecter|a|V|Il a *enfreint* le règlement intérieur.
+effondrement|redressement|a|N|On a assisté à l'*effondrement* de la monnaie.`,
+10:`brandir|agiter|s|V|Le syndicat *brandit* la menace d'une grève.
+entorse|atteinte|s|N|Cette pratique constitue une *entorse* au règlement.
+paravent|écran|s|N|L'association servait de *paravent* à des activités illégales.
+expressément|formellement|s|D|Il est *expressément* interdit de fumer.
+récuser|rejeter|s|V|L'accusé *récuse* toutes ces allégations.
+prohibitif|modique|a|A|Les loyers atteignent des prix *prohibitifs*.
+désenclaver|isoler|a|V|La nouvelle route doit *désenclaver* la vallée.
+cohésion|désunion|a|N|La *cohésion* de l'équipe a fait la différence.
+unilatéralement|conjointement|a|D|L'accord a été rompu *unilatéralement*.
+fédérer|diviser|a|V|Ce projet a su *fédérer* toutes les énergies.
+diaphane|translucide|s|A|Un voile *diaphane* couvrait son visage.
+drastiquement|radicalement|s|D|Les effectifs ont été réduits *drastiquement*.
+fléau|calamité|s|N|Le harcèlement scolaire est un véritable *fléau*.
+préconiser|recommander|s|V|Les médecins *préconisent* une activité physique régulière.
+anémié|affaibli|s|A|Une économie *anémiée* par des années de crise.
+gracieusement|gratuitement|s|D|La salle a été mise *gracieusement* à disposition.
+essoufflement|ralentissement|s|N|On observe un *essoufflement* de la croissance.
+éponger|solder|s|V|Il a dû vendre sa maison pour *éponger* ses dettes.
+juteux|rentable|s|A|Les paris en ligne sont un marché *juteux*.
+créneau|segment|s|N|Cette marque s'est positionnée sur le *créneau* du luxe.
+loquace|mutique|a|A|Le témoin, d'ordinaire *loquace*, s'est tu.
+renouer|rompre|a|V|Les deux pays ont *renoué* le dialogue.
+défiance|confiance|a|N|La *défiance* envers les institutions progresse.
+hypocritement|sincèrement|a|D|Il l'a félicité *hypocritement*.
+orageux|harmonieux|a|A|Ils entretiennent des relations *orageuses*.
+éprouver|tester|s|V|Les ingénieurs *éprouvent* la solidité du pont.
+balbutiements|débuts|s|N|L'intelligence artificielle n'en était qu'à ses *balbutiements*.
+caduc|obsolète|s|A|Cet accord est désormais *caduc*.
+mécaniquement|automatiquement|s|D|La hausse des taux fait *mécaniquement* baisser la demande.
+percée|avancée|s|N|Cette découverte représente une *percée* majeure.
+novice|expérimenté|a|A|Un conducteur *novice* doit rester prudent.
+concéder|marquer|a|V|L'équipe a *concédé* deux buts en dix minutes.
+déroute|victoire|a|N|La bataille a tourné à la *déroute*.
+collectivement|individuellement|a|D|Les élèves ont été sanctionnés *collectivement*.
+dégarnir|renforcer|a|V|L'entraîneur a *dégarni* sa défense.
+fatuité|modestie|a|N|Il parle de lui avec une *fatuité* exaspérante.
+bâcler|peaufiner|a|V|Il a *bâclé* son mémoire en une semaine.
+abstraitement|concrètement|a|D|Il raisonne trop *abstraitement*.
+pesant|alerte|a|A|Le romancier a un style *pesant*.
+épais|fin|a|A|Son humour *épais* ne fait rire que lui.
+distiller|diffuser|s|V|Le ministère *distille* les informations au compte-gouttes.
+brûlot|réquisitoire|s|N|Son essai est un *brûlot* contre la société de consommation.
+tendancieux|partial|s|A|Le reportage a été jugé *tendancieux*.
+fidèlement|exactement|s|D|La traduction rend *fidèlement* le texte original.
+coquille|faute|s|N|Une *coquille* s'est glissée dans le titre.`,
+11:`camouflet|affront|s|N|Ce vote est un *camouflet* pour le gouvernement.
+infléchir|réorienter|s|V|Le ministre a dû *infléchir* sa politique.
+virulent|véhément|s|A|Il a prononcé une critique *virulente* du projet.
+piteusement|lamentablement|s|D|L'expédition a *piteusement* échoué.
+aplanir|résoudre|s|V|Les négociateurs ont *aplani* les dernières difficultés.
+affable|hautain|a|A|Le directeur, *affable*, reçoit chacun.
+geler|relancer|a|V|Le gouvernement a *gelé* les recrutements.
+indolence|énergie|a|N|Il accomplit ses tâches avec *indolence*.
+intégralement|partiellement|a|D|Les frais seront remboursés *intégralement*.
+atone|animé|a|A|Le marché reste *atone* depuis le début de l'année.
+se targuer|se vanter|s|V|Il *se targue* de parler six langues.
+vivifiant|tonifiant|s|A|Un air *vivifiant* souffle sur la côte.
+sanctuaire|asile|s|N|Cette réserve est un *sanctuaire* pour les oiseaux migrateurs.
+consigner|noter|s|V|Le greffier *consigne* chaque déclaration.
+ardu|malaisé|s|A|La traduction de ce poème est une tâche *ardue*.
+vraisemblablement|probablement|s|D|Le vote aura *vraisemblablement* lieu en juin.
+prélude|prologue|s|N|Ces manifestations furent le *prélude* à la révolution.
+cupide|désintéressé|a|A|Un héritier *cupide* attendait la mort de son oncle.
+distendre|resserrer|a|V|L'éloignement a *distendu* leurs liens.
+discorde|concorde|a|N|L'héritage a semé la *discorde* dans la famille.
+tendrement|rudement|a|D|Elle le regarda *tendrement*.
+crispé|détendu|a|A|L'atmosphère était *crispée* avant le verdict.
+sordide|pimpant|a|A|Ils logeaient dans un hôtel *sordide*.
+déserté|bondé|a|A|En août, les rues *désertées* de la capitale sont silencieuses.
+dépérir|refleurir|a|V|Faute d'entretien, le jardin *dépérit*.
+exode|afflux|a|N|L'*exode* rural a vidé les villages.
+animosité|sympathie|a|N|Une vive *animosité* oppose les deux candidats.
+pétillant|spirituel|s|A|Elle a un esprit *pétillant*.
+couronner|primer|s|V|Le jury a *couronné* un premier roman.
+pamphlet|libelle|s|N|Il publia un *pamphlet* contre le régime.
+laborieusement|difficilement|s|D|Le texte a été adopté *laborieusement*.
+croquer|dépeindre|s|V|Dans ses chroniques, il *croque* les travers de ses contemporains.
+poussif|soutenu|a|A|La croissance reste *poussive*.
+occulter|souligner|a|V|Le rapport *occulte* les aspects sociaux de la crise.
+récession|expansion|a|N|Le pays est entré en *récession*.
+modérément|démesurément|a|D|Il apprécie *modérément* ce genre d'humour.
+moribond|prospère|a|A|Le centre-ville, *moribond*, se vide de ses commerces.
+espiègle|malicieux|s|A|Un enfant *espiègle* aux yeux rieurs.
+endosser|assumer|s|V|Le ministre a *endossé* la responsabilité de l'échec.
+désarroi|trouble|s|N|Les familles sont plongées dans le *désarroi*.
+invariablement|immanquablement|s|D|Il arrive *invariablement* en retard.
+aiguiller|orienter|s|V|Le conseiller *aiguille* les élèves vers les filières adaptées.`,
+12:`décortiquer|analyser|s|V|Les experts ont *décortiqué* le projet de loi.
+ramassis|fatras|s|N|Ce livre n'est qu'un *ramassis* de clichés.
+cuisant|douloureux|s|A|Il a subi un échec *cuisant*.
+foncièrement|fondamentalement|s|D|C'est un homme *foncièrement* honnête.
+décrocher|obtenir|s|V|Elle a *décroché* un contrat important.
+glissant|sûr|a|A|Le ministre s'aventure sur un terrain *glissant*.
+marée|poignée|a|N|Une *marée* de manifestants a envahi la place.
+doper|pénaliser|a|V|Les aides publiques ont *dopé* les ventes de vélos.
+humblement|prétentieusement|a|D|Il a *humblement* reconnu son erreur.
+accalmie|recrudescence|a|N|Après une brève *accalmie*, les combats ont repris.
+dédale|labyrinthe|s|N|Il s'est perdu dans le *dédale* administratif.
+gageure|défi|s|N|Boucler ce chantier en six mois relève de la *gageure*.
+rechigner|renâcler|s|V|Les élèves *rechignent* à faire leurs devoirs.
+baume|réconfort|s|N|Ces mots ont été un *baume* pour les familles.
+éclipser|surclasser|s|V|Le jeune pianiste a *éclipsé* tous ses concurrents.
+poreux|perméable|s|A|La frontière entre fiction et réalité est *poreuse*.
+doctement|savamment|s|D|Il disserte *doctement* sur tous les sujets.
+dénouer|régler|s|V|Le médiateur a *dénoué* la crise.
+muscler|relâcher|a|V|Le gouvernement veut *muscler* les contrôles.
+insipide|captivant|a|A|Le film est d'une intrigue *insipide*.
+circonspection|crédulité|a|N|Il faut accueillir ces chiffres avec *circonspection*.
+somptueusement|pauvrement|a|D|La salle était *somptueusement* décorée.
+rayonnant|morne|a|A|Elle est apparue *rayonnante* après sa victoire.
+délaissé|prisé|a|A|Ce quartier *délaissé* attire désormais les artistes.
+rebuter|séduire|a|V|La complexité du formulaire *rebute* les usagers.
+subitement|progressivement|a|D|La température a chuté *subitement*.
+mutisme|volubilité|a|N|Le suspect s'est enfermé dans un *mutisme* total.
+salutaire|néfaste|a|A|Cette crise a eu un effet *salutaire*.
+hirsute|ébouriffé|s|A|Il est sorti du lit, *hirsute*.
+marotte|manie|s|N|Collectionner les timbres, c'est sa *marotte*.
+tremplin|marchepied|s|N|Ce festival a servi de *tremplin* à de jeunes artistes.
+fourbir|préparer|s|V|Les candidats *fourbissent* leurs arguments.
+prolifique|productif|s|A|Un auteur *prolifique* : un roman par an.
+lourdement|sévèrement|s|D|Il a été *lourdement* sanctionné.
+épauler|seconder|s|V|Sa sœur l'*épaule* dans la gestion de l'entreprise.
+disette|prospérité|a|N|Le pays a connu des années de *disette*.
+museler|libérer|a|V|Le régime *muselle* la presse.
+vénal|incorruptible|a|A|Un fonctionnaire *vénal* a été arrêté.
+courtoisement|grossièrement|a|D|Il nous a reçus *courtoisement*.
+éclore|avorter|a|V|De nombreux projets ont *éclos* grâce à ce financement.
+irriguer|alimenter|s|V|Les fonds européens *irriguent* l'économie régionale.
+frénésie|fièvre|s|N|La *frénésie* des achats de Noël a commencé.
+caustique|satirique|s|A|Il est connu pour son humour *caustique*.
+éminemment|hautement|s|D|C'est une question *éminemment* politique.
+panser|guérir|s|V|Le pays tente de *panser* ses plaies.`,
+13:`chicaner|ergoter|s|V|Ne *chicanons* pas sur des détails.
+aiguillon|stimulant|s|N|La concurrence agit comme un *aiguillon*.
+abruptement|brusquement|s|D|Il a mis fin *abruptement* à l'entretien.
+filandreux|embrouillé|s|A|Une explication *filandreuse* qui n'en finit pas.
+circonvenir|enjôler|s|V|L'escroc a *circonvenu* une vieille dame.
+chiche|généreux|a|A|Le patron est *chiche* en compliments.
+brimer|encourager|a|V|On ne doit pas *brimer* la créativité des enfants.
+acrimonie|douceur|a|N|Il parle de son ancien employeur avec *acrimonie*.
+fiévreusement|calmement|a|D|Les techniciens travaillent *fiévreusement* avant le lancement.
+cassant|aimable|a|A|Il répond toujours sur un ton *cassant*.
+héraut|porte-parole|s|N|Il s'est fait le *héraut* de la cause animale.
+éroder|saper|s|V|L'inflation *érode* la confiance des ménages.
+tâtonnements|essais|s|N|Après de longs *tâtonnements*, ils ont trouvé la solution.
+galopant|explosif|s|A|L'inflation *galopante* ruine les épargnants.
+singulièrement|particulièrement|s|D|La situation s'est *singulièrement* compliquée.
+circonscrire|maîtriser|s|V|Les pompiers ont *circonscrit* l'incendie.
+mièvre|énergique|a|A|Une chanson *mièvre* sur l'amour.
+enterrer|ranimer|a|V|Le gouvernement a *enterré* le projet de réforme.
+outrance|mesure|a|N|Son discours est empreint d'*outrance*.
+élégamment|maladroitement|a|D|Il s'est *élégamment* tiré d'affaire.
+se cabrer|s'incliner|a|V|Les salariés *se sont cabrés* face à la direction.
+éclatant|étriqué|a|A|L'équipe a remporté une victoire *éclatante*.
+vacillant|ferme|a|A|Il marchait d'un pas *vacillant*.
+dilettante|professionnel|a|N|Il pratique la peinture en *dilettante*.
+rétrograder|grimper|a|V|Le club a *rétrogradé* à la cinquième place.
+huée|ovation|a|N|Le ministre a été accueilli par des *huées*.
+pourfendre|stigmatiser|s|V|L'éditorialiste *pourfend* l'hypocrisie des élites.
+surenchère|escalade|s|N|Les deux candidats se livrent à une *surenchère* de promesses.
+saillant|marquant|s|A|Voici les faits *saillants* de l'année.
+outrageusement|exagérément|s|D|Le film a été *outrageusement* encensé.
+relayer|propager|s|V|Les réseaux sociaux ont *relayé* la rumeur.
+verrouiller|débloquer|a|V|Le parti a *verrouillé* le débat interne.
+sclérosé|agile|a|A|Une administration *sclérosée* résiste au changement.
+dégraissage|recrutement|a|N|Le *dégraissage* des effectifs touche 300 salariés.
+frauduleusement|légalement|a|D|Il a obtenu *frauduleusement* ce titre de séjour.
+plombé|renfloué|a|A|Des comptes *plombés* par les dettes.
+serpenter|sinuer|s|V|La route *serpente* entre les vignes.
+farouche|sauvage|s|A|Un chat *farouche* s'enfuit à notre approche.
+tarauder|tourmenter|s|V|Une question le *taraude* depuis des semaines.
+fiel|venin|s|N|Sa critique est pleine de *fiel*.
+éperdument|follement|s|D|Il est *éperdument* amoureux.
+choyer|gâter|s|V|Ses grands-parents le *choient*.`
+};
+
+</script>
+<script>
+// Expressions imagées — séries du 17/11 au 27/11. Format : expression|phrase (*forme*)|sens|piège littéral
+window.EXPR_RAW = {
+"17 nov.":`prendre des vessies pour des lanternes|Croire que ce régime fait maigrir en une semaine, c'est *prendre des vessies pour des lanternes*.|se tromper grossièrement, croire des absurdités|confondre deux objets d'éclairage anciens
+tenir la jambe à quelqu'un|Mon voisin m'a *tenu la jambe* une heure dans l'escalier.|retenir quelqu'un par un bavardage ennuyeux|soutenir quelqu'un qui a du mal à marcher
+monter en épingle|Les médias ont *monté en épingle* un incident sans gravité.|exagérer l'importance d'un fait mineur|fixer soigneusement un document au mur
+discuter à bâtons rompus|Nous avons *discuté à bâtons rompus* jusqu'à minuit.|parler librement, en passant d'un sujet à l'autre|se disputer violemment jusqu'à en venir aux mains
+graisser la patte à quelqu'un|Il a *graissé la patte* au douanier pour passer.|soudoyer quelqu'un, lui verser un pot-de-vin|soigner un animal blessé à la patte
+s'en laver les mains|Le directeur *s'en lave les mains* : « Ce n'est pas mon problème. »|décliner toute responsabilité dans une affaire|se purifier avant de commencer une tâche
+prendre la balle au bond|Quand le poste s'est libéré, elle a *pris la balle au bond*.|saisir immédiatement une occasion favorable|réagir avec agilité pendant un match
+tirer le diable par la queue|Depuis son licenciement, il *tire le diable par la queue*.|avoir de grandes difficultés financières|lutter contre une tentation très forte
+mettre la charrue avant les bœufs|Choisir la déco avant d'avoir la maison, c'est *mettre la charrue avant les bœufs*.|faire les choses dans le désordre|organiser le travail agricole avec méthode
+trié sur le volet|Les invités ont été *triés sur le volet*.|choisi avec un très grand soin|sélectionné au hasard, sans critère
+avoir plusieurs cordes à son arc|Traductrice et pianiste, elle *a plusieurs cordes à son arc*.|disposer de plusieurs compétences ou ressources|être très bien armé pour se défendre
+être aux abois|Criblée de dettes, l'entreprise *est aux abois*.|être dans une situation désespérée|être entouré de chiens qui aboient
+jouer les Cassandre|Arrête de *jouer les Cassandre*, tout va bien se passer !|prédire des malheurs sans être écouté|incarner une héroïne tragique au théâtre
+en mettre sa main au feu|Il est innocent, j'*en mettrais ma main au feu*.|affirmer quelque chose avec une totale certitude|prendre un risque physique inutile
+prendre le train en marche|Le parti a *pris le train en marche* de l'écologie.|se joindre à une action déjà engagée|monter dans un wagon au dernier moment
+se mettre au vert|Après ce scandale, il *s'est mis au vert* quelques mois.|se retirer à la campagne pour se reposer|adopter un mode de vie strictement écologique
+faire les quatre cents coups|Adolescent, il *a fait les quatre cents coups*.|mener une vie désordonnée, faire des bêtises|se battre avec acharnement contre ses ennemis
+passer un savon à quelqu'un|Son père lui *a passé un savon* pour ce retard.|réprimander vivement quelqu'un|aider quelqu'un à faire sa toilette
+être la cheville ouvrière de quelque chose|Elle *est la cheville ouvrière* du festival.|être l'élément essentiel d'une entreprise|être un simple ouvrier sans responsabilités
+tomber des nues|En apprenant sa démission, je *suis tombé des nues*.|être extrêmement surpris|avoir un accident en avion`,
+"19 nov.":`avoir l'esprit de l'escalier|J'*ai l'esprit de l'escalier* : la bonne réplique me vient toujours trop tard.|trouver la bonne réponse trop tard|avoir peur de monter les marches
+battre en brèche|Cette étude *bat en brèche* les idées reçues sur les jeunes.|attaquer et démolir un argument, une idée|ouvrir un passage dans un mur ennemi
+tirer à hue et à dia|Dans ce gouvernement, chacun *tire à hue et à dia*.|agir dans des directions contradictoires|conduire un attelage avec beaucoup d'adresse
+dorer la pilule|Inutile de lui *dorer la pilule*, dis-lui la vérité.|présenter sous un jour favorable une chose désagréable|rendre un médicament plus agréable à avaler
+c'est la bouteille à l'encre|Ce dossier fiscal, *c'est la bouteille à l'encre*.|c'est une situation obscure et embrouillée|c'est un récipient servant à écrire
+clouer le bec à quelqu'un|Sa réponse cinglante lui *a cloué le bec*.|réduire quelqu'un au silence|empêcher un oiseau de s'envoler
+faire ses choux gras de quelque chose|La presse people *fait ses choux gras* de ce divorce.|tirer profit d'une situation|cultiver un potager avec soin
+avoir la tête dans le guidon|À force d'*avoir la tête dans le guidon*, il a perdu de vue l'essentiel.|être absorbé par l'action sans prendre de recul|pédaler très vite en regardant la route
+se renvoyer l'ascenseur|Ces deux élus *se renvoient l'ascenseur* depuis des années.|se rendre mutuellement des services|habiter dans le même immeuble
+passer à la trappe|Le projet de piscine *est passé à la trappe*.|être oublié, abandonné|tomber dans un piège
+au pied levé|Elle a remplacé la soliste *au pied levé*.|sans préparation, à l'improviste|en dansant sur une seule jambe
+être au four et au moulin|Mère de trois enfants et cheffe d'entreprise, elle *est au four et au moulin*.|s'occuper de plusieurs choses à la fois|travailler comme boulangère et meunière
+faire une croix sur quelque chose|Il a dû *faire une croix sur* ses vacances.|renoncer définitivement à quelque chose|marquer d'un signe une date importante
+mettre du baume au cœur|Ce message de soutien m'*a mis du baume au cœur*.|apporter du réconfort|soigner une maladie cardiaque
+tresser des couronnes à quelqu'un|La critique *tresse des couronnes* au jeune réalisateur.|faire l'éloge appuyé de quelqu'un|préparer une cérémonie funéraire
+aller à vau-l'eau|Depuis le départ du directeur, tout *va à vau-l'eau*.|se dégrader, aller à la ruine|descendre une rivière en barque
+être monnaie courante|Les retards de train *sont monnaie courante* dans la région.|être fréquent, banal|avoir cours légal dans un pays
+se mettre en quatre|Ses hôtes *se sont mis en quatre* pour le recevoir.|faire tout son possible pour quelqu'un|se partager le travail entre quatre personnes
+prendre le pli|Il *a pris le pli* de se lever tôt.|prendre une habitude|repasser soigneusement ses vêtements
+avoir les mains liées|Je voudrais vous aider, mais *j'ai les mains liées*.|être empêché d'agir|être prisonnier, attaché`,
+"23 nov.":`tirer les vers du nez à quelqu'un|Le journaliste a fini par lui *tirer les vers du nez*.|faire parler quelqu'un habilement|soigner quelqu'un d'une infection
+faire amende honorable|Le ministre *a fait amende honorable* devant les députés.|reconnaître publiquement ses torts|payer une contravention sans protester
+battre la campagne|Le malade fiévreux *battait la campagne*.|divaguer, déraisonner|parcourir les champs à la recherche de gibier
+prendre la poudre d'escampette|À l'arrivée de la police, le voleur *a pris la poudre d'escampette*.|s'enfuir rapidement|faire usage d'une arme à feu
+mettre quelqu'un à l'index|Ce chercheur a été *mis à l'index* par ses pairs.|exclure, condamner quelqu'un|montrer quelqu'un du doigt pour l'appeler
+se faire porter pâle|La veille de l'examen, il *s'est fait porter pâle*.|se déclarer malade pour éviter une obligation|se maquiller pour paraître plus pâle
+brûler les étapes|Pour réussir vite, elle *a brûlé les étapes*.|aller trop vite, sauter des étapes nécessaires|détruire volontairement des documents
+crier au loup|À force de *crier au loup*, plus personne ne le croit.|donner l'alerte sans raison sérieuse|avertir un village de l'arrivée d'un animal
+se mettre au diapason de quelqu'un|Le nouveau venu *s'est mis au diapason* de l'équipe.|adopter l'attitude, le ton des autres|accorder son instrument avant un concert
+prendre des gants|Il n'*a pas pris de gants* pour lui annoncer son renvoi.|agir avec ménagement, avec délicatesse|se protéger les mains du froid
+mettre le feu aux poudres|Cette déclaration *a mis le feu aux poudres*.|déclencher un violent conflit|provoquer une explosion dans un entrepôt
+être à couteaux tirés|Les deux associés *sont à couteaux tirés*.|être en très mauvais termes|être armés et prêts à combattre
+jouer cartes sur table|Pour négocier, il faut *jouer cartes sur table*.|agir franchement, sans rien cacher|disputer une partie de cartes
+recoller les morceaux|Après leur dispute, ils tentent de *recoller les morceaux*.|se réconcilier après une rupture|réparer un objet brisé
+sortir de l'ornière|Le pays peine à *sortir de l'ornière*.|se tirer d'une situation difficile|dégager une voiture enlisée dans la boue
+avoir la main verte|Ma grand-mère *a la main verte* : tout pousse chez elle.|être doué pour le jardinage|avoir les mains tachées de peinture
+être sur le qui-vive|Depuis les cambriolages, les habitants *sont sur le qui-vive*.|être sur ses gardes, en alerte|être en bonne santé, plein de vie
+en faire tout un fromage|Il a raté un train, inutile d'*en faire tout un fromage* !|exagérer l'importance d'un incident|préparer un plat avec beaucoup d'ingrédients
+être aux petits soins pour quelqu'un|Les infirmières *sont aux petits soins pour* lui.|être très attentionné envers quelqu'un|soigner quelqu'un d'une blessure légère
+battre le fer pendant qu'il est chaud|Le client hésite : *battons le fer pendant qu'il est chaud*.|profiter d'une situation favorable sans attendre|travailler le métal à haute température`,
+"24 nov.":`avoir la dent dure|Ce critique *a la dent dure* envers les débutants.|être sévère dans ses critiques|avoir des dents en très bon état
+jeter le bébé avec l'eau du bain|Supprimer toute la réforme, ce serait *jeter le bébé avec l'eau du bain*.|rejeter le tout à cause d'un défaut|se débarrasser de quelque chose d'inutile
+être pendu aux lèvres de quelqu'un|Les élèves *étaient pendus aux lèvres* du conférencier.|écouter quelqu'un avec une attention passionnée|embrasser quelqu'un longuement
+faire tache d'huile|La grève *fait tache d'huile* dans tout le secteur.|se répandre progressivement|salir un vêtement de façon indélébile
+garder une poire pour la soif|Ne dépense pas tout : *garde une poire pour la soif*.|économiser en prévision des besoins futurs|emporter un fruit pour la route
+battre de l'aile|Leur couple *bat de l'aile* depuis quelque temps.|être en difficulté, décliner|s'envoler avec difficulté
+marcher sur des œufs|Avec ce client susceptible, je *marche sur des œufs*.|agir avec une extrême prudence|avancer en écrasant quelque chose
+mettre quelqu'un en boîte|Ses collègues adorent le *mettre en boîte*.|se moquer gentiment de quelqu'un|enfermer quelqu'un contre son gré
+se croire sorti de la cuisse de Jupiter|Depuis sa promotion, il *se croit sorti de la cuisse de Jupiter*.|se croire supérieur aux autres|avoir des origines mythologiques
+avoir un train de retard|Sur le numérique, l'administration *a un train de retard*.|être en retard sur l'évolution des choses|arriver après le départ de son train
+une tête brûlée|Ce pilote est *une tête brûlée*.|une personne téméraire qui aime le risque|une personne victime d'une insolation
+boire la tasse|Avec la crise, beaucoup d'investisseurs *ont bu la tasse*.|subir un échec, une perte|avaler de l'eau en nageant
+avoir la tête sur les épaules|Malgré son jeune âge, elle *a la tête sur les épaules*.|être raisonnable, équilibré|avoir une bonne posture
+mettre la pédale douce|Après les critiques, le ministre *a mis la pédale douce*.|modérer son action, ses propos|ralentir prudemment en voiture
+tenir la route|Ton argumentation ne *tient* pas *la route*.|être cohérent, solide|avoir une bonne adhérence sur l'asphalte
+un cheval de bataille|La lutte contre la fraude est son *cheval de bataille*.|un thème favori qu'on défend sans cesse|une monture militaire bien dressée
+faire les frais de quelque chose|Ce sont les petits commerçants qui *font les frais de* la crise.|subir les conséquences fâcheuses de quelque chose|payer les dépenses d'une opération
+c'est la croix et la bannière|Pour obtenir un rendez-vous, *c'est la croix et la bannière*.|c'est extrêmement compliqué|c'est une cérémonie religieuse
+être aux premières loges|Habitant en face, il *était aux premières loges* pour l'incendie.|être bien placé pour voir un événement|avoir les meilleures places au théâtre
+rester de marbre|Face aux supplications, le juge *est resté de marbre*.|rester impassible, ne montrer aucune émotion|rester immobile comme une statue`,
+"25 nov.":`prêter le flanc à la critique|Ce rapport bâclé *prête le flanc à la critique*.|s'exposer aux critiques|offrir son aide aux journalistes
+ruer dans les brancards|Les infirmières *ruent dans les brancards*.|se révolter, protester vivement|transporter des blessés en courant
+verser des larmes de crocodile|Il *verse des larmes de crocodile* sur ses victimes.|manifester un chagrin hypocrite|pleurer de façon très bruyante
+emboîter le pas à quelqu'un|Les autres pays *ont emboîté le pas* à la France.|suivre l'exemple de quelqu'un|marcher exactement derrière quelqu'un
+mettre le holà à quelque chose|Il est temps de *mettre le holà* à ces abus.|mettre fin à un excès, arrêter|saluer quelqu'un bruyamment
+faire cavalier seul|Sur ce dossier, l'Allemagne *a fait cavalier seul*.|agir seul, sans se concerter|monter à cheval sans compagnon
+être logé à la même enseigne|Face à la crise, nous *sommes* tous *logés à la même enseigne*.|être dans la même situation|habiter dans le même hôtel
+tenir le couteau par le manche|Dans cette négociation, c'est l'acheteur qui *tient le couteau par le manche*.|être en position de force|savoir se servir des ustensiles
+avoir l'oreille de quelqu'un|Ce conseiller *a l'oreille* du président.|être écouté avec faveur par quelqu'un|entendre parfaitement quelqu'un
+faire chorus|Tous les commentateurs *ont fait chorus* pour condamner l'attentat.|se joindre aux autres pour approuver ou blâmer|chanter dans une chorale
+faire ses premières armes|Il *a fait ses premières armes* dans un journal local.|débuter dans une carrière|apprendre à manier une arme
+prendre son courage à deux mains|Elle *a pris son courage à deux mains* et a parlé.|surmonter sa peur pour agir|porter seul un objet très lourd
+mettre la barre haut|Pour son premier film, il *a mis la barre haut*.|se fixer des objectifs ambitieux|régler la hauteur d'un saut en athlétisme
+faire florès|Ce genre de séries *fait florès* auprès des adolescents.|obtenir un grand succès|cultiver des fleurs avec succès
+haut la main|Elle a remporté le concours *haut la main*.|facilement, avec une nette supériorité|en levant le bras pour voter
+un panier de crabes|Ce conseil d'administration est *un panier de crabes*.|un milieu où chacun cherche à nuire aux autres|un plat de fruits de mer
+se tailler la part du lion|Les actionnaires *se sont taillé la part du lion*.|s'attribuer la plus grosse part|découper une viande pour un fauve
+mettre au placard|Après le scandale, le directeur a été *mis au placard*.|écarter quelqu'un de toute responsabilité|ranger soigneusement ses affaires
+l'arbre qui cache la forêt|Ce succès isolé est *l'arbre qui cache la forêt*.|un détail qui masque un problème plus vaste|un obstacle qui gêne la vue en randonnée
+jeter le manche après la cognée|Malgré l'échec, ne *jette* pas *le manche après la cognée*.|tout abandonner par découragement|se débarrasser d'un outil cassé`,
+"26 nov.":`jeter son bonnet par-dessus les moulins|À cinquante ans, elle *a jeté son bonnet par-dessus les moulins*.|braver les convenances, vivre sans contraintes|perdre son chapeau à cause du vent
+c'est l'hôpital qui se moque de la charité|Lui, me reprocher mes retards ? *C'est l'hôpital qui se moque de la charité* !|reprocher à autrui un défaut qu'on a soi-même|critiquer les institutions médicales
+cracher dans la soupe|Après avoir tant profité du système, il *crache dans la soupe*.|critiquer ce dont on tire avantage|refuser un plat qu'on n'aime pas
+un marché de dupes|Cet accord s'est révélé *un marché de dupes*.|un accord où l'une des parties est trompée|une foire où l'on vend des contrefaçons
+tendre la perche à quelqu'un|Le jury lui *a tendu la perche*, mais il n'a pas compris.|offrir à quelqu'un l'occasion de se tirer d'embarras|aider quelqu'un à pêcher
+passer la main|Après trente ans de règne, le fondateur *a passé la main*.|céder sa place, ses responsabilités|serrer la main en signe de paix
+ménager ses arrières|Avant de démissionner, il *a ménagé ses arrières*.|se garder une solution de repli|protéger son dos d'une attaque
+pédaler dans la semoule|Depuis le début du projet, l'équipe *pédale dans la semoule*.|s'agiter sans aboutir à rien|faire du vélo dans un champ de blé
+faire le jeu de quelqu'un|En se divisant, l'opposition *fait le jeu* du gouvernement.|servir involontairement les intérêts de quelqu'un|participer à une partie avec quelqu'un
+fier comme Artaban|Avec sa médaille, il était *fier comme Artaban*.|extrêmement fier|noble comme un ancien roi
+à cor et à cri|Les habitants réclament *à cor et à cri* une nouvelle école.|avec insistance, à grand bruit|en jouant d'un instrument de chasse
+une usine à gaz|Cette réforme fiscale est *une usine à gaz*.|un dispositif inutilement complexe|un site industriel dangereux
+mettre de l'huile dans les rouages|Le médiateur a su *mettre de l'huile dans les rouages*.|faciliter les relations, apaiser les tensions|entretenir une machine
+faire boule de neige|La pétition *a fait boule de neige*.|prendre de plus en plus d'ampleur|jouer dans la neige en hiver
+le chant du cygne|Ce dernier concert fut *le chant du cygne* du ténor.|la dernière œuvre, le dernier éclat avant la fin|une mélodie douce et mélancolique
+avoir le couteau sous la gorge|Il a signé parce qu'il *avait le couteau sous la gorge*.|être contraint d'agir sous la menace|être victime d'une agression armée
+prendre le pouls de|Le ministre fait la tournée des régions pour *prendre le pouls* de l'opinion.|évaluer l'état d'une situation, d'une opinion|examiner un patient
+battre en retraite|Face aux protestations, le maire *a battu en retraite*.|reculer, renoncer à ses positions|cesser de travailler
+faire le grand écart|Le parti *fait le grand écart* entre écologie et industrie.|concilier des positions opposées|réaliser une figure de gymnastique
+un coup de Jarnac|Son associé lui a porté *un coup de Jarnac*.|un coup déloyal et inattendu|une technique d'escrime classique`,
+"27 nov.":`prendre langue avec quelqu'un|Le maire *a pris langue avec* les syndicats.|entrer en contact avec quelqu'un|apprendre une langue étrangère
+voir midi à sa porte|Il *voit midi à sa porte* et ignore l'avis des autres.|juger selon son seul point de vue|être très ponctuel
+clouer quelqu'un au pilori|La presse *a cloué* le ministre *au pilori*.|dénoncer publiquement quelqu'un, l'accabler|enfermer quelqu'un dans une prison
+être dans les petits papiers de quelqu'un|Il *est dans les petits papiers* du directeur.|bénéficier de la faveur de quelqu'un|figurer dans les archives de quelqu'un
+faire des ronds de jambe|Il *fait des ronds de jambe* à tous les décideurs.|faire des politesses exagérées|danser avec une grande élégance
+porter le chapeau|C'est le stagiaire qui *a porté le chapeau*.|être tenu pour responsable d'un échec|suivre la mode vestimentaire
+prendre de court|Sa démission a *pris* tout le monde *de court*.|surprendre, prendre au dépourvu|emprunter le chemin le plus rapide
+tomber sous le sens|Que l'eau soit indispensable, cela *tombe sous le sens*.|être évident|être perçu par les organes sensoriels
+mener grand train|Malgré ses dettes, il *mène grand train*.|vivre dans le luxe|conduire une locomotive
+à la petite semaine|Le gouvernement gère la crise *à la petite semaine*.|sans vision d'ensemble, au jour le jour|pendant une courte période de vacances
+arriver dans un fauteuil|Le candidat sortant *est arrivé dans un fauteuil*.|gagner très facilement|se déplacer en chaise roulante
+un coup de théâtre|L'aveu du témoin fut *un coup de théâtre*.|un rebondissement inattendu|une scène violente dans une pièce
+muet comme une carpe|Interrogé par la police, il est resté *muet comme une carpe*.|absolument silencieux|incapable de parler à cause d'une maladie
+tenir en haleine|Ce thriller *tient* le lecteur *en haleine* jusqu'au bout.|maintenir l'attention, le suspense|faire retenir sa respiration
+coiffer au poteau|Le favori s'est fait *coiffer au poteau*.|devancer quelqu'un de justesse|arranger les cheveux de quelqu'un
+mettre le pied à l'étrier à quelqu'un|Son professeur lui *a mis le pied à l'étrier*.|aider quelqu'un à débuter|apprendre à quelqu'un à monter à cheval
+être dans le rouge|Les comptes de l'association *sont dans le rouge*.|être en déficit|être très en colère
+faire mauvais ménage avec|Le sport de haut niveau *fait mauvais ménage avec* la fête.|être incompatible avec|mal entretenir sa maison
+reculer pour mieux sauter|Repousser la réforme, c'est *reculer pour mieux sauter*.|retarder une échéance inévitable|prendre de l'élan pour un saut
+avoir l'étoffe de|Ce jeune joueur *a l'étoffe d'*un champion.|avoir les qualités nécessaires pour devenir|porter les vêtements de`
+};
+
+</script>
+<script>
+// Mots de la même famille — séries du 17/11 au 27/11. Format : mot de base|réponse|phrase (___)
+window.FAM_RAW = {
+"17 nov.":`DIMANCHE|s'endimanchent|Pour le mariage, tous les villageois ___.
+RAT|dératiser|La mairie a dû ___ les caves de l'immeuble.
+TESTAMENT|tester|Avant de mourir, le vieil homme a voulu ___ en faveur de sa nièce.
+RHUME|s'enrhumer|Couvre-toi bien si tu ne veux pas ___.
+PIÉTON|piétonniser|La municipalité envisage de ___ tout le centre historique.
+PATRIE|s'expatrier|Faute d'emploi, de nombreux diplômés choisissent de ___.
+ANONYME|anonymiser|Les copies sont ___ avant la correction.
+DÉSERT|se désertifier|Sans pluie, ces terres risquent de ___.
+ROMAN|romancer|Le cinéaste a largement ___ la vie du peintre.
+THÉÂTRE|théâtraliser|Il a tendance à ___ le moindre incident.
+CANAILLE|s'encanailler|Ces bourgeois aimaient ___ dans les bals populaires.
+COUDE|accoudé|Il restait ___ au comptoir, l'air pensif.
+HARDI|s'enhardir|Avec l'expérience, la jeune avocate a fini par ___.
+BUÉE|embuées|Le froid a laissé les vitres ___.
+DEUIL|endeuillé|Cet accident a ___ tout le village.
+ÉLAGUER|élagage|L'___ des platanes aura lieu en mars.
+NOYER|noyade|Chaque été, la ___ reste une cause importante de décès.
+DÉCHOIR|déchéance|Le roman raconte la lente ___ d'une grande famille.
+SURSEOIR|sursis|Il a été condamné à deux ans de prison avec ___.
+S'ABSTENIR|abstention|Le taux d'___ a atteint un record.
+SE POURVOIR|pourvoi|L'avocat a formé un ___ en cassation.
+OBTENIR|obtention|L'___ du visa a pris six mois.
+MAINTENIR|maintien|Les syndicats exigent le ___ des emplois.
+CLORE|clôture|La ___ des inscriptions est fixée au 15 mai.
+MOUDRE|mouture|Ce café d'une ___ très fine convient aux machines à expresso.
+ALLOCATION|allouer|L'État va ___ 2 millions d'euros à la recherche.
+PERPÉTRATION|perpétré|Le crime a été ___ en pleine nuit.
+PROHIBITION|prohibé|L'usage de ce pesticide est désormais ___.
+EXHUMATION|exhumer|Le juge a ordonné d'___ le corps.
+OMISSION|omis|Vous avez ___ de signer le formulaire.
+ATTENTAT|attenter|Il a été accusé d'avoir voulu ___ à la vie du président.
+COULEUR|colorer|Le safran sert à ___ le riz.
+FRICHE|défricher|Il a fallu ___ ce terrain abandonné.
+PIERRE|épierrer|Avant de semer, le paysan doit ___ son champ.
+HERBE|désherber|Elle passe ses dimanches à ___ son jardin.
+BOUTURE|bouturer|On peut facilement ___ un géranium.
+COMPOST|composter|Le quartier a appris à ___ ses déchets organiques.`,
+"19 nov.":`ÉLECTRICITÉ|électrifier|Il a fallu vingt ans pour ___ toutes les campagnes.
+TRISTE|s'attrister|Il ne faut pas ___ pour si peu.
+SEPT|septuplé|En dix ans, le prix du terrain a ___.
+BRUME|embrumé|Le vin lui avait ___ l'esprit.
+DIGUE|endiguer|Les autorités tentent d'___ la vague de violence.
+ENCLAVE|désenclaver|Le nouveau pont doit ___ la presqu'île.
+HÉRITAGE|déshérité|Furieux, le père a ___ son fils aîné.
+LUNE|aluni|Le module a ___ en juillet 1969.
+POUMON|s'époumonait|Le supporter ___ à encourager son équipe.
+NATURE|dénaturé|Le journaliste a ___ mes propos.
+AMÉRICAIN|s'américanise|Le vocabulaire des affaires ___ de plus en plus.
+BOURBE|s'embourber|Le camion a fini par ___ dans le chemin.
+BRUIT|ébruitée|L'affaire a été ___ par un stagiaire.
+POLLUTION|dépolluer|Il faudra des décennies pour ___ ce site industriel.
+GUERRE|s'aguerrir|Ces stages permettent aux jeunes officiers de ___.
+VAINCRE|victoire|La ___ de l'équipe a surpris les pronostiqueurs.
+CHOIR|chute|La ___ du mur de Berlin a marqué la fin d'une époque.
+SURVIVRE|survie|La ___ de cette espèce dépend de nos efforts.
+TONDRE|tonte|La ___ des moutons a lieu au printemps.
+SAUVER|sauvetage|Le ___ des mineurs a duré trois jours.
+ABSOUDRE|absolution|Le prêtre lui a donné l'___.
+DÉGELER|dégel|Le ___ des relations diplomatiques se confirme.
+ÉMETTRE|émissions|Il faut réduire les ___ de gaz à effet de serre.
+BOUSCULER|bousculade|Une ___ a fait plusieurs blessés à l'entrée du stade.
+PIQUER|piqûre|Une ___ de guêpe peut être dangereuse.
+EXAUCEMENT|exaucé|Son vœu le plus cher a été ___.
+ENQUÊTE|s'enquérir|Il a téléphoné pour ___ de la santé de sa mère.
+AFFLEUREMENT|affleurent|À marée basse, les rochers ___.
+PALLIATIF|pallier|Des bénévoles tentent de ___ le manque d'enseignants.
+DÉFIANCE|se défier|Il a appris à ___ des belles promesses.
+IMMIXTION|s'immiscer|Il refuse de ___ dans les affaires de sa sœur.
+BÉTON|bétonné|Le littoral a été entièrement ___.
+IMPERMÉABLE|imperméabiliser|Il faut ___ la toiture avant l'hiver.
+GORGE|engorgé|Le réseau routier est ___ aux heures de pointe.
+JAUNE|jaunissent|À l'automne, les feuilles ___.
+VÉGÉTAL|végétaliser|La ville veut ___ les cours d'école.`,
+"23 nov.":`TROUPE|s'attroupent|Des curieux ___ autour de l'accident.
+NÉANT|anéanti|Le tremblement de terre a ___ la ville.
+CRASSE|encrassé|Le filtre, ___, ne laisse plus passer l'air.
+AVENTURE|s'aventurer|Il est déconseillé de ___ seul en montagne.
+TERRE|atterri|L'avion a ___ avec deux heures de retard.
+GOUFFRE|s'engouffre|Le vent ___ dans la cheminée.
+ALPHABET|alphabétiser|L'association aide à ___ les adultes.
+HUIT|octuplé|Le nombre d'abonnés a ___ en un an.
+PITIÉ|s'apitoyer|Il ne sert à rien de ___ sur son sort.
+CHAÎNE|enchaîné|Le boxeur a ___ les coups.
+EXIL|s'exiler|Menacé, l'écrivain a dû ___.
+ÉTANCHE|étanchéifier|Il faut ___ la terrasse avant les pluies.
+PAVÉ|pavée|La cour, ___ à l'ancienne, fait le charme de la maison.
+PÂLE|pâlit|En apprenant la nouvelle, il ___.
+MUSÉE|muséifier|Certains craignent de ___ le centre historique de Venise.
+COUDRE|couture|Elle a appris la ___ avec sa grand-mère.
+APPELER|appel|L'accusé a fait ___ de sa condamnation.
+TRAHIR|trahison|Il n'a jamais pardonné cette ___.
+LICENCIER|licenciement|Le ___ de 200 salariés a été annoncé hier.
+PONDRE|ponte|La ___ des tortues a lieu la nuit.
+AVOUER|aveu|L'___ du suspect a relancé l'enquête.
+RÉSOUDRE|résolution|L'ONU a adopté une ___ sur le climat.
+ADHÉRER|adhésion|L'___ de ce pays à l'Union européenne est en discussion.
+ASSAILLIR|assaut|Les soldats ont donné l'___ à l'aube.
+BOUILLIR|ébullition|Portez l'eau à ___ avant d'y jeter les pâtes.
+INVOCATION|invoquer|Il ne peut ___ aucune excuse valable.
+ABJURATION|abjurer|Galilée fut contraint d'___ ses théories.
+ENDUIT|enduire|Il faut ___ le mur avant de le peindre.
+ASTREINTE|astreint|Le médecin de garde est ___ à rester joignable.
+RECONDUCTION|reconduire|Le conseil a décidé de ___ le directeur dans ses fonctions.
+DILAPIDATION|dilapidé|Il a ___ l'héritage familial.
+INTERPOSITION|s'interposer|Le policier a dû ___ entre les deux hommes.
+PETIT|rapetissé|Au lavage, mon pull a ___.
+DÉSOLATION|se désoler|Il ne sert à rien de ___, agissons !
+CREUX|se creuser|Les inégalités ne cessent de ___.
+FISSURE|se fissurer|Les murs commencent à ___.
+FREIN|freiner|Le conducteur n'a pas eu le temps de ___.`,
+"24 nov.":`SEL|dessaler|Il faut ___ la morue pendant vingt-quatre heures.
+BRUN|bruni|Le soleil a ___ sa peau.
+SANG|ensanglanté|La guerre a ___ la région.
+EXTASE|s'extasient|Les touristes ___ devant la cathédrale.
+CRÈME|écrémé|Il ne boit que du lait ___.
+AMORCE|désamorcé|Le démineur a ___ la bombe.
+GOSIER|s'égosiller|Inutile de ___, personne ne t'écoute.
+EMBUSCADE|s'embusquer|Les chasseurs vont ___ derrière les haies.
+SEREIN|rasséréné|Ses paroles m'ont ___.
+VASE|s'envase|Faute d'entretien, le port ___.
+POURPRE|s'empourpra|Gênée, la jeune fille ___.
+DRAME|dédramatiser|Il faut ___ l'échec scolaire.
+RITE|ritualiser|Les enfants ont besoin de ___ le coucher.
+DOULEUR|endolori|Il se réveilla, le dos ___.
+COUPABLE|déculpabiliser|Ce livre aide les parents à ___.
+REFAIRE|réfection|La ___ de la chaussée bloque la circulation.
+SE RENDRE|reddition|Les rebelles ont refusé la ___.
+CONTREFAIRE|contrefaçon|La ___ de produits de luxe coûte cher aux marques.
+ABATTRE|abattage|L'___ des arbres malades a commencé.
+RESTREINDRE|restrictions|De nouvelles ___ d'eau ont été décidées.
+AMONCELER|amoncellement|Un ___ de déchets bloque la rue.
+SECOUER|secousse|On a ressenti une légère ___ sismique.
+FÊLER|fêlure|Une ___ est apparue sur le vase.
+BAIGNER|baignade|La ___ est interdite sur cette plage.
+APPUYER|appui|Le projet a reçu l'___ du ministre.
+DÉCLAMATION|déclamer|Le comédien aime ___ des vers de Racine.
+DISPENSE|dispensé|Il a été ___ de sport pour raisons médicales.
+HAUSSE|rehausser|Ce bijou vient ___ l'élégance de sa tenue.
+INGÉRENCE|s'ingérer|Un État ne doit pas ___ dans les affaires d'un autre.
+DISSÉMINATION|disséminés|Les membres de la famille sont ___ aux quatre coins du monde.
+AFFAISSEMENT|s'est affaissé|Sous le poids de la neige, le toit ___.
+QUEUE|équeuter|Commencez par ___ les fraises.
+NOYAU|dénoyauter|Il faut ___ les cerises avant de faire le clafoutis.
+CARAMEL|caraméliser|Laissez ___ les oignons à feu doux.
+ÉCUME|écumer|Pensez à ___ le bouillon.
+ÉTIQUETTE|étiqueter|Il a fallu ___ tous les échantillons.`,
+"25 nov.":`RYTHME|rythmé|Le travail agricole est ___ par les saisons.
+FÉMININ|se féminiser|La profession de médecin tend à ___.
+VERS|versifier|Il aime ___ les fables qu'il invente.
+GRANGE|engranger|Le parti espère ___ des voix au second tour.
+BOUTEILLE|embouteillé|Le périphérique est ___ chaque matin.
+LIQUIDE|se liquéfier|Sous l'effet de la chaleur, le métal commence à ___.
+CORDE|s'encorder|Les alpinistes doivent ___ avant de traverser le glacier.
+COURROUX|courroucé|Le roi, ___, chassa le messager.
+MINE|déminer|Il faudra des années pour ___ la région.
+PASSION|dépassionner|Il faut ___ le débat sur l'immigration.
+PROFESSIONNEL|se professionnaliser|Le football féminin commence à ___.
+CLOISON|décloisonner|La réforme vise à ___ les disciplines.
+TÉNÈBRES|s'enténèbre|À l'approche de l'orage, le ciel ___.
+LANGUEUR|s'alanguir|Il aimait ___ au soleil.
+MÉDIA|médiatisé|Ce procès très ___ a passionné l'opinion.
+PARAÎTRE|parution|La ___ de son roman est prévue en janvier.
+TRAIRE|traite|La ___ des vaches se fait à l'aube.
+SE RÉTRACTER|rétractation|La ___ du témoin a semé le doute.
+S'INSURGER|insurrection|L'___ a été réprimée dans le sang.
+TORDRE|torsion|Le câble a cédé sous l'effet de la ___.
+MAUDIRE|malédiction|Une ___ pèserait sur cette famille.
+SE DÉSISTER|désistement|Le ___ du candidat profite à son adversaire.
+PÉTRIR|pétrissage|Le ___ de la pâte demande de la patience.
+MÉPRISER|mépris|Il traite ses employés avec ___.
+ÉCHOIR|échéance|L'___ du prêt approche.
+CONJURATION|conjurer|Le gouvernement cherche à ___ la crise.
+DISSECTION|disséquer|En biologie, les élèves doivent ___ une grenouille.
+DÉROGATION|déroger|Nul ne peut ___ à cette règle.
+PUR|épurer|Il faut ___ les eaux usées avant de les rejeter.
+AVAL|avalisé|Le conseil a ___ la proposition.
+GOURD|engourdi|Le froid lui avait ___ les doigts.
+GOUDRON|goudronner|La commune va ___ le chemin.
+JALON|jalonné|Son parcours est ___ de succès.
+REFUGE|se réfugier|Les habitants ont dû ___ dans les églises.
+FOISON|foisonnent|Les idées ___ dans ce séminaire.
+SÉCURITÉ|sécuriser|Il faut ___ l'accès au bâtiment.`,
+"26 nov.":`NUAGE|s'ennuage|Le ciel ___ en fin de journée.
+JOLI|enjolivé|Il a ___ son récit pour impressionner.
+ÉTOFFE|étoffer|Il faudrait ___ votre introduction.
+HIÉRARCHIE|hiérarchiser|Apprenez à ___ vos priorités.
+PIERRE|pétrifié|___ par la peur, il ne pouvait plus bouger.
+CRIMINEL|criminaliser|Certains veulent ___ la consommation de cannabis.
+BÂTARD|s'abâtardir|Une langue peut ___ au contact du jargon.
+SCLÉROSE|se scléroser|Sans renouvellement, une administration finit par ___.
+STATUE|statufier|On a voulu ___ le héros national.
+RÉGIMENT|s'enrégimenter|Il refuse de ___ dans un parti.
+FIÈVRE|s'enfiévrer|La foule commençait à ___.
+HUÉE|hué|L'arbitre a été ___ par le public.
+PESANT|s'appesantir|Inutile de ___ sur ce détail.
+TERRE|enterré|Le projet a été discrètement ___.
+DÉTRUIRE|destruction|La ___ de la forêt menace la faune.
+NAÎTRE|naissance|La ___ de leur fille les a comblés.
+REMERCIER|remerciements|Je vous adresse mes plus vifs ___.
+HAÏR|haine|La ___ ne mène à rien.
+DÉCOUVRIR|découverte|Cette ___ a révolutionné la médecine.
+FEINDRE|feinte|Le joueur a trompé le gardien par une ___.
+TRIER|tri|Le ___ sélectif progresse dans les foyers.
+TRAVERSER|traversée|La ___ de l'Atlantique a duré dix jours.
+S'ÉVANOUIR|évanouissement|Un ___ l'a conduit aux urgences.
+ÉLIRE|élection|L'___ présidentielle aura lieu au printemps.
+HABILITATION|habilité|Seul un notaire est ___ à rédiger cet acte.
+OPPRESSION|oppressé|Il se sentait ___ dans cette foule.
+DÉNI|dénier|On ne peut lui ___ un certain talent.
+IMPUTATION|imputé|L'accident a été ___ à une erreur humaine.
+INGÉNIEUX|s'ingénie|Il ___ à compliquer les choses.
+RELAXE|relaxé|Faute de preuves, le prévenu a été ___.
+ÉCAILLE|s'écaille|La peinture des volets ___.
+VERNIS|vernir|Il faut poncer avant de ___ le meuble.
+ROUILLE|rouillé|Le portail, tout ___, grince.
+MOISISSURE|moisir|Ne laisse pas ___ le pain.`,
+"27 nov.":`URBAIN|s'urbanise|La région ___ à grande vitesse.
+FLOU|flouter|Les journalistes doivent ___ le visage des mineurs.
+PANIQUE|paniquer|Surtout, ne vous laissez pas ___.
+FAMILIER|se familiariser|Il lui a fallu un mois pour ___ avec le logiciel.
+LAS|se lasser|On finit par ___ de ses éternelles plaintes.
+PACTE|pactiser|Il refuse de ___ avec l'ennemi.
+COALITION|se coaliser|Les petits partis ont décidé de ___.
+FENÊTRE|défenestrés|En 1618, des émissaires furent ___ à Prague.
+PÉPIN|épépiner|Il faut ___ les raisins pour la confiture.
+INVENTAIRE|inventorier|Le notaire doit ___ les biens du défunt.
+IDÉAL|idéaliser|Il a tendance à ___ son enfance.
+ENTHOUSIASME|s'enthousiasmer|Le public a commencé à ___ dès la première chanson.
+OBSCUR|s'obscurcir|L'horizon économique ne cesse de ___.
+RACINE|déraciné|L'exil l'a profondément ___.
+JOINDRE|jonction|La ___ des deux cortèges a eu lieu place de la République.
+SE MÉPRENDRE|méprise|Il a été arrêté par ___.
+NIVELER|nivellement|Certains craignent un ___ par le bas.
+PARTIR|départ|Le ___ du train est retardé.
+PROMETTRE|promesse|Il n'a pas tenu sa ___.
+ÉTREINDRE|étreinte|Ils se sont séparés après une longue ___.
+SOUTENIR|soutien|Je vous remercie de votre ___.
+SE DÉROBER|dérobade|Sa ___ face aux questions a surpris.
+FICHER|fichage|Le ___ des citoyens inquiète les associations.
+NUIRE|nuisances|Les riverains se plaignent des ___ sonores.
+INFÉRENCE|inférer|De ces indices, on peut ___ qu'il était présent.
+RÉPROBATION|réprouve|La morale ___ ce comportement.
+ALTÉRATION|altéré|L'humidité a ___ les documents.
+ÉVICTION|évincé|Il a été ___ de la direction.
+ÉMAIL|émaillé|Son discours était ___ d'anecdotes.
+FEUILLE|effeuiller|Les enfants s'amusent à ___ des marguerites.
+TÊTE|étêter|Le jardinier a dû ___ les saules.
+SAC|ensacher|Les ouvriers doivent ___ le ciment.
+PAILLE|pailler|Il faut ___ les fraisiers avant l'été.
+BUTTE|butter|Le jardinier va ___ les pommes de terre.`
+};
+
+</script>
+<script>
+// Antonymes complémentaires
+window.SYN_RAW[14]=`laxiste|rigoureux|a|A|Un éducateur *laxiste* laisse tout passer.
+véhément|mesuré|a|A|L'avocat a prononcé un plaidoyer *véhément*.
+orthodoxe|hétérodoxe|a|A|La banque centrale mène une politique monétaire très *orthodoxe*.
+précoce|tardif|a|A|Un gel *précoce* a détruit les vendanges.
+tangible|impalpable|a|A|Les élèves ont fait des progrès *tangibles*.
+indulgent|impitoyable|a|A|Le jury s'est montré *indulgent* envers les candidats.
+opaque|transparent|a|A|Le financement de ce parti reste *opaque*.
+sédentaire|nomade|a|A|Ces peuples sont devenus *sédentaires* au néolithique.
+fébrile|serein|a|A|À la veille des élections, les marchés restent *fébriles*.
+hétérogène|homogène|a|A|Le professeur doit gérer une classe très *hétérogène*.
+intègre|corrompu|a|A|Le pays a besoin de magistrats *intègres*.
+fastidieux|passionnant|a|A|La saisie des données est un travail *fastidieux*.
+prodigalité|avarice|a|N|Sa *prodigalité* a ruiné la famille.
+zèle|nonchalance|a|N|Le nouveau stagiaire exécute ses tâches avec *zèle*.
+allégeance|insoumission|a|N|Les seigneurs ont prêté *allégeance* au nouveau roi.
+exaltation|accablement|a|N|Il parlait de son projet avec *exaltation*.
+sollicitude|indifférence|a|N|Les infirmières entourent les patients de *sollicitude*.
+sagacité|balourdise|a|N|Le détective fait preuve d'une grande *sagacité*.
+véracité|fausseté|a|N|Les enquêteurs doutent de la *véracité* de son témoignage.
+pérennité|précarité|a|N|La *pérennité* du régime de retraite est en jeu.
+excédent|déficit|a|N|La balance commerciale affiche un *excédent* record.
+mépris|considération|a|N|Il traite ses subordonnés avec *mépris*.
+faste|simplicité|a|N|Le couronnement a été célébré avec un *faste* inouï.
+prolifération|raréfaction|a|N|La *prolifération* des algues vertes inquiète les pêcheurs.
+duplicité|franchise|a|N|Sa *duplicité* a fini par éclater au grand jour.
+vigilance|négligence|a|N|La *vigilance* du contrôleur a permis d'éviter l'accident.
+restreindre|élargir|a|V|Le gouvernement veut *restreindre* l'accès aux aides sociales.
+abroger|promulguer|a|V|Le Parlement a *abrogé* cette loi controversée.
+blâmer|féliciter|a|V|Le jury a *blâmé* le candidat pour son plagiat.
+accroître|réduire|a|V|L'entreprise a *accru* sa production de 20 %.
+éclaircir|obscurcir|a|V|Ces explications ont enfin *éclairci* le mystère.
+acquitter|condamner|a|V|Faute de preuves, le tribunal l'a *acquitté*.
+décliner|accepter|a|V|Il a poliment *décliné* l'invitation du ministre.
+favoriser|contrarier|a|V|Le climat doux *favorise* la culture de la vigne.
+honorer|bafouer|a|V|Le gouvernement a *honoré* tous ses engagements.
+s'apaiser|s'envenimer|a|V|La querelle a fini par *s'apaiser*.
+se raréfier|se multiplier|a|V|L'eau potable *se raréfie* dans la région.
+s'enrichir|s'appauvrir|a|V|Les spéculateurs *se sont enrichis* pendant la crise.
+délibérément|involontairement|a|D|Il a *délibérément* omis ce détail dans son rapport.
+prudemment|témérairement|a|D|Le gouvernement avance *prudemment* sur ce dossier.
+parcimonieusement|généreusement|a|D|L'eau est distribuée *parcimonieusement* aux réfugiés.
+furtivement|ostensiblement|a|D|Il consulta *furtivement* sa montre pendant la réunion.
+superficiellement|minutieusement|a|D|Il n'a examiné le dossier que *superficiellement*.
+paisiblement|tumultueusement|a|D|La séance du conseil s'est déroulée *paisiblement*.
+provisoirement|définitivement|a|D|Le musée est *provisoirement* fermé pour travaux.
+implicitement|expressément|a|D|Il a *implicitement* reconnu sa responsabilité.`;
+
+</script>
+<script>
+// Expressions imagées complémentaires
+Object.assign(window.EXPR_RAW,{
+"Complément 1":`avoir maille à partir avec quelqu'un|Il *a* souvent *eu maille à partir avec* le fisc.|avoir un différend avec quelqu'un|partager un tricot avec quelqu'un
+avoir du pain sur la planche|Avec ce déménagement, nous *avons du pain sur la planche*.|avoir beaucoup de travail à faire|avoir fait des provisions de nourriture
+tourner autour du pot|Arrête de *tourner autour du pot* et dis-moi la vérité.|parler sans aborder franchement le sujet|surveiller attentivement la cuisson
+mettre les points sur les i|Le directeur a *mis les points sur les i* : plus aucun retard.|s'exprimer clairement pour éviter toute ambiguïté|corriger soigneusement l'orthographe
+couper l'herbe sous le pied à quelqu'un|Son concurrent lui *a coupé l'herbe sous le pied* en annonçant le projet le premier.|devancer quelqu'un pour le priver d'un avantage|tondre la pelouse devant chez quelqu'un
+avoir un poil dans la main|Ce stagiaire *a un poil dans la main*.|être très paresseux|avoir une main particulièrement velue
+tomber dans le panneau|Le client *est tombé dans le panneau* et a tout signé.|se laisser piéger, être dupe|chuter à cause d'un panneau routier
+se faire rouler dans la farine|Les investisseurs *se sont fait rouler dans la farine*.|se faire tromper|se salir en faisant de la pâtisserie
+mettre la puce à l'oreille|Ces virements suspects lui *ont mis la puce à l'oreille*.|éveiller les soupçons, intriguer|faire une piqûre d'insecte
+jeter de l'huile sur le feu|Ces déclarations ne font que *jeter de l'huile sur le feu*.|aggraver une situation déjà tendue|aider à allumer un barbecue
+faire la sourde oreille|Le gouvernement *fait la sourde oreille* aux revendications.|feindre de ne pas entendre une demande|souffrir de problèmes d'audition
+donner sa langue au chat|Je ne trouve pas la réponse, je *donne ma langue au chat*.|renoncer à deviner|nourrir son animal de compagnie
+avoir le bras long|Son oncle *a le bras long*, il lui trouvera un stage.|avoir de l'influence, des relations|être grand et bien bâti
+prendre ses jambes à son cou|En voyant le chien, il *a pris ses jambes à son cou*.|s'enfuir à toute vitesse|faire des exercices d'assouplissement
+mettre les pieds dans le plat|En évoquant son divorce, il *a mis les pieds dans le plat*.|aborder maladroitement un sujet délicat|renverser un plat pendant le repas
+tenir le haut du pavé|Cette maison de couture *tient le haut du pavé* depuis un siècle.|occuper le premier rang|marcher sur la partie la plus haute de la rue
+être sur la sellette|Après cette défaite, l'entraîneur *est sur la sellette*.|être menacé de sanction, mis en cause|être assis sur un petit siège
+faire long feu|Ce projet ambitieux n'*a* pas *fait long feu*.|échouer, ne pas durer|allumer un feu de cheminée
+avoir pignon sur rue|Ce cabinet d'avocats *a pignon sur rue* depuis trente ans.|être bien établi, avoir une solide réputation|posséder une maison donnant sur la rue
+payer rubis sur l'ongle|Il a *payé rubis sur l'ongle* sa nouvelle voiture.|payer comptant, intégralement|offrir des bijoux en guise de paiement
+rouler sur l'or|Depuis la vente de sa start-up, il *roule sur l'or*.|être très riche|conduire une voiture de luxe dorée
+être sur la paille|Après la faillite, toute la famille *était sur la paille*.|être ruiné, dans la misère|dormir dans une grange
+jeter l'argent par les fenêtres|Acheter trois voitures, c'est *jeter l'argent par les fenêtres*.|dépenser de façon inconsidérée|faire un don généreux aux passants
+coûter les yeux de la tête|Ce sac de créateur *coûte les yeux de la tête*.|coûter extrêmement cher|provoquer une fatigue visuelle
+se serrer la ceinture|Avec la hausse des prix, les ménages *se serrent la ceinture*.|réduire ses dépenses, se priver|perdre du poids rapidement
+mettre du beurre dans les épinards|Ce petit boulot *met du beurre dans les épinards*.|améliorer ses revenus|cuisiner des légumes avec soin
+joindre les deux bouts|Avec un seul salaire, ils ont du mal à *joindre les deux bouts*.|boucler son budget, subvenir à ses besoins|nouer deux cordes ensemble
+vivre aux crochets de quelqu'un|À trente ans, il *vit* encore *aux crochets de* ses parents.|vivre aux frais de quelqu'un|habiter dans le grenier de quelqu'un
+renvoyer aux calendes grecques|La réforme a été *renvoyée aux calendes grecques*.|repousser à une date qui n'arrivera jamais|reporter un rendez-vous à l'été suivant
+tirer son épingle du jeu|Dans cette crise, seuls les plus habiles *ont tiré leur épingle du jeu*.|se dégager adroitement d'une situation difficile|gagner une partie de cartes
+tirer les marrons du feu|Ce sont les intermédiaires qui *ont tiré les marrons du feu*.|profiter d'une affaire au détriment des autres|griller des châtaignes en hiver
+avoir voix au chapitre|Les élèves *ont* enfin *voix au chapitre*.|avoir le droit de donner son avis|lire à voix haute un livre
+se tenir à carreau|Après cet avertissement, il *se tient à carreau*.|se montrer prudent, éviter de se faire remarquer|se placer près de la fenêtre
+mettre de l'eau dans son vin|Les syndicats ont dû *mettre de l'eau dans leur vin*.|modérer ses exigences|diluer une boisson trop forte
+lâcher du lest|Face à la grève, la direction *a lâché du lest*.|faire des concessions|alléger un bateau en mer
+faire chou blanc|Les enquêteurs *ont fait chou blanc*.|échouer, ne rien obtenir|réussir une recette de légumes
+faire table rase|Le nouveau ministre veut *faire table rase* du passé.|supprimer tout ce qui existait pour recommencer|débarrasser complètement la table
+battre son plein|À minuit, la fête *battait son plein*.|être à son point culminant|faire le plein d'essence
+mener quelqu'un en bateau|Ce vendeur nous *a menés en bateau*.|tromper quelqu'un par des promesses|emmener quelqu'un en croisière
+monter sur ses grands chevaux|Dès qu'on le contredit, il *monte sur ses grands chevaux*.|s'emporter, prendre un ton hautain|pratiquer l'équitation`,
+"Complément 2":`prendre le taureau par les cornes|Il est temps de *prendre le taureau par les cornes*.|affronter une difficulté avec détermination|participer à une corrida
+se noyer dans un verre d'eau|Elle *se noie dans un verre d'eau* à la moindre difficulté.|être dépassé par le moindre problème|avaler sa boisson de travers
+chercher la petite bête|Ce correcteur *cherche* toujours *la petite bête*.|chercher le moindre défaut|observer les insectes du jardin
+couper les cheveux en quatre|Ne *coupons* pas *les cheveux en quatre*, l'essentiel est là.|compliquer les choses par excès de minutie|travailler comme coiffeur
+ne pas y aller par quatre chemins|Le médecin *n'y est pas allé par quatre chemins*.|parler franchement, sans détour|connaître le chemin le plus court
+être dans de beaux draps|Sans passeport, nous voilà *dans de beaux draps* !|être dans une situation très difficile|dormir dans un lit confortable
+tomber à pic|Ta proposition *tombe à pic*.|arriver au bon moment|faire une chute du haut d'une falaise
+faire d'une pierre deux coups|En visitant Lyon, il *a fait d'une pierre deux coups*.|obtenir deux résultats en une seule action|lancer des cailloux avec adresse
+avoir le vent en poupe|Les énergies renouvelables *ont le vent en poupe*.|être favorisé par les circonstances, réussir|naviguer par beau temps
+tourner casaque|Au second tour, plusieurs élus *ont tourné casaque*.|changer de camp, d'opinion|enlever sa veste
+retourner sa veste|Il *a retourné sa veste* dès que le vent a tourné.|changer d'opinion par opportunisme|mettre un vêtement à l'envers
+avoir un cœur d'artichaut|Il tombe amoureux chaque semaine : il *a un cœur d'artichaut*.|tomber facilement amoureux|aimer les légumes de saison
+avoir les dents longues|Ce jeune cadre *a les dents longues*.|être très ambitieux|avoir besoin d'un dentiste
+se mettre le doigt dans l'œil|S'il croit gagner facilement, il *se met le doigt dans l'œil*.|se tromper lourdement|se blesser maladroitement
+mettre la main à la pâte|Le chef lui-même *a mis la main à la pâte*.|participer personnellement au travail|préparer une pâte à pain
+avoir les yeux plus gros que le ventre|Avec ce projet démesuré, il *a eu les yeux plus gros que le ventre*.|surestimer ses capacités|avoir un grand appétit
+promettre monts et merveilles|Le candidat *promet monts et merveilles*.|faire des promesses extravagantes|organiser un voyage en montagne
+faire la pluie et le beau temps|Ce banquier *fait la pluie et le beau temps* dans la région.|avoir une influence décisive|présenter la météo à la télévision
+être le dindon de la farce|Une fois encore, c'est le consommateur qui *est le dindon de la farce*.|être la victime, la dupe d'une affaire|être servi au repas de Noël
+être le bouc émissaire|Le stagiaire *est devenu le bouc émissaire* de l'équipe.|être accusé à la place des autres|garder un troupeau de chèvres
+tenir le crachoir|Pendant tout le dîner, il *a tenu le crachoir*.|monopoliser la parole|aider un malade à se soigner
+avoir la langue bien pendue|Sa grand-mère *a la langue bien pendue*.|parler beaucoup et facilement|avoir un défaut de prononciation
+tourner sept fois sa langue dans sa bouche|Avant de répondre au juge, *tourne sept fois ta langue dans ta bouche*.|réfléchir avant de parler|faire un exercice d'élocution
+casser du sucre sur le dos de quelqu'un|Dès qu'il est parti, ils *ont cassé du sucre sur son dos*.|dire du mal de quelqu'un en son absence|porter une lourde charge
+être une langue de vipère|Méfie-toi d'elle, c'est *une langue de vipère*.|être très médisant|avoir une élocution sifflante
+noyer le poisson|Le ministre *a noyé le poisson* en multipliant les chiffres.|embrouiller une question pour éviter de répondre|pêcher de façon maladroite
+brûler la chandelle par les deux bouts|Travaillant le jour et sortant la nuit, il *brûle la chandelle par les deux bouts*.|gaspiller ses forces ou son argent|s'éclairer pendant une panne
+tirer à boulets rouges sur quelqu'un|L'opposition *tire à boulets rouges sur* le gouvernement.|attaquer violemment quelqu'un|bombarder une ville ennemie
+être une poule mouillée|Il n'ose rien tenter, c'est *une poule mouillée*.|être peureux, lâche|être trempé par la pluie
+avoir le cœur sur la main|Elle aide tout le monde : elle *a le cœur sur la main*.|être très généreux|avoir de la tachycardie
+ménager la chèvre et le chou|Le président tente de *ménager la chèvre et le chou*.|ne pas prendre parti pour éviter de déplaire|s'occuper à la fois d'une ferme et d'un potager
+courir deux lièvres à la fois|En préparant deux concours, il *court deux lièvres à la fois*.|poursuivre deux buts en même temps|chasser avec beaucoup d'énergie
+vendre la peau de l'ours avant de l'avoir tué|Il fête déjà sa victoire : il *vend la peau de l'ours avant de l'avoir tué*.|disposer d'une chose avant de la posséder|faire du commerce de fourrures
+donner le feu vert|La mairie *a donné le feu vert* au projet.|autoriser une action|régler les feux de circulation
+rire jaune|À cette plaisanterie sur son âge, il *a ri jaune*.|rire de façon forcée, avec gêne|rire en étant malade
+voir rouge|Quand on insulte sa famille, il *voit rouge*.|se mettre violemment en colère|avoir un trouble de la vue
+broyer du noir|Depuis son départ à la retraite, il *broie du noir*.|être triste, déprimé|écraser du charbon
+être cousu de fil blanc|Son excuse *est cousue de fil blanc*.|être trop grossier pour tromper|être réparé avec soin
+passer une nuit blanche|Il *a passé une nuit blanche* à réviser.|passer la nuit sans dormir|passer la nuit dans la neige
+travailler au noir|Faute de papiers, il *travaille au noir*.|travailler sans être déclaré|travailler dans l'obscurité`,
+"Complément 3":`être la bête noire de quelqu'un|Les mathématiques *sont la bête noire de* cet élève.|être ce que quelqu'un redoute ou déteste le plus|être l'animal de compagnie de quelqu'un
+montrer patte blanche|Pour entrer dans ce club, il faut *montrer patte blanche*.|prouver qu'on est autorisé, digne de confiance|avoir les mains propres
+en voir de toutes les couleurs|Pendant son enfance, il *en a vu de toutes les couleurs*.|subir toutes sortes d'épreuves|visiter des expositions de peinture
+sauter du coq à l'âne|Il *saute du coq à l'âne* et personne ne le suit.|passer d'un sujet à un autre sans transition|s'occuper des animaux de la ferme
+poser un lapin à quelqu'un|Elle m'*a posé un lapin* hier soir.|ne pas venir à un rendez-vous|offrir un animal en cadeau
+avoir une mémoire d'éléphant|Méfie-toi, il *a une mémoire d'éléphant*.|avoir une excellente mémoire|être très corpulent
+être un ours mal léché|Leur voisin *est un ours mal léché*.|être une personne bourrue et peu sociable|être un animal mal soigné
+avoir un chat dans la gorge|Excusez-moi, j'*ai un chat dans la gorge*.|être enroué|avoir avalé quelque chose de travers
+quand les poules auront des dents|Il remboursera ses dettes *quand les poules auront des dents*.|jamais|au printemps prochain
+prendre la mouche|Il *prend la mouche* à la moindre remarque.|se vexer pour peu de chose|attraper un insecte
+faire le pied de grue|J'*ai fait le pied de grue* une heure devant la mairie.|attendre longtemps debout|faire un exercice d'équilibre
+mettre la clé sous la porte|Après vingt ans, la librairie *a mis la clé sous la porte*.|fermer définitivement son commerce|laisser la clé au voisin
+se jeter dans la gueule du loup|En allant seul chez ses ennemis, il *s'est jeté dans la gueule du loup*.|s'exposer imprudemment à un danger|se faire mordre par un animal
+avoir d'autres chats à fouetter|Désolé, j'*ai d'autres chats à fouetter*.|avoir des choses plus importantes à faire|devoir éduquer des animaux
+enfoncer une porte ouverte|Dire que l'eau mouille, c'est *enfoncer une porte ouverte*.|affirmer une évidence|entrer brutalement dans une pièce
+être au pied du mur|Le gouvernement *est au pied du mur* : il doit décider.|être obligé d'agir, sans échappatoire|être sur un chantier de construction
+jeter la pierre à quelqu'un|Je ne lui *jette* pas *la pierre*, j'aurais fait pareil.|accuser, blâmer quelqu'un|agresser quelqu'un physiquement
+n'avoir ni queue ni tête|Son histoire *n'a ni queue ni tête*.|être incohérent, absurde|être un animal mutilé
+tourner la page|Après son divorce, elle a voulu *tourner la page*.|oublier le passé et passer à autre chose|continuer la lecture d'un livre
+avoir le dernier mot|Dans les débats, il veut toujours *avoir le dernier mot*.|l'emporter dans une discussion|terminer une lettre
+parler la langue de bois|Interrogé sur le scandale, le porte-parole *a parlé la langue de bois*.|utiliser des formules creuses pour ne rien dire|parler une langue étrangère avec raideur
+prendre quelqu'un la main dans le sac|Le caissier *a été pris la main dans le sac*.|surprendre quelqu'un en flagrant délit|aider quelqu'un à faire ses courses
+avoir les coudées franches|Le nouveau directeur *a les coudées franches* pour réorganiser le service.|avoir une totale liberté d'action|avoir de la place à table
+serrer les coudes|Dans l'épreuve, les habitants *ont serré les coudes*.|se montrer solidaires|se tenir les bras croisés
+se mettre sur son trente et un|Pour le gala, il *s'est mis sur son trente et un*.|s'habiller très élégamment|choisir le dernier jour du mois
+faire la grasse matinée|Le dimanche, j'adore *faire la grasse matinée*.|se lever tard|prendre un petit-déjeuner copieux
+tirer la couverture à soi|Le chef de projet *a tiré la couverture à lui*.|s'attribuer tout le mérite|avoir froid la nuit
+avoir la grosse tête|Depuis son succès, il *a la grosse tête*.|être prétentieux, vaniteux|souffrir de migraines
+se creuser la cervelle|J'ai beau *me creuser la cervelle*, je ne trouve pas.|réfléchir intensément|subir une opération chirurgicale
+perdre le nord|Avec tous ces changements, il *a perdu le nord*.|perdre la tête, être désorienté|s'égarer en randonnée
+avoir le compas dans l'œil|Ce menuisier *a le compas dans l'œil*.|évaluer les mesures avec précision|porter des lunettes
+ne pas être sorti de l'auberge|Avec ces nouvelles difficultés, nous *ne sommes pas sortis de l'auberge*.|ne pas en avoir fini avec les difficultés|être bloqué dans un hôtel
+tenir la chandelle|Je refuse de *tenir la chandelle* pendant leur dîner.|assister, en trop, au tête-à-tête d'un couple|éclairer une pièce sombre
+être né avec une cuillère d'argent dans la bouche|Il ne connaît pas les soucis d'argent : il *est né avec une cuillère d'argent dans la bouche*.|être né dans une famille riche|avoir hérité d'une argenterie
+vouloir le beurre et l'argent du beurre|Tu veux un bon salaire sans travailler : tu *veux le beurre et l'argent du beurre* !|vouloir tout gagner sans rien céder|faire du commerce de produits laitiers
+mettre les bouchées doubles|À un mois de l'examen, elle *met les bouchées doubles*.|accélérer le travail, redoubler d'efforts|manger très rapidement
+il n'y a pas de quoi fouetter un chat|Ce petit retard ? *Il n'y a pas de quoi fouetter un chat*.|ce n'est pas grave|il ne faut pas maltraiter les animaux
+prendre le large|Las de la ville, il *a pris le large*.|s'en aller, s'éloigner|partir naviguer en haute mer
+mettre les voiles|À la fin de la soirée, il *a mis les voiles* sans prévenir.|partir, s'en aller|préparer un bateau
+mener la vie dure à quelqu'un|Cet élève *mène la vie dure à* ses professeurs.|rendre la vie difficile à quelqu'un|mener une existence modeste`,
+"Complément 4":`faire la part des choses|Il faut savoir *faire la part des choses* entre vie privée et travail.|distinguer avec discernement, relativiser|partager équitablement un gâteau
+remettre les pendules à l'heure|Le président *a remis les pendules à l'heure* devant ses ministres.|rétablir clairement la situation, recadrer|régler les horloges au changement d'heure
+se faire l'avocat du diable|Je vais *me faire l'avocat du diable* pour tester ton argumentation.|défendre volontairement la thèse adverse|exercer le métier d'avocat pénaliste
+être pris entre deux feux|Le médiateur *est pris entre deux feux*.|être attaqué de deux côtés à la fois|être coincé entre deux incendies
+faire contre mauvaise fortune bon cœur|Malgré la défaite, il *a fait contre mauvaise fortune bon cœur*.|accepter une situation défavorable sans se plaindre|perdre de l'argent au jeu
+être dans la lune|En classe, cet élève *est* toujours *dans la lune*.|être distrait, rêveur|être passionné d'astronomie
+tomber de Charybde en Scylla|En changeant d'employeur, il *est tombé de Charybde en Scylla*.|échapper à un danger pour tomber dans un pire|faire une chute pendant un voyage en Grèce
+un travail de bénédictin|Ce dictionnaire est *un travail de bénédictin*.|un travail long, minutieux et patient|un travail fait dans un monastère
+la goutte d'eau qui fait déborder le vase|Ce dernier retard a été *la goutte d'eau qui fait déborder le vase*.|le petit fait qui rend une situation insupportable|une fuite d'eau dans la cuisine
+apporter de l'eau au moulin de quelqu'un|Ces chiffres *apportent de l'eau au moulin de* l'opposition.|fournir des arguments à quelqu'un|aider un meunier dans son travail
+pêcher en eau trouble|Certains spéculateurs aiment *pêcher en eau trouble*.|profiter d'une situation confuse|pêcher par mauvais temps
+il y a anguille sous roche|Ces démissions en série… *il y a anguille sous roche*.|il y a quelque chose de caché|il y a des poissons dans la rivière
+nager entre deux eaux|Le ministre *nage entre deux eaux* sur ce dossier.|ménager deux partis opposés|nager sous la surface
+se jeter à l'eau|Après des mois d'hésitation, il *s'est jeté à l'eau* et a créé son entreprise.|se décider à agir malgré les risques|plonger dans une piscine
+mettre l'eau à la bouche|Ce menu me *met l'eau à la bouche*.|donner envie, allécher|donner soif
+être comme un poisson dans l'eau|Dans ce nouveau poste, elle *est comme un poisson dans l'eau*.|être parfaitement à l'aise|savoir très bien nager
+tomber à l'eau|Faute de financement, le projet *est tombé à l'eau*.|échouer, être abandonné|faire une chute dans un lac
+se battre contre des moulins à vent|Contester seul cette décision, c'est *se battre contre des moulins à vent*.|lutter contre des ennemis imaginaires ou invincibles|lutter contre une tempête
+rendre à quelqu'un la monnaie de sa pièce|Il m'a humilié ; je lui *rendrai la monnaie de sa pièce*.|se venger en traitant quelqu'un de la même façon|rembourser une dette
+être à cheval sur quelque chose|Ce professeur *est* très *à cheval sur* la ponctualité.|être très exigeant sur quelque chose|pratiquer l'équitation régulièrement
+couper la poire en deux|Pour conclure la vente, ils *ont coupé la poire en deux*.|faire un compromis, partager la différence|partager un dessert
+c'est pain bénit|Pour l'opposition, ce scandale, *c'est pain bénit*.|c'est une aubaine, une occasion inespérée|c'est un aliment consacré à l'église
+faire un tabac|Ce spectacle *a fait un tabac* au festival d'Avignon.|avoir un énorme succès|fumer beaucoup
+faire un four|Sa dernière pièce *a fait un four*.|subir un échec complet|cuisiner un plat au four
+crever l'écran|Dans ce film, la jeune actrice *crève l'écran*.|s'imposer avec éclat dans un film|abîmer un téléviseur
+tenir le haut de l'affiche|Ce comédien *tient le haut de l'affiche* depuis des mois.|occuper la place la plus en vue|coller une affiche en hauteur
+une épée de Damoclès|La menace de licenciement est *une épée de Damoclès* au-dessus de sa tête.|un danger qui peut s'abattre à tout moment|une arme ancienne de collection
+le talon d'Achille|L'orthographe est *le talon d'Achille* de ce brillant élève.|le point faible de quelqu'un|une blessure au pied
+ouvrir la boîte de Pandore|Cette réforme risque d'*ouvrir la boîte de Pandore*.|déclencher une série de malheurs|découvrir un cadeau mystérieux
+un cheval de Troie|Ce logiciel gratuit était *un cheval de Troie*.|un moyen de s'introduire insidieusement chez l'adversaire|une statue antique en bois
+franchir le Rubicon|En démissionnant publiquement, il *a franchi le Rubicon*.|prendre une décision irréversible|traverser une rivière italienne
+une victoire à la Pyrrhus|Ce procès gagné à grands frais est *une victoire à la Pyrrhus*.|un succès obtenu à un prix trop élevé|une victoire militaire éclatante
+s'endormir sur ses lauriers|Après son premier succès, il *s'est endormi sur ses lauriers*.|se contenter de ses succès sans plus faire d'efforts|faire la sieste dans un jardin
+passer sous les fourches caudines|Le pays a dû *passer sous les fourches caudines* de ses créanciers.|subir des conditions humiliantes|traverser un passage étroit
+être dans le collimateur de quelqu'un|Ce journaliste *est dans le collimateur du* pouvoir.|être surveillé de près, visé|être photographié de loin
+sortir de ses gonds|Excédé, le juge *est sorti de ses gonds*.|se mettre violemment en colère|quitter brusquement une pièce
+lever un lièvre|Cette enquête *a levé un lièvre* : des fonds ont disparu.|soulever une question embarrassante, découvrir un problème|partir à la chasse
+avoir la science infuse|Il croit *avoir la science infuse* et n'écoute personne.|croire tout savoir sans avoir appris|boire beaucoup de tisane
+tirer des plans sur la comète|Avant même d'être embauché, il *tire des plans sur la comète*.|faire des projets chimériques|étudier l'astronomie
+battre la chamade|Avant l'oral, son cœur *battait la chamade*.|battre très fort sous l'effet de l'émotion|jouer d'un instrument à percussion
+avoir plus d'un tour dans son sac|Méfie-toi, ce négociateur *a plus d'un tour dans son sac*.|être plein de ressources et de ruses|être un bon magicien`
+});
+
+</script>
+<script>
+// Familles de mots complémentaires
+window.FAM_RAW["Complément"]=`PAYS|dépaysé|Arrivé à Tokyo, il s'est senti complètement ___.
+RAGE|enragé|Un chien ___ a mordu le facteur.
+LAID|enlaidissent|Ces panneaux publicitaires ___ l'entrée de la ville.
+FAIM|affamée|La population ___ attendait l'aide humanitaire.
+BOUCHE|déboucher|Le plombier est venu ___ l'évier.
+OS|désossé|Le boucher a ___ le gigot.
+LIMITE|délimiter|Des bornes servent à ___ la propriété.
+TÉMOIN|témoigner|Elle a accepté de ___ au procès.
+VIEUX|vieillissement|Le ___ de la population pèse sur les retraites.
+MOU|ramolli|La chaleur a ___ le chocolat.
+COURAGE|décourager|Ces échecs successifs ont fini par le ___.
+SUCRE|sucreries|Évitez les ___ avant le repas.
+MASQUE|démasquer|La police a fini par ___ l'escroc.
+PIÈGE|piégés|Les randonneurs se sont retrouvés ___ par la marée.
+BARQUE|débarquer|Les passagers vont ___ à Marseille.
+BOÎTE|emboîter|Il faut ___ les pièces les unes dans les autres.
+SOUCI|insouciance|Il vit dans une ___ totale.
+JUSTE|injustice|Ils luttent contre l'___ sociale.
+CONFIER|confidence|Elle m'a fait une ___ inattendue.
+CROIRE|incroyable|Il a eu une chance ___.
+LIRE|illisible|Son écriture est presque ___.
+RÉSISTER|irrésistible|Une envie ___ de rire le saisit.
+RÉPARER|irréparable|Il a commis une erreur ___.
+SOMMEIL|insomnie|Le stress lui cause des nuits d'___.
+OUBLIER|inoubliable|Ce voyage reste un souvenir ___.
+PRÉVOIR|imprévisible|La météo en montagne est ___.
+HUMAIN|déshumanisé|Le travail à la chaîne est souvent ___.
+GRAS|dégraisser|Il faut ___ le bouillon avant de servir.
+ARME|désarmer|L'ONU cherche à ___ les milices.
+TERRITOIRE|territorial|Ce conflit ___ dure depuis des décennies.
+HÉROS|héroïque|Le pompier a eu un geste ___.
+ÉCONOMIE|économiser|Il faut ___ l'eau en été.
+CIRCULER|circulation|La ___ est interdite dans le centre historique.
+HÉSITER|hésitation|Il a accepté sans la moindre ___.
+ADMIRER|admirable|Son courage face à la maladie est ___.
+PERSUADER|persuasif|Un avocat ___ a convaincu le jury.
+NÉGLIGER|négligeable|Il a hérité d'une somme non ___.
+CONFORT|réconforter|Ses paroles ont su me ___.
+ÉPAIS|épaissir|Laissez la sauce ___ à feu doux.
+GRAND|agrandissement|Les travaux d'___ du musée commencent en mai.
+BEAU|embellissent|Les géraniums ___ le balcon.
+LARGE|élargissement|L'___ de l'autoroute est prévu pour 2028.
+NUIT|nocturne|La vie ___ de la capitale attire les touristes.
+MER|maritime|Le trafic ___ a doublé en vingt ans.
+CAMPAGNE|campagnard|Nous avons pris un repas ___ à la ferme.
+MOIS|mensuel|Il perçoit un salaire ___ modeste.
+AN|annuelle|La fête ___ du village a lieu en août.
+ŒIL|oculiste|Il a pris rendez-vous chez l'___.
+EAU|aquatiques|Les plantes ___ purifient l'étang.
+CHEVAL|équestre|Une statue ___ du roi orne la place.
+ÎLE|insulaires|Les populations ___ sont menacées par la montée des eaux.
+PÈRE|paternelle|Il a grandi sous l'autorité ___.`;
+
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const em=s=>esc(s).replace(/\*([^*]+)\*/g,'<b>$1</b>');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ').replace(/\s*'\s*/g,"'").trim();
+const deacc=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
+const NAT={N:'nom',V:'verbe',A:'adjectif',D:'adverbe'};
+
+/* ---------- données ---------- */
+const ITEMS=[];
+for(const [f,txt] of Object.entries(window.SYN_RAW||{}))for(const l of txt.trim().split('\n')){const [w,r,t,n,p]=l.split('|');ITEMS.push({id:'S:'+w+'>'+r,m:t==='s'?'syn':'ant',w,r,n,p,f:'Fiche '+f})}
+for(const [f,txt] of Object.entries(window.EXPR_RAW||{}))for(const l of txt.trim().split('\n')){const [e,p,d,lit]=l.split('|');ITEMS.push({id:'E:'+e,m:'exp',w:e,r:d,lit,p,f:'Série du '+f})}
+for(const [f,txt] of Object.entries(window.FAM_RAW||{}))for(const l of txt.trim().split('\n')){const [b,r,p]=l.split('|');ITEMS.push({id:'F:'+b+'>'+r,m:'fam',w:b,r,p,f:'Série du '+f})}
+const REL={},OPP={},SYNM={};
+const add=(o,a,b)=>{(o[a]=o[a]||new Set).add(b);(o[b]=o[b]||new Set).add(a)};
+for(const it of ITEMS)if(it.m==='syn'||it.m==='ant'){add(REL,it.w,it.r);add(it.m==='syn'?SYNM:OPP,it.w,it.r)}
+const MODS=[{k:'syn',t:'Synonymes'},{k:'ant',t:'Antonymes'},{k:'fam',t:'Familles de mots'},{k:'exp',t:'Expressions'}];
+const MODES=[{k:'qcm',t:'QCM'},{k:'sai',t:'Saisie'},{k:'car',t:'Cartes'}];
+
+/* ---------- mémoire (boîtes) ---------- */
+const KEY='lexC1-boxes-v1';
+let BOX={};try{BOX=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){BOX={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(BOX))}catch(e){}};
+const bx=id=>BOX[id]||0;
+
+/* ---------- état ---------- */
+const S={mod:'syn',mode:'qcm',fiche:'',nat:'',q:[],i:0,ok:0,done:0,errs:[],ans:false,cur:null,flip:false,rev:false,lim:60};
+
+const pool=()=>ITEMS.filter(it=>(S.mod==='all'||it.m===S.mod)&&(!S.fiche||it.f===S.fiche)&&(!S.nat||it.n===S.nat));
+
+function renderMods(){
+ $('#mods').innerHTML=MODS.map(m=>{const n=ITEMS.filter(i=>i.m===m.k).length;return `<button role="tab" data-k="${m.k}" aria-selected="${S.mod===m.k}">${m.t}<small>${n} items</small></button>`}).join('');
+ $('#modes').innerHTML=MODES.map(m=>`<button data-k="${m.k}" aria-pressed="${S.mode===m.k}">${m.t}</button>`).join('');
+ const nat=S.mod==='syn'||S.mod==='ant';
+ $('#nat').style.display=nat?'':'none';
+ $('#nat').innerHTML='<option value="">Toutes natures</option>'+Object.entries(NAT).map(([k,v])=>`<option value="${k}" ${S.nat===k?'selected':''}>${v}s</option>`).join('');
+}
+function kpis(){
+ const mast=ITEMS.filter(i=>bx(i.id)>=3).length,seen=ITEMS.filter(i=>BOX[i.id]).length;
+ $('#kpis').innerHTML=`<div class="kpi"><b>${ITEMS.length}</b><span>items dans la banque</span></div><div class="kpi"><b>${seen}</b><span>déjà travaillés</span></div><div class="kpi"><b>${mast}</b><span>bien acquis (boîte 3+)</span></div>`;
+ const p=pool(),c=[0,0,0,0,0,0];p.forEach(i=>c[bx(i.id)]++);
+ const mx=Math.max(1,...c);
+ $('#boxes').innerHTML=c.map((n,k)=>`<span>${k===0?'Jamais vus':'Boîte '+k}</span><div class="t"><i style="width:${n/mx*100}%"></i></div><b>${n}</b>`).join('');
+}
+
+/* ---------- session ---------- */
+function start(rev){
+ S.rev=!!rev;let p=pool();
+ if(S.rev)p=p.filter(i=>bx(i.id)===1);
+ if(!p.length){$('#card').innerHTML=`<h2 style="font-size:28px">${S.rev?'Aucune erreur à réviser ici.':'Aucun item pour ce filtre.'}</h2><p class="small">Changez de module ou de nature.</p>`;return}
+ const n=+$('#len').value;
+ S.q=p.map(i=>({i,s:bx(i.id)+Math.random()*2.2})).sort((a,b)=>a.s-b.s).slice(0,n).map(o=>o.i);
+ S.q=shuf(S.q);S.i=0;S.ok=0;S.done=0;S.errs=[];
+ score();errs();show();
+}
+function score(){$('#sc').innerHTML=`${S.ok}<small> / ${S.done}</small>`}
+function errs(){$('#errs').innerHTML=S.errs.length?S.errs.map(e=>`<li><b>${esc(e.w)}</b> → ${esc(e.r)}</li>`).join(''):'<li class="small">Aucune erreur pour l\'instant.</li>'}
+
+function distr(it){
+ if(it.m==='exp'){const o=shuf(ITEMS.filter(x=>x.m==='exp'&&x.id!==it.id)).slice(0,2).map(x=>x.r);return [it.r,it.lit,...o]}
+ const ban=new Set([it.w,it.r,...(REL[it.w]||[]),...(REL[it.r]||[])]);
+ for(const x of [...ban])for(const y of (REL[x]||[]))ban.add(y);
+ const refl=/^(s'|se )/.test(it.r);
+ const trap=[];
+ const t=it.m==='syn'?OPP[it.w]:SYNM[it.w];
+ if(t)for(const x of t)if(x!==it.r)trap.push(x);
+ let c=[...new Set(ITEMS.filter(x=>(x.m==='syn'||x.m==='ant')&&x.n===it.n).flatMap(x=>[x.w,x.r]))].filter(x=>!ban.has(x)&&/^(s'|se )/.test(x)===refl);
+ const out=[...trap.slice(0,1)];
+ for(const x of shuf(c)){if(out.length>=3)break;if(!out.includes(x))out.push(x)}
+ return [it.r,...out];
+}
+function cons(it){
+ if(it.m==='syn')return 'Trouvez le synonyme du mot en gras, dans le sens qu\'il prend ici.';
+ if(it.m==='ant')return 'Trouvez l\'antonyme du mot en gras, dans le sens qu\'il prend ici.';
+ if(it.m==='fam')return `Complétez avec un mot de la famille de « ${it.w.toLowerCase()} », à la forme qui convient.`;
+ return S.mode==='sai'?'Quelle expression correspond à ce sens ?':'Choisissez le sens de l\'expression en gras.';
+}
+function head(){return `<div class="meta"><span>${S.cur.m==='syn'?'synonyme':S.cur.m==='ant'?'antonyme':S.cur.m==='fam'?'famille de mots':'expression'}${S.cur.n?' · '+NAT[S.cur.n]:''}</span><span>Question ${S.i+1} / ${S.q.length}${S.rev?' · révision des erreurs':''}</span></div><div class="prog"><i style="width:${S.i/S.q.length*100}%"></i></div>`}
+
+function show(){
+ if(S.i>=S.q.length)return end();
+ const it=S.cur=S.q[S.i];S.ans=false;S.flip=false;
+ let mode=S.mode;
+ if(mode==='qcm'&&it.m==='fam')mode='sai';
+ S.cm=mode;
+ let h=head()+`<p class="cons">${esc(cons(it))}</p>`;
+ const phr=it.m==='fam'?esc(it.p).replace('___','<span class="gap">&nbsp;</span>')+` <span class="small">(${esc(it.w)})</span>`:em(it.p);
+ if(mode==='car'){
+  h+=`<p class="phr">${it.m==='exp'?em(it.p):phr}</p><button class="flip" id="fl"><span class="small">Touchez pour retourner la carte</span></button><div class="next" id="cn" style="display:none"><button class="go" data-k="1">Je savais</button><button class="btn2" data-k="0">À revoir</button></div>`;
+ }else if(mode==='sai'&&it.m==='exp'){
+  const opts=shuf([it.w,...shuf(ITEMS.filter(x=>x.m==='exp'&&x.id!==it.id)).slice(0,3).map(x=>x.w)]);S.opts=opts;S.good=it.w;
+  h+=`<p class="phr">« ${esc(it.r)} »</p><div class="opts">${opts.map((o,k)=>`<button class="opt" data-o="${k}"><kbd>${'ABCD'[k]}</kbd><span>${esc(o)}</span></button>`).join('')}</div>`;
+ }else if(mode==='sai'){
+  const r=it.r;const len=r.replace(/[^\p{L}]/gu,'').length;
+  const pre=r.match(/^(s'|se )/)?r.match(/^(s'|se )/)[0]:'';
+  const first=r.slice(pre.length,pre.length+1);
+  h+=`<p class="phr">${phr}</p><div class="hint">Commence par <code>${esc(pre+first)}…</code> · ${len} lettres${it.m!=='fam'?' · forme du dictionnaire':''}</div><form class="inrow" id="fm"><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Votre réponse"><button class="go">Valider</button></form>`;
+ }else{
+  const opts=shuf(distr(it));S.opts=opts;S.good=it.r;
+  h+=`<p class="phr">${it.m==='exp'?em(it.p):phr}</p><div class="opts">${opts.map((o,k)=>`<button class="opt" data-o="${k}"><kbd>${'ABCD'[k]}</kbd><span>${esc(o)}</span></button>`).join('')}</div>`;
+ }
+ h+=`<div class="fb" id="fb"></div>`;
+ $('#card').innerHTML=h;
+ const inp=$('#in');if(inp)inp.focus({preventScroll:true});
+}
+function explain(it){
+ if(it.m==='exp')return `<b>${esc(it.w)}</b> : ${esc(it.r)}.<br><span class="small">Piège à éviter (sens littéral) : ${esc(it.lit)}.</span>`;
+ if(it.m==='fam')return `${esc(it.w)} → <b>${esc(it.r)}</b>`;
+ const other=[...((it.m==='syn'?SYNM:OPP)[it.w]||[])].filter(x=>x!==it.r);
+ return `<b>${esc(it.w)}</b> ${it.m==='syn'?'≈':'≠'} <b>${esc(it.r)}</b>${other.length?` <span class="small">(aussi : ${esc(other.join(', '))})</span>`:''}`;
+}
+function mark(ok,note){
+ const it=S.cur;S.ans=true;S.done++;
+ if(ok){S.ok++;BOX[it.id]=Math.min(5,bx(it.id)+1)}else{BOX[it.id]=1;S.errs.unshift({w:it.m==='exp'?it.w:it.w.toLowerCase(),r:it.m==='exp'?it.r:it.r})}
+ save();score();errs();kpis();
+ const fb=$('#fb');fb.className='fb on';
+ fb.innerHTML=`<strong class="${ok?'y':'n'}">${ok?'Juste.':(note||'Pas tout à fait.')}</strong>${explain(it)}<div class="next"><button class="go" id="nx">Question suivante</button></div>`;
+ $('#nx').focus({preventScroll:true});
+}
+function pick(k){
+ if(S.ans)return;const v=S.opts[k];const ok=v===S.good;
+ document.querySelectorAll('.opt').forEach((b,j)=>{if(S.opts[j]===S.good)b.classList.add('ok');else if(j===k)b.classList.add('ko');b.disabled=true});
+ mark(ok);
+}
+function submit(){
+ if(S.ans)return;const v=norm($('#in').value);if(!v)return;
+ const g=norm(S.cur.r);
+ if(v===g)return mark(true);
+ if(deacc(v)===deacc(g))return mark(false,'Presque : attention aux accents.');
+ mark(false,`Votre réponse : « ${esc($('#in').value.trim())} ».`);
+}
+function end(){
+ const pc=S.done?Math.round(S.ok/S.done*100):0;
+ $('#card').innerHTML=`<div class="end"><p class="cons">Session terminée</p><h2>${S.ok} / ${S.done} — ${pc} %</h2>${S.errs.length?`<p>À retravailler :</p><ul>${S.errs.map(e=>`<li><b>${esc(e.w)}</b> → ${esc(e.r)}</li>`).join('')}</ul>`:'<p>Aucune erreur, bravo.</p>'}<div class="next"><button class="go" id="again">Nouvelle session</button>${S.errs.length?'<button class="btn2" id="redo">Refaire mes erreurs</button>':''}</div></div>`;
+}
+
+/* ---------- événements ---------- */
+$('#mods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mod=b.dataset.k;S.nat='';renderMods();kpis();start()});
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.k;renderMods();start()});
+$('#nat').addEventListener('change',e=>{S.nat=e.target.value;kpis();start()});
+$('#len').addEventListener('change',()=>start());
+$('#start').addEventListener('click',()=>start());
+$('#rev').addEventListener('click',()=>{start(true);$('#play').scrollIntoView({behavior:'smooth'})});
+$('#card').addEventListener('click',e=>{
+ const o=e.target.closest('.opt');if(o)return pick(+o.dataset.o);
+ if(e.target.closest('#nx')){S.i++;return show()}
+ if(e.target.closest('#again'))return start();
+ if(e.target.closest('#redo'))return start(true);
+ const fl=e.target.closest('#fl');
+ if(fl&&!S.flip){S.flip=true;const it=S.cur;fl.innerHTML=it.m==='exp'?`<div><div class="big">${esc(it.r)}</div><p class="small">Piège littéral : ${esc(it.lit)}</p></div>`:`<div><div class="big">${esc(it.r)}</div><p class="small">${it.m==='syn'?'synonyme':it.m==='ant'?'antonyme':'famille de « '+esc(it.w.toLowerCase())+' »'}</p></div>`;$('#cn').style.display='flex';return}
+ const c=e.target.closest('#cn button');if(c&&!S.ans){S.ans=true;const ok=c.dataset.k==='1';S.done++;if(ok){S.ok++;BOX[S.cur.id]=Math.min(5,bx(S.cur.id)+1)}else{BOX[S.cur.id]=1;S.errs.unshift({w:S.cur.w,r:S.cur.r})}save();score();errs();kpis();S.i++;show()}
+});
+$('#card').addEventListener('submit',e=>{e.preventDefault();submit()});
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('input,select,textarea'))return;
+ if(/^[1-4]$/.test(e.key)&&document.querySelector('.opt')&&!S.ans){pick(+e.key-1);return}
+ if(e.key==='Enter'&&S.ans&&$('#nx')){e.preventDefault();S.i++;show()}
+});
+
+renderMods();kpis();start();
+}
+</script>
+</body>
+</html>
