@@ -83,6 +83,13 @@ select{min-height:44px;border:1px solid var(--line);border-radius:12px;backgroun
 .hint code{font:700 18px/1 ui-monospace,Menlo,monospace;color:var(--ink);letter-spacing:.18em}
 .inrow{display:flex;gap:10px;flex-wrap:wrap}
 .inrow input{flex:1 1 220px;min-height:52px;border:1.5px solid var(--line);border-radius:14px;padding:0 16px;font-size:18px;background:transparent}
+.vl{margin:0 0 6px;padding-left:22px;display:grid;gap:16px}
+.vl p{margin:0 0 8px;font:600 clamp(18px,2.2vw,22px)/1.4 Fraunces,Georgia,serif}
+.vl .gap{display:inline-block;min-width:3em;border-bottom:3px solid var(--co);color:var(--co);text-align:center;padding:0 4px}
+.vb{display:flex;gap:8px;flex-wrap:wrap}
+.vopt{min-width:64px;min-height:44px;border:1.5px solid var(--line);background:transparent;border-radius:12px;padding:0 14px;font-size:17px;font-weight:600}
+.vopt[aria-pressed=true]{background:var(--co);color:#fff;border-color:var(--co)}
+.vin{min-height:46px;width:min(240px,100%);border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font-size:17px;background:transparent}
 .fb{margin-top:20px;padding:16px 18px;border-radius:14px;background:var(--co2);display:none}
 .fb.on{display:block}
 .fb strong{display:block;font-size:17px;margin-bottom:4px}
@@ -1878,7 +1885,8 @@ function cut(form,lab,n){const f=dk(form);
  return {pre:'',b:form,post:''}}
 for(const [f,txt] of Object.entries(window.AFF_RAW||{}))for(const l of txt.trim().split('\n')){const [w,a,d,p]=l.split('|');const fm=(p.match(/\[([^\]]+)\]/)||[,w])[1];const s=cut(fm,a,f);ITEMS.push({id:'A:'+w,m:'aff',w,r:s.b,fm,pre:s.pre,post:s.post,a,d,n:f,p,f:f==='P'?'Préfixes':'Suffixes'})}
 for(const [f,txt] of Object.entries(window.FAM_RAW||{}))for(const l of txt.trim().split('\n')){const [b,r,p]=l.split('|');ITEMS.push({id:'F:'+b+'>'+r,m:'fam',w:b,r,p,f:'Série du '+f})}
-for(const l of (window.VRB_RAW||'').trim().split('\n')){if(!l)continue;const [g,c,b,t,s,p]=l.split('|');const r=(p.match(/\[([^\]]+)\]/)||[,b])[1];ITEMS.push({id:'V:'+c+'|'+p.slice(0,30),m:'vrb',w:c,g,r,trap:t,d:s,p,f:'Verbes'})}
+{const G={};for(const l of (window.VRB_RAW||'').trim().split('\n')){if(!l)continue;const [g,c,b,t,s,p]=l.split('|');const r=(p.match(/\[([^\]]+)\]/)||[,b])[1];(G[g]=G[g]||[]).push({c,b,r,s,p})}
+for(const [g,rows] of Object.entries(G))ITEMS.push({id:'VG:'+g,m:'vrb',g,w:g,r:rows.map(x=>x.r).join(' / '),rows,f:'Verbes'})}
 const PREPS=['à','de','en','sur','pour','par','avec','contre','dans','entre','parmi'];
 function adapt(x,ans){const a=ans.toLowerCase();if(a==='au')return {'à':'au','de':'du','sur':'sur le','pour':'pour le','avec':'avec le','par':'par le','contre':'contre le','dans':'dans le'}[x]||x;if(a==='aux')return {'à':'aux','de':'des','sur':'sur les','pour':'pour les','avec':'avec les','par':'par les','contre':'contre les','dans':'dans les'}[x]||x;if(a==='du')return {'à':'au','de':'du','sur':'sur le','pour':'pour le','avec':'avec le','par':'par le','contre':'contre le','dans':'dans le'}[x]||x;if(a==="d'")return x==='de'?"d'":x;return x}
 const REL={},OPP={},SYNM={};
@@ -1954,6 +1962,7 @@ function head(){return `<div class="meta"><span>${S.cur.m==='syn'?'synonyme':S.c
 function show(){
  if(S.i>=S.q.length)return end();
  const it=S.cur=S.q[S.i];S.ans=false;S.flip=false;
+ if(it.m==='vrb')return showV(it);
  let mode=S.mode;
  if(mode==='qcm'&&it.m==='fam')mode='sai';
  S.cm=mode;
@@ -1980,10 +1989,34 @@ function show(){
 function explain(it){
  if(it.m==='exp')return `<b>${esc(it.w)}</b> : ${esc(it.r)}.<br><span class="small">Piège à éviter (sens littéral) : ${esc(it.lit)}.</span>`;
  if(it.m==='fam')return `${esc(it.w)} → <b>${esc(it.r)}</b>`;
- if(it.m==='vrb'){const sib=ITEMS.filter(x=>x.m==='vrb'&&x.g===it.g);return `${esc(it.p).replace(/\[([^\]]+)\]/,'<b><u>$1</u></b>')}<br><span class="small">${sib.map(x=>(x===it?'<b>':'')+esc(x.w)+' : '+esc(x.d)+(x===it?'</b>':'')).join(' · ')}</span>`}
+ if(it.m==='vrb')return it.rows.map(x=>`<b>${esc(x.c)}</b> : ${esc(x.d||x.s)}`).join('<br>');
+ if(false){const sib=[];return `${esc(it.p).replace(/\[([^\]]+)\]/,'<b><u>$1</u></b>')}<br><span class="small">${sib.map(x=>(x===it?'<b>':'')+esc(x.w)+' : '+esc(x.d)+(x===it?'</b>':'')).join(' · ')}</span>`}
  if(it.m==='aff')return `${esc(it.p).replace(/\[[^\]]+\]/,()=>esc(it.pre)+'<b><u>'+esc(it.r)+'</u></b>'+esc(it.post))}<br><span class="small">${esc(it.w)} — ${it.n==='P'?'préfixe':'suffixe'} ${esc(it.a)} : ${esc(it.d)}.</span>`;
  const other=[...((it.m==='syn'?SYNM:OPP)[it.w]||[])].filter(x=>x!==it.r);
  return `<b>${esc(it.w)}</b> ${it.m==='syn'?'≈':'≠'} <b>${esc(it.r)}</b>${other.length?` <span class="small">(aussi : ${esc(other.join(', '))})</span>`:''}`;
+}
+function showV(it){
+ S.cm=S.mode;S.vsel=it.rows.map(()=>null);
+ const preps=[...new Set(it.rows.map(x=>x.b))];
+ S.vopts=it.rows.map(x=>shuf(preps.map(p=>adapt(p,x.r))));
+ const gap=(x,k)=>esc(x.p).replace(/\[[^\]]+\]/,`<span class="gap sm" id="g${k}">&nbsp;</span>`);
+ let h=`<div class="meta"><span>construction verbale</span><span>Question ${S.i+1} / ${S.q.length}${S.rev?' · révision des erreurs':''}</span></div><div class="prog"><i style="width:${S.i/S.q.length*100}%"></i></div>`;
+ h+=`<p class="cons">${S.mode==='car'?'Quelle préposition dans chaque phrase ?':S.mode==='sai'?'Complétez chaque phrase avec la préposition qui convient.':'Pour chaque phrase, choisissez la préposition qui convient.'}</p><p class="phr" style="margin-bottom:6px">${esc(it.g)} <span class="small">+ ${preps.map(esc).join(' / ')}</span></p>`;
+ h+='<ol class="vl">'+it.rows.map((x,k)=>`<li><p>${gap(x,k)}</p>${S.mode==='qcm'?`<div class="vb">${S.vopts[k].map((o,j)=>`<button class="vopt" data-k="${k}" data-j="${j}">${esc(o)}</button>`).join('')}</div>`:S.mode==='sai'?`<input class="vin" data-k="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Préposition ${k+1}">`:''}</li>`).join('')+'</ol>';
+ h+=S.mode==='car'?`<button class="flip" id="fl" style="min-height:90px"><span class="small">Touchez pour voir les réponses</span></button><div class="next" id="cn" style="display:none"><button class="go" data-k="1">Je savais</button><button class="btn2" data-k="0">À revoir</button></div>`:`<div class="next"><button class="go" id="vok">Valider</button></div>`;
+ h+='<div class="fb" id="fb"></div>';
+ $('#card').innerHTML=h;
+}
+function vcheck(){
+ if(S.ans)return;const it=S.cur;let vals;
+ if(S.mode==='sai')vals=[...document.querySelectorAll('.vin')].map(i=>norm(i.value));
+ else vals=S.vsel.map((j,k)=>j==null?null:S.vopts[k][j]);
+ if(vals.some(v=>!v))return;
+ let all=true;
+ it.rows.forEach((x,k)=>{const g=norm(x.r),v=norm(vals[k]);const ok=v===g||(g==="d'"&&v==='de');if(!ok)all=false;const el=document.getElementById('g'+k);el.textContent=x.r;el.style.color=ok?'var(--ok)':'var(--ko)';el.style.borderColor=ok?'var(--ok)':'var(--ko)';});
+ document.querySelectorAll('.vopt,.vin').forEach(b=>b.disabled=true);
+ const ok=$('#vok');if(ok)ok.remove();
+ mark(all,all?null:'Pas tout à fait : les bonnes prépositions sont en couleur.');
 }
 function mark(ok,note){
  const it=S.cur;S.ans=true;S.done++;
@@ -2022,11 +2055,15 @@ $('#card').addEventListener('click',e=>{
  if(e.target.closest('#nx')){S.i++;return show()}
  if(e.target.closest('#again'))return start();
  if(e.target.closest('#redo'))return start(true);
+ const vo=e.target.closest('.vopt');if(vo&&!S.ans){const k=+vo.dataset.k;S.vsel[k]=+vo.dataset.j;document.querySelectorAll(`.vopt[data-k="${k}"]`).forEach(b=>b.setAttribute('aria-pressed',b===vo));const g=document.getElementById('g'+k);g.textContent=vo.textContent;return}
+ if(e.target.closest('#vok'))return vcheck();
  const fl=e.target.closest('#fl');
+ if(fl&&!S.flip&&S.cur.m==='vrb'){S.flip=true;S.cur.rows.forEach((x,k)=>{const g=document.getElementById('g'+k);g.textContent=x.r;g.style.color='var(--ok)'});fl.innerHTML='<div class="small" style="text-align:left">'+explain(S.cur)+'</div>';$('#cn').style.display='flex';return}
  if(fl&&!S.flip){S.flip=true;const it=S.cur;fl.innerHTML=it.m==='vrb'?`<div><div class="big">${esc(it.r)}</div><p class="small"><b>${esc(it.w)}</b> : ${esc(it.d)}</p></div>`:it.m==='aff'?`<div><div class="big">${esc(it.n==='P'?it.r+'-':'-'+it.r)}</div><p class="small">${esc(it.pre)}<b>${esc(it.r)}</b>${esc(it.post)}</p></div>`:it.m==='exp'?`<div><div class="big">${esc(it.r)}</div><p class="small">Piège littéral : ${esc(it.lit)}</p></div>`:`<div><div class="big">${esc(it.r)}</div><p class="small">${it.m==='syn'?'synonyme':it.m==='ant'?'antonyme':'famille de « '+esc(it.w.toLowerCase())+' »'}</p></div>`;$('#cn').style.display='flex';return}
  const c=e.target.closest('#cn button');if(c&&!S.ans){S.ans=true;const ok=c.dataset.k==='1';S.done++;if(ok){S.ok++;BOX[S.cur.id]=Math.min(5,bx(S.cur.id)+1)}else{BOX[S.cur.id]=1;S.errs.unshift({w:S.cur.w,r:S.cur.r})}save();score();errs();kpis();S.i++;show()}
 });
 $('#card').addEventListener('submit',e=>{e.preventDefault();submit()});
+$('#card').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.vin')){e.preventDefault();const n=e.target.closest('li').nextElementSibling;if(n&&n.querySelector('.vin'))n.querySelector('.vin').focus();else vcheck()}});
 document.addEventListener('keydown',e=>{
  if(e.target.matches('input,select,textarea'))return;
  if(/^[1-4]$/.test(e.key)&&document.querySelector('.opt')&&!S.ans){pick(+e.key-1);return}
