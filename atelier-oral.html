@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier d’expression orale – Concours national de français</title>
+<meta name="claude:search" content="Plateforme d'entraînement à l'exposé oral argumenté pour le concours national de français, niveau B2-C1. Les élèves tirent un sujet d'actualité, se préparent 5 minutes avec un chronomètre, s'enregistrent ou déposent un fichier audio et suivent leurs notes. L'enseignant écoute, note selon une grille sur 2 points et commente.">
+<style>
+:root{--encre:#1d2740;--encre2:#46506b;--papier:#f6f3ec;--carte:#fffdf8;--trait:#e4ddcf;--accent:#b4502b;--accent-p:#f4e1d7;--vert:#2d7a57;--vert-p:#dcefe4;--ambre:#a86a12;--ambre-p:#f8ebd3;--rouge:#b42318;--rouge-p:#fbe4e1;--gris:#6d7280;--r:14px;--ombre:0 1px 2px rgba(29,39,64,.06),0 4px 16px rgba(29,39,64,.06)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--papier);color:var(--encre);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em;margin:0}
+h2{font-size:1.35rem}h3{font-size:1.1rem}
+p{margin:.4em 0}
+button,input,select,textarea{font:inherit;color:inherit}
+.muted{color:var(--gris)}.petit{font-size:.88rem}
+.conteneur{max-width:1120px;margin:0 auto;padding:20px 18px 60px}
+.entete{background:var(--encre);color:#fff}
+.entete .conteneur{display:flex;align-items:center;gap:14px;padding-top:14px;padding-bottom:14px}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--accent);display:grid;place-items:center;font-family:Georgia,serif;font-size:1.2rem;font-weight:700;flex:none}
+.entete .titre{font-family:Georgia,serif;font-size:1.1rem;line-height:1.2}
+.entete .sous{font-size:.8rem;opacity:.75}
+.entete .droite{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:.92rem}
+.entete .btn.fantome{color:#fff;border-color:rgba(255,255,255,.35)}
+.bandeau-demo{background:var(--ambre-p);color:#6b4408;font-size:.88rem;text-align:center;padding:7px 12px;border-bottom:1px solid #ecd6ad}
+.carte{background:var(--carte);border:1px solid var(--trait);border-radius:var(--r);padding:20px;box-shadow:var(--ombre)}
+.pile>*+*{margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;border-radius:10px;border:1px solid var(--trait);background:#fff;cursor:pointer;font-weight:600;font-size:.95rem;transition:background .15s,border-color .15s,transform .05s;text-decoration:none;color:var(--encre)}
+.btn:hover{border-color:var(--encre2)}.btn:active{transform:translateY(1px)}
+.btn.primaire{background:var(--accent);border-color:var(--accent);color:#fff}.btn.primaire:hover{background:#9c4322}
+.btn.sombre{background:var(--encre);border-color:var(--encre);color:#fff}
+.btn.vert{background:var(--vert);border-color:var(--vert);color:#fff}
+.btn.fantome{background:transparent}
+.btn.grand{padding:13px 22px;font-size:1.02rem}
+.btn.mini{padding:5px 10px;font-size:.85rem;border-radius:8px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+input[type=text],input[type=password],input[type=search],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--trait);border-radius:10px;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--encre2);box-shadow:0 0 0 3px rgba(70,80,107,.12)}
+textarea{resize:vertical;min-height:90px;line-height:1.5}
+label.lbl{display:block;font-weight:600;font-size:.9rem;margin:0 0 6px}
+/* accueil */
+.hero{text-align:center;padding:34px 10px 10px}
+.hero h1{font-size:clamp(1.7rem,4vw,2.4rem)}
+.hero .faits{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:16px}
+.pastille{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--trait);border-radius:999px;padding:5px 12px;font-size:.88rem}
+.portes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;max-width:820px;margin:28px auto 0}
+.porte h2{margin-bottom:4px}
+.porte form{display:flex;gap:8px;margin-top:14px}
+.porte form input{flex:1}
+.porte .icone{font-size:1.8rem}
+.code-saisie{text-transform:uppercase;letter-spacing:.18em;font-weight:700}
+/* onglets */
+.onglets{display:flex;gap:4px;border-bottom:1px solid var(--trait);margin:4px 0 20px;overflow-x:auto}
+.onglet{padding:10px 14px;border:0;background:none;cursor:pointer;font-weight:600;color:var(--gris);border-bottom:3px solid transparent;white-space:nowrap}
+.onglet.actif{color:var(--encre);border-bottom-color:var(--accent)}
+.compteur{display:inline-block;min-width:22px;padding:0 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:.75rem;line-height:20px;text-align:center;margin-left:4px}
+/* tags */
+.tag{display:inline-block;font-size:.76rem;font-weight:600;padding:2px 9px;border-radius:999px;background:#eef0f5;color:var(--encre2);white-space:nowrap}
+.tag.vert{background:var(--vert-p);color:var(--vert)}.tag.ambre{background:var(--ambre-p);color:var(--ambre)}.tag.rouge{background:var(--rouge-p);color:var(--rouge)}.tag.accent{background:var(--accent-p);color:var(--accent)}
+/* choix du sujet */
+.tirage{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:linear-gradient(120deg,#1d2740,#33405f);color:#fff;border:0}
+.tirage p{opacity:.85}.tirage>div{flex:1;min-width:240px}
+.filtres{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.filtres input{flex:2;min-width:180px}.filtres select{flex:1;min-width:180px;width:auto}
+.liste-sujets{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.item-sujet{border:1px solid var(--trait);border-radius:12px;padding:12px 14px;background:#fff;cursor:pointer;display:flex;gap:12px;align-items:flex-start;transition:border-color .15s,box-shadow .15s}
+.item-sujet:hover{border-color:var(--accent);box-shadow:0 2px 10px rgba(180,80,43,.12)}
+.item-sujet .num{font-family:Georgia,serif;font-weight:700;color:var(--accent);min-width:30px}
+.item-sujet .q{font-size:.9rem;color:var(--encre2);margin-top:2px}
+.item-sujet.fait{background:#fbfaf6}.item-sujet .ok{margin-left:auto;color:var(--vert);font-weight:700}
+/* atelier */
+.sujet-carte{border-left:5px solid var(--accent)}
+.sujet-carte .contexte{font-style:italic;color:var(--encre2);margin:10px 0}
+.sujet-carte .question{font-family:Georgia,serif;font-size:1.25rem;font-weight:600;line-height:1.35}
+.etapes{display:flex;gap:8px;margin:18px 0 14px;flex-wrap:wrap}
+.etape{flex:1;min-width:120px;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:#efece4;color:var(--gris);font-weight:600;font-size:.9rem}
+.etape b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#fff;font-size:.8rem}
+.etape.actif{background:var(--encre);color:#fff}.etape.actif b{color:var(--encre)}
+.etape.fini{background:var(--vert-p);color:var(--vert)}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.chrono{font-family:Georgia,serif;font-size:clamp(2.8rem,8vw,4.2rem);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em;line-height:1}
+.chrono.ambre{color:var(--ambre)}.chrono.vert{color:var(--vert)}.chrono.rouge{color:var(--rouge)}
+.jauge{position:relative;height:12px;background:#ece8de;border-radius:999px;overflow:hidden;margin:14px 0 6px}
+.jauge .rempli{position:absolute;inset:0 auto 0 0;background:var(--encre);border-radius:999px;transition:width .25s linear}
+.jauge .zone{position:absolute;top:0;bottom:0;background:rgba(45,122,87,.18)}
+.jauge-legende{display:flex;justify-content:space-between;font-size:.75rem;color:var(--gris)}
+.niveau{height:6px;border-radius:999px;background:#ece8de;overflow:hidden;margin-top:10px}.niveau i{display:block;height:100%;width:0;background:var(--vert);transition:width .1s}
+.rec-point{width:12px;height:12px;border-radius:50%;background:var(--rouge);display:inline-block;animation:clignote 1s infinite}
+@keyframes clignote{50%{opacity:.25}}
+.methode{background:#f3f0e8;border-radius:12px;padding:12px 16px;font-size:.92rem}
+.methode summary{cursor:pointer;font-weight:600}
+.methode ul{margin:8px 0 0;padding-left:20px}
+.ou{display:flex;align-items:center;gap:12px;color:var(--gris);font-size:.85rem;margin:16px 0}.ou:before,.ou:after{content:"";flex:1;height:1px;background:var(--trait)}
+.depot-fichier{border:2px dashed var(--trait);border-radius:12px;padding:16px;text-align:center;cursor:pointer;display:block}
+.depot-fichier:hover{border-color:var(--accent);background:#fff}
+audio{width:100%;margin-top:8px}
+.alerte{padding:10px 14px;border-radius:10px;font-size:.92rem}
+.alerte.ambre{background:var(--ambre-p);color:#6b4408}.alerte.vert{background:var(--vert-p);color:#1d5a3e}.alerte.rouge{background:var(--rouge-p);color:var(--rouge)}
+/* enregistrements */
+.depot{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.depot .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:.88rem;color:var(--gris)}
+.note-grosse{font-family:Georgia,serif;font-size:1.9rem;font-weight:700;line-height:1;text-align:right}
+.note-grosse small{font-size:.9rem;color:var(--gris);font-weight:400}
+.mini-crit{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.mini-crit span{font-size:.8rem;background:#f1eee6;border-radius:8px;padding:3px 9px}
+.commentaire{margin-top:10px;padding:10px 14px;background:#f7f2e7;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;white-space:pre-line;font-size:.95rem}
+/* progrès */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:14px 16px}
+.stat .val{font-family:Georgia,serif;font-size:1.7rem;font-weight:700;line-height:1.1}
+.stat .lib{font-size:.82rem;color:var(--gris)}
+.crit-barre{margin:12px 0}
+.crit-barre .haut{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:5px}
+.crit-barre .fond{height:10px;background:#ece8de;border-radius:999px;overflow:hidden}
+.crit-barre .fond i{display:block;height:100%;border-radius:999px}
+svg.graph text{font-size:11px;fill:#6d7280;font-family:inherit}
+/* prof */
+.table{width:100%;border-collapse:collapse;font-size:.93rem}
+.table th{text-align:left;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--gris);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--trait)}
+.table td{padding:10px;border-bottom:1px solid #eee8dc;vertical-align:middle}
+.table tr.clic{cursor:pointer}.table tr.clic:hover td{background:#faf7f0}
+.defile{overflow-x:auto}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.08em}
+.a-evaluer{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.a-evaluer .info{flex:1;min-width:220px}
+/* modal */
+.voile{position:fixed;inset:0;background:rgba(20,26,42,.55);display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto;z-index:50}
+.modal{background:var(--papier);border-radius:18px;width:min(1080px,100%);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal-tete{display:flex;gap:14px;align-items:flex-start;padding:18px 22px;border-bottom:1px solid var(--trait);background:var(--carte);border-radius:18px 18px 0 0}
+.modal-tete .fermer{margin-left:auto}
+.modal-corps{padding:20px 22px}
+.eval{display:grid;grid-template-columns:5fr 6fr;gap:20px}
+.critere{background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.critere .tete{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.critere ul{margin:6px 0 10px;padding-left:18px;font-size:.86rem;color:var(--encre2)}
+.pas{display:flex;gap:6px;flex-wrap:wrap}
+.pas button{min-width:56px;padding:7px 10px;border-radius:9px;border:1px solid var(--trait);background:#fff;cursor:pointer;font-weight:700;font-variant-numeric:tabular-nums}
+.pas button.choisi{background:var(--encre);color:#fff;border-color:var(--encre)}
+.total-eval{display:flex;align-items:baseline;justify-content:space-between;background:var(--encre);color:#fff;border-radius:12px;padding:12px 16px;margin-bottom:12px}
+.total-eval .val{font-family:Georgia,serif;font-size:1.8rem;font-weight:700}
+.puces{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.puce{font-size:.8rem;padding:4px 10px;border-radius:999px;border:1px solid var(--trait);background:#fff;cursor:pointer}
+.puce:hover{border-color:var(--accent);color:var(--accent)}
+.groupe-puces{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--gris);margin-top:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--encre);color:#fff;padding:11px 18px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:80;max-width:min(560px,92vw);font-size:.95rem}
+.toast.erreur{background:var(--rouge)}.toast.ok{background:var(--vert)}
+.vide{text-align:center;padding:40px 16px;color:var(--gris)}
+.vide .grand-icone{font-size:2.4rem}
+.charge{display:grid;place-items:center;padding:60px;color:var(--gris)}
+.spin{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;animation:tourne .7s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.ligne{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.espace{flex:1}
+@media (max-width:820px){.deux,.eval{grid-template-columns:1fr}.entete .sous,.nom-entete{display:none}.entete .titre{font-size:1rem}.depot{grid-template-columns:1fr}.note-grosse{text-align:left}}
+@media print{.entete,.onglets,.btn,.bandeau-demo{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<div id="app"><div class="charge"><span class="spin"></span></div></div>
+<script>
+/* ═══════════════ CONFIGURATION ═══════════════
+   Collez entre les guillemets l’URL de votre application Web Google Apps Script
+   (elle se termine par /exec). Tant que la ligne est vide, la page fonctionne en mode démonstration. */
+const API_URL = 'https://script.google.com/macros/s/AKfycbwUwDd9WeqlHIX3O2IuBTUq45Q90rsk4FyMr1CCAPscBg_4VKJi5HuvV4hh4Gl0nAFB_g/exec';
+
+const SUJETS_INTEGRES = [{"id":1,"theme":"École et réussite","titre":"Le portable à l’école","contexte":"De nombreux établissements interdisent désormais le téléphone portable pendant toute la journée scolaire pour améliorer la concentration et les relations entre élèves.","question":"Êtes-vous favorable à l’interdiction totale du téléphone portable à l’école ?"},{"id":2,"theme":"École et réussite","titre":"L’IA pour apprendre","contexte":"Les élèves utilisent de plus en plus l’intelligence artificielle pour faire leurs devoirs, rédiger ou réviser. Outil précieux pour les uns, elle menace l’effort personnel et l’esprit critique pour les autres.","question":"L’intelligence artificielle est-elle une chance ou une menace pour l’apprentissage ?"},{"id":3,"theme":"École et réussite","titre":"Les cours supplémentaires","contexte":"Au Vietnam, beaucoup d’élèves passent leurs soirées et leurs week-ends en cours supplémentaires, une pratique que le ministère encadre désormais plus strictement.","question":"Les cours supplémentaires sont-ils une aide réelle ou une pression inutile ?"},{"id":4,"theme":"École et réussite","titre":"Le poids du diplôme","contexte":"Concours et diplômes prestigieux restent souvent synonymes de réussite, alors que les employeurs valorisent de plus en plus les compétences pratiques.","question":"Le diplôme est-il encore la clé de la réussite ?"},{"id":5,"theme":"École et réussite","titre":"Choisir son avenir","contexte":"Beaucoup de parents orientent, voire imposent, les études de leurs enfants au nom de la sécurité de l’emploi ou du prestige social.","question":"Les parents doivent-ils décider de l’avenir professionnel de leurs enfants ?"},{"id":6,"theme":"École et réussite","titre":"Les devoirs à la maison","contexte":"Certains établissements expérimentent la suppression des devoirs écrits, jugés source d’inégalités entre les élèves qui sont aidés chez eux et les autres.","question":"Les devoirs à la maison sont-ils encore utiles ?"},{"id":7,"theme":"École et réussite","titre":"Évaluer sans notes","contexte":"Des écoles remplacent les notes chiffrées par une évaluation par compétences, censée encourager les progrès plutôt que la sanction.","question":"Faut-il supprimer les notes à l’école ?"},{"id":8,"theme":"École et réussite","titre":"L’uniforme scolaire","contexte":"En France, des établissements testent le port d’une tenue commune pour réduire les inégalités visibles et renforcer le sentiment d’appartenance.","question":"L’uniforme est-il une bonne solution pour améliorer la vie scolaire ?"},{"id":9,"theme":"École et réussite","titre":"L’année de césure","contexte":"Après le baccalauréat, des jeunes prennent une année pour voyager, travailler ou s’engager comme bénévoles avant d’entrer dans l’enseignement supérieur.","question":"Une année de césure est-elle une perte de temps ou un atout ?"},{"id":10,"theme":"École et réussite","titre":"Apprendre à distance","contexte":"Depuis la pandémie, les cours en ligne et les plateformes d’apprentissage se sont durablement installés dans le paysage éducatif.","question":"L’enseignement en ligne peut-il remplacer les cours en classe ?"},{"id":11,"theme":"École et réussite","titre":"La place des arts à l’école","contexte":"Sous la pression des examens, les heures consacrées à la musique ou aux arts plastiques sont parfois réduites au profit des matières dites principales.","question":"Les matières artistiques sont-elles aussi importantes que les matières scientifiques ?"},{"id":12,"theme":"Numérique et réseaux sociaux","titre":"Les réseaux sociaux avant 16 ans","contexte":"L’Australie a interdit les réseaux sociaux aux moins de 16 ans, et d’autres pays, comme la France, envisagent une mesure semblable pour protéger la santé mentale des jeunes.","question":"Faut-il interdire les réseaux sociaux aux adolescents ?"},{"id":13,"theme":"Numérique et réseaux sociaux","titre":"Connectés mais seuls","contexte":"Nous n’avons jamais été aussi connectés, et pourtant la solitude touche de plus en plus de personnes, jeunes comme âgées.","question":"Les technologies nous rapprochent-elles ou nous isolent-elles les uns des autres ?"},{"id":14,"theme":"Numérique et réseaux sociaux","titre":"La désinformation","contexte":"Fausses informations, vidéos truquées et rumeurs circulent très vite sur Internet ; certains réclament un contrôle plus strict des contenus.","question":"Comment lutter contre la désinformation sans porter atteinte à la liberté d’expression ?"},{"id":15,"theme":"Numérique et réseaux sociaux","titre":"L’anonymat en ligne","contexte":"Protégés par un pseudonyme, certains internautes publient des commentaires agressifs qu’ils n’oseraient jamais prononcer en face.","question":"Faut-il supprimer l’anonymat sur Internet ?"},{"id":16,"theme":"Numérique et réseaux sociaux","titre":"Le tribunal des réseaux","contexte":"Une vidéo de quelques secondes suffit parfois pour qu’une personne soit jugée et insultée par des milliers d’internautes, avant même que les faits soient connus.","question":"Les réseaux sociaux ont-ils le droit de juger ?"},{"id":17,"theme":"Numérique et réseaux sociaux","titre":"Filmer ou aider ?","contexte":"Lors d’un accident dans la rue, de nombreux témoins sortent leur téléphone pour filmer au lieu de porter secours.","question":"Le réflexe de filmer a-t-il remplacé le devoir d’aider ?"},{"id":18,"theme":"Numérique et réseaux sociaux","titre":"Vivre pour la photo","contexte":"On voyage, on mange ou on sort de plus en plus pour prendre la photo parfaite et la publier.","question":"Vivons-nous pour nous-mêmes ou pour le regard des autres ?"},{"id":19,"theme":"Numérique et réseaux sociaux","titre":"Les enfants exposés en ligne","contexte":"De nombreux parents publient des photos et des vidéos de leurs enfants dès leur naissance, parfois pour en tirer des revenus.","question":"Les parents ont-ils le droit d’exposer la vie de leurs enfants sur Internet ?"},{"id":20,"theme":"Numérique et réseaux sociaux","titre":"Les avis en ligne","contexte":"Avant de choisir un restaurant ou un produit, nous consultons les avis des internautes, dont certains sont faux ou achetés.","question":"Peut-on encore faire confiance aux avis en ligne ?"},{"id":21,"theme":"Numérique et réseaux sociaux","titre":"Les défis dangereux","contexte":"Pour obtenir des vues et des « likes », certains jeunes relèvent des défis absurdes, voire dangereux, lancés sur les réseaux sociaux.","question":"Qui est responsable de cette course à la visibilité : les jeunes eux-mêmes, les plateformes ou la société ?"},{"id":22,"theme":"Numérique et réseaux sociaux","titre":"Le goût du scandale","contexte":"Les disputes entre célébrités et les « drames » attirent bien plus de vues que les informations sérieuses.","question":"Le goût du public pour le scandale est-il inoffensif ?"},{"id":23,"theme":"Numérique et réseaux sociaux","titre":"Les moqueries sur l’apparence","contexte":"Sur les réseaux sociaux, les commentaires moqueurs sur le physique ou les vêtements des autres sont très fréquents.","question":"Peut-on tout dire sur l’apparence des autres au nom de la liberté d’expression ?"},{"id":24,"theme":"Numérique et réseaux sociaux","titre":"Le temps d’écran","contexte":"En dehors du travail scolaire, les adolescents passent en moyenne plusieurs heures par jour devant un écran.","question":"Les écrans nuisent-ils au développement des jeunes ?"},{"id":25,"theme":"Numérique et réseaux sociaux","titre":"La vie privée en ligne","contexte":"Photos, localisation, habitudes d’achat : nous partageons une multitude d’informations personnelles sur Internet, souvent sans y penser.","question":"Peut-on encore protéger sa vie privée à l’ère numérique ?"},{"id":26,"theme":"Numérique et réseaux sociaux","titre":"Les vidéos courtes","contexte":"Les plateformes de vidéos courtes retiennent les jeunes pendant des heures ; des chercheurs s’inquiètent pour leur capacité de concentration.","question":"Les vidéos courtes menacent-elles notre capacité de concentration ?"},{"id":27,"theme":"Numérique et réseaux sociaux","titre":"La fin de l’argent liquide ?","contexte":"Dans de nombreuses villes, on règle désormais presque tout par code QR ou par téléphone.","question":"Une société sans argent liquide est-elle souhaitable ?"},{"id":28,"theme":"Sciences, techniques et IA","titre":"L’IA et le travail","contexte":"L’automatisation et l’intelligence artificielle transforment déjà de nombreux métiers, des services aux professions intellectuelles.","question":"Faut-il craindre que l’intelligence artificielle remplace l’homme au travail ?"},{"id":29,"theme":"Sciences, techniques et IA","titre":"Les « résurrections » numériques","contexte":"Grâce à l’intelligence artificielle, on peut recréer la voix ou le visage d’un artiste disparu et lui faire jouer de nouveaux rôles.","question":"Faut-il autoriser ces « résurrections » numériques ?"},{"id":30,"theme":"Sciences, techniques et IA","titre":"Vivre toujours plus longtemps","contexte":"Les progrès de la médecine promettent de vivre toujours plus longtemps, et certains milliardaires investissent des sommes immenses pour repousser la vieillesse.","question":"Faut-il chercher à prolonger la vie humaine le plus longtemps possible ?"},{"id":31,"theme":"Sciences, techniques et IA","titre":"Des robots pour nos aînés","contexte":"Au Japon et en Corée, des robots tiennent compagnie aux personnes âgées isolées : ils leur parlent et leur rappellent leurs médicaments.","question":"Les machines peuvent-elles remplacer la présence humaine auprès des personnes âgées ?"},{"id":32,"theme":"Sciences, techniques et IA","titre":"L’art créé par une machine","contexte":"Des images, des chansons et même des romans sont aujourd’hui produits par des intelligences artificielles.","question":"Une œuvre créée par une intelligence artificielle peut-elle être considérée comme de l’art ?"},{"id":33,"theme":"Sciences, techniques et IA","titre":"La traduction automatique","contexte":"Les traducteurs automatiques sont de plus en plus performants et disponibles sur tous les téléphones.","question":"À l’heure de la traduction automatique, est-il encore utile d’apprendre des langues étrangères ?"},{"id":34,"theme":"Sciences, techniques et IA","titre":"La conquête spatiale","contexte":"Des missions vers la Lune et vers Mars sont en préparation, financées par des États mais aussi par des entreprises privées.","question":"L’exploration spatiale vaut-elle les sommes considérables qu’on y consacre ?"},{"id":35,"theme":"Sciences, techniques et IA","titre":"Les voitures sans conducteur","contexte":"Des taxis sans chauffeur circulent déjà dans plusieurs grandes villes du monde.","question":"Les voitures autonomes représentent-elles un véritable progrès ?"},{"id":36,"theme":"Sciences, techniques et IA","titre":"Les filles et les sciences","contexte":"Les filles restent minoritaires dans les filières d’ingénieurs et d’informatique, alors qu’elles réussissent aussi bien que les garçons au lycée.","question":"Faut-il encourager davantage les filles à s’orienter vers les métiers scientifiques ?"},{"id":37,"theme":"Environnement et climat","titre":"La mode éphémère","contexte":"On peut acheter en ligne des vêtements très bon marché, renouvelés sans cesse ; ce modèle est critiqué pour ses conséquences écologiques et sociales.","question":"Faut-il renoncer à la mode éphémère ?"},{"id":38,"theme":"Environnement et climat","titre":"Le tourisme de masse","contexte":"Venise, Barcelone, Hội An, la baie d’Hạ Long : de nombreux sites sont envahis par les visiteurs, au point que certaines villes imposent des taxes ou des quotas.","question":"Faut-il limiter l’accès des touristes aux sites les plus fréquentés ?"},{"id":39,"theme":"Environnement et climat","titre":"Le gaspillage alimentaire","contexte":"Une part importante de la nourriture produite dans le monde est perdue ou jetée, du champ jusqu’à notre assiette.","question":"La lutte contre le gaspillage alimentaire dépend-elle surtout de chacun d’entre nous ?"},{"id":40,"theme":"Environnement et climat","titre":"Le plastique jetable","contexte":"Sacs, pailles, gobelets : de nombreux pays interdisent progressivement le plastique à usage unique.","question":"Faut-il interdire totalement le plastique jetable ?"},{"id":41,"theme":"Environnement et climat","titre":"Voyager moins loin","contexte":"La « honte de prendre l’avion » pousse certains voyageurs européens à préférer le train et les destinations proches.","question":"Faut-il voyager moins loin pour protéger la planète ?"},{"id":42,"theme":"Environnement et climat","titre":"Manger moins de viande","contexte":"De plus en plus de cantines scolaires proposent un menu végétarien chaque semaine.","question":"Faut-il manger moins de viande pour préserver l’environnement ?"},{"id":43,"theme":"Environnement et climat","titre":"Les petits gestes","contexte":"Trier ses déchets, éteindre la lumière, prendre le vélo : on nous invite sans cesse à adopter des gestes écologiques au quotidien.","question":"Les petits gestes individuels peuvent-ils vraiment changer les choses face au changement climatique ?"},{"id":44,"theme":"Environnement et climat","titre":"Des villes face à la chaleur","contexte":"Les vagues de chaleur se multiplient ; des villes plantent des arbres et transforment les cours d’école en îlots de fraîcheur.","question":"Nos villes doivent-elles se transformer pour faire face au réchauffement climatique ?"},{"id":45,"theme":"Environnement et climat","titre":"Réparer plutôt que jeter","contexte":"L’Union européenne a instauré un « droit à la réparation » pour obliger les fabricants à rendre leurs appareils réparables plus longtemps.","question":"Devons-nous réapprendre à réparer nos objets plutôt qu’à les remplacer ?"},{"id":46,"theme":"Environnement et climat","titre":"L’avenir des zoos","contexte":"Plusieurs pays interdisent les animaux sauvages dans les cirques et s’interrogent sur le rôle des zoos.","question":"Les zoos ont-ils encore leur place aujourd’hui ?"},{"id":47,"theme":"Villes et mode de vie","titre":"La culture de la rue","contexte":"Vendeurs ambulants et cafés sur les trottoirs font partie de l’identité des villes vietnamiennes, mais les autorités cherchent régulièrement à libérer les trottoirs.","question":"Comment concilier ordre urbain et culture de la rue ?"},{"id":48,"theme":"Villes et mode de vie","titre":"Les relations de voisinage","contexte":"Dans les grands immeubles, beaucoup d’habitants ne connaissent même pas le nom de leurs voisins.","question":"Faut-il regretter la disparition des relations de voisinage ?"},{"id":49,"theme":"Villes et mode de vie","titre":"Vivre à la campagne","contexte":"Fatigués du bruit et des embouteillages, certains citadins s’installent à la campagne ou en montagne, comme à Đà Lạt.","question":"La vie à la campagne est-elle l’avenir ou une simple illusion ?"},{"id":50,"theme":"Villes et mode de vie","titre":"Les véhicules en ville","contexte":"Hanoï prévoit de limiter progressivement les motos à essence dans le centre-ville, ce qui inquiète ceux qui en dépendent pour travailler.","question":"Faut-il limiter les véhicules individuels en ville ?"},{"id":51,"theme":"Villes et mode de vie","titre":"Des transports gratuits","contexte":"Des villes comme Dunkerque, ou un pays entier comme le Luxembourg, ont rendu leurs transports en commun gratuits.","question":"Les transports en commun devraient-ils être gratuits ?"},{"id":52,"theme":"Villes et mode de vie","titre":"Les espaces verts","contexte":"Les habitants des villes réclament davantage de parcs, d’arbres et de jardins partagés.","question":"Les espaces verts sont-ils un luxe ou une nécessité en ville ?"},{"id":53,"theme":"Villes et mode de vie","titre":"Le vélo","contexte":"Les pistes cyclables se multiplient et le vélo électrique séduit de plus en plus de citadins.","question":"Le vélo est-il le moyen de transport de l’avenir ?"},{"id":54,"theme":"Villes et mode de vie","titre":"Le silence","contexte":"Circulation, chantiers, klaxons : le bruit est l’une des premières nuisances dont se plaignent les habitants des villes.","question":"Le silence est-il devenu un luxe ?"},{"id":55,"theme":"Travail et avenir des jeunes","titre":"La semaine de quatre jours","contexte":"Plusieurs entreprises et pays testent la semaine de quatre jours en promettant plus de bien-être sans perte de productivité.","question":"La semaine de quatre jours est-elle l’avenir du travail ?"},{"id":56,"theme":"Travail et avenir des jeunes","titre":"Cumuler les emplois","contexte":"Pour faire face au coût de la vie, de nombreux jeunes cumulent les emplois, une course souvent présentée comme une ambition admirable sur les réseaux sociaux.","question":"Faut-il tout sacrifier à l’argent et à la réussite lorsqu’on est jeune ?"},{"id":57,"theme":"Travail et avenir des jeunes","titre":"Le strict minimum au travail","contexte":"De plus en plus de jeunes salariés refusent les heures supplémentaires non payées et ne répondent plus aux messages professionnels le soir.","question":"Est-ce un manque de motivation ou une façon saine de protéger sa vie personnelle ?"},{"id":58,"theme":"Travail et avenir des jeunes","titre":"Partir pour réussir ?","contexte":"Chaque année, de nombreux jeunes quittent leur province pour les grandes villes ou l’étranger ; d’autres restent pour contribuer au développement de leur région.","question":"Faut-il partir pour réussir ?"},{"id":59,"theme":"Travail et avenir des jeunes","titre":"Devenir influenceur","contexte":"Une part importante des jeunes rêve de devenir influenceur ou créateur de contenu plutôt que d’exercer un métier « classique ».","question":"Influenceur est-il un vrai métier d’avenir ?"},{"id":60,"theme":"Travail et avenir des jeunes","titre":"Le télétravail","contexte":"Depuis la pandémie, une partie des salariés travaille régulièrement depuis son domicile.","question":"Le télétravail améliore-t-il la qualité de vie des salariés ?"},{"id":61,"theme":"Travail et avenir des jeunes","titre":"Les métiers manuels","contexte":"Plombiers, menuisiers, cuisiniers : de nombreux métiers manuels manquent de candidats, alors qu’ils offrent de vrais débouchés.","question":"Les métiers manuels sont-ils injustement dévalorisés ?"},{"id":62,"theme":"Travail et avenir des jeunes","titre":"Étudier à l’étranger","contexte":"Chaque année, des milliers d’étudiants vietnamiens partent étudier en France, en Australie ou au Japon.","question":"Étudier à l’étranger est-il indispensable pour réussir sa carrière ?"},{"id":63,"theme":"Argent et consommation","titre":"Acheter maintenant, payer plus tard","contexte":"Les applications de paiement fractionné permettent d’acheter tout de suite et de payer plus tard, mais beaucoup de jeunes s’endettent sans s’en rendre compte.","question":"Faut-il mieux encadrer le crédit à la consommation chez les jeunes ?"},{"id":64,"theme":"Argent et consommation","titre":"La vente en direct","contexte":"Sur TikTok ou Facebook, des vendeurs proposent en direct des produits à prix « exceptionnels » pendant quelques minutes seulement.","question":"Le livestream de vente est-il une révolution du commerce ou un piège pour le consommateur ?"},{"id":65,"theme":"Argent et consommation","titre":"Le coût des mariages","contexte":"Centaines d’invités, décors somptueux, photos de luxe : les mariages coûtent de plus en plus cher.","question":"Faut-il dépenser autant pour un mariage ?"},{"id":66,"theme":"Argent et consommation","titre":"Le prix de la passion","contexte":"Billets à plusieurs millions de dongs, déplacements pour suivre son idole : certains jeunes consacrent une grande partie de leur budget aux concerts.","question":"Est-il raisonnable de dépenser autant pour assister à un concert ?"},{"id":67,"theme":"Argent et consommation","titre":"Acheter d’occasion","contexte":"Les applications de vente d’objets et de vêtements d’occasion connaissent un succès considérable auprès des jeunes.","question":"L’achat d’occasion est-il l’avenir de la consommation ?"},{"id":68,"theme":"Argent et consommation","titre":"La publicité pour les enfants","contexte":"Les enfants sont exposés à la publicité sur les écrans dès leur plus jeune âge.","question":"Faut-il interdire la publicité destinée aux enfants ?"},{"id":69,"theme":"Argent et consommation","titre":"Le minimalisme","contexte":"Le minimalisme, qui consiste à posséder moins pour vivre mieux, attire de plus en plus d’adeptes.","question":"Posséder moins rend-il plus heureux ?"},{"id":70,"theme":"Culture et patrimoine","titre":"Des musées plus chers pour les étrangers","contexte":"Certains grands musées, comme le Louvre, font payer plus cher les visiteurs venus de pays extérieurs à l’Union européenne.","question":"Est-il juste de faire payer la culture plus cher aux touristes étrangers ?"},{"id":71,"theme":"Culture et patrimoine","titre":"Moderniser les monuments ?","contexte":"Après l’incendie de Notre-Dame de Paris, l’idée d’y ajouter des éléments contemporains, comme de nouveaux vitraux, a provoqué de vifs débats.","question":"Faut-il moderniser les monuments historiques ?"},{"id":72,"theme":"Culture et patrimoine","titre":"Réécrire les livres anciens","contexte":"Des éditeurs modifient des livres anciens pour en retirer des passages jugés offensants, notamment pour les jeunes lecteurs.","question":"Faut-il adapter les œuvres du passé aux sensibilités actuelles ?"},{"id":73,"theme":"Culture et patrimoine","titre":"Les expositions immersives","contexte":"Les expositions où les tableaux de Van Gogh ou de Monet sont projetés en grand sur les murs attirent un public nombreux.","question":"Ces expositions peuvent-elles remplacer la contemplation des œuvres originales ?"},{"id":74,"theme":"Culture et patrimoine","titre":"Le prix des billets de concert","contexte":"Avec la « tarification dynamique », le prix des billets de concert augmente selon la demande et peut atteindre des sommes considérables.","question":"Les grands spectacles deviennent-ils un luxe réservé aux plus riches ?"},{"id":75,"theme":"Culture et patrimoine","titre":"Le téléphone au concert","contexte":"Pendant les concerts, de nombreux spectateurs filment la scène au lieu de la regarder ; certains artistes font verrouiller les téléphones.","question":"Faut-il interdire les téléphones pendant les spectacles ?"},{"id":76,"theme":"Culture et patrimoine","titre":"Suites et remakes","contexte":"Le cinéma produit de plus en plus de suites, de remakes et d’adaptations d’œuvres déjà connues.","question":"Le cinéma manque-t-il aujourd’hui d’audace ?"},{"id":77,"theme":"Culture et patrimoine","titre":"Le jeu vidéo, un art ?","contexte":"Des bibliothèques nationales conservent désormais les jeux vidéo comme une partie du patrimoine, et des musées leur consacrent des expositions.","question":"Le jeu vidéo mérite-t-il d’être reconnu comme un art à part entière ?"},{"id":78,"theme":"Culture et patrimoine","titre":"La lecture","contexte":"Selon de nombreuses enquêtes, les jeunes lisent de moins en moins de livres pour le plaisir.","question":"La lecture a-t-elle encore sa place à l’ère des écrans ?"},{"id":79,"theme":"Culture vietnamienne","titre":"Moderniser la musique traditionnelle","contexte":"En 2025, la chanson « Bắc Bling », qui mêle le quan họ de Bắc Ninh à la musique électronique, a fait le tour des réseaux sociaux.","question":"Faut-il moderniser les musiques traditionnelles pour les sauver ?"},{"id":80,"theme":"Culture vietnamienne","titre":"L’anglais, deuxième langue à l’école","contexte":"Le Vietnam veut faire progressivement de l’anglais la deuxième langue dans les écoles.","question":"Est-ce une chance pour les jeunes ou un risque pour la langue vietnamienne et les autres langues étrangères ?"},{"id":81,"theme":"Culture vietnamienne","titre":"Le mélange des langues","contexte":"Chez les jeunes citadins, il est devenu courant de glisser des mots anglais dans les phrases en vietnamien.","question":"Ce mélange des langues est-il une richesse ou un danger ?"},{"id":82,"theme":"Culture vietnamienne","titre":"Restaurer le patrimoine","contexte":"Plusieurs restaurations de monuments anciens ont provoqué la colère du public : les édifices semblaient neufs et avaient perdu leur caractère ancien.","question":"Comment restaurer le patrimoine sans en effacer l’histoire ?"},{"id":83,"theme":"Culture vietnamienne","titre":"Le succès du cinéma vietnamien","contexte":"Des films vietnamiens ont récemment battu des records au box-office et rivalisé avec les productions hollywoodiennes.","question":"Le cinéma vietnamien doit-il miser sur l’identité nationale ou s’ouvrir aux genres internationaux ?"},{"id":84,"theme":"Culture vietnamienne","titre":"Le Tết et la vie moderne","contexte":"Le Tết reste la fête la plus importante pour les Vietnamiens, mais il est long, coûteux et fatigant pour beaucoup de familles.","question":"Faut-il adapter le Tết à la vie moderne ?"},{"id":85,"theme":"Culture vietnamienne","titre":"Les festivals traditionnels","contexte":"De nombreux festivals traditionnels attirent des foules immenses, au risque de perdre leur sens d’origine.","question":"Les festivals doivent-ils rester fidèles à la tradition ou devenir des événements touristiques ?"},{"id":86,"theme":"Culture vietnamienne","titre":"Le retour du folklore","contexte":"Les mélodies populaires des régions du Vietnam reviennent à la mode, réarrangées en électro, en rap ou en pop.","question":"Ce retour du folklore est-il un véritable renouveau culturel ou une simple mode ?"},{"id":87,"theme":"Culture vietnamienne","titre":"Les grands spectacles musicaux","contexte":"Des émissions comme « Anh trai say hi » ont rempli des stades et redonné une seconde jeunesse à des artistes déjà connus.","question":"Ces spectacles contribuent-ils réellement au développement de la musique vietnamienne ?"},{"id":88,"theme":"Famille, valeurs et société","titre":"Le vieillissement de la population","contexte":"Au Vietnam comme ailleurs, la population vieillit rapidement à cause de la baisse de la natalité et de l’allongement de l’espérance de vie.","question":"Qui doit prendre en charge les personnes âgées : la famille ou la société ?"},{"id":89,"theme":"Famille, valeurs et société","titre":"Quitter le foyer familial","contexte":"De plus en plus de jeunes adultes vivent chez leurs parents après leurs études, parfois jusqu’à trente ans.","question":"Faut-il quitter le foyer familial le plus tôt possible ?"},{"id":90,"theme":"Famille, valeurs et société","titre":"Le rôle des grands-parents","contexte":"Dans de nombreuses familles, ce sont les grands-parents qui s’occupent des petits-enfants pendant que les parents travaillent.","question":"Les grands-parents doivent-ils jouer un rôle central dans l’éducation des enfants ?"},{"id":91,"theme":"Famille, valeurs et société","titre":"Le fossé numérique","contexte":"Beaucoup de personnes âgées se sentent perdues face aux démarches en ligne et aux applications.","question":"Comment réduire le fossé numérique entre les générations ?"},{"id":92,"theme":"Famille, valeurs et société","titre":"Le civisme au quotidien","contexte":"Brûler un feu rouge, rouler sur le trottoir, jeter ses déchets dans la rue : ces petites infractions sont souvent jugées sans importance.","question":"Le respect des règles communes dépend-il de la sanction ou de l’éducation ?"},{"id":93,"theme":"Famille, valeurs et société","titre":"Adopter un animal","contexte":"Chiens et chats sont souvent achetés sur un coup de cœur, puis abandonnés lorsqu’ils deviennent encombrants.","question":"Faut-il imposer des conditions plus strictes pour adopter un animal ?"},{"id":94,"theme":"Famille, valeurs et société","titre":"Le bénévolat obligatoire ?","contexte":"Certains établissements valorisent, voire exigent, des heures de bénévolat de la part de leurs élèves.","question":"Le bénévolat doit-il être obligatoire pour les jeunes ?"},{"id":95,"theme":"Famille, valeurs et société","titre":"La politesse","contexte":"Saluer, remercier, céder sa place : ces gestes simples semblent disparaître dans la vie quotidienne comme sur les réseaux sociaux.","question":"La politesse est-elle démodée ?"},{"id":96,"theme":"Famille, valeurs et société","titre":"Le mensonge bienveillant","contexte":"Certains considèrent la franchise comme une valeur absolue ; d’autres pensent qu’un mensonge peut parfois protéger quelqu’un.","question":"Peut-on mentir par bienveillance ?"},{"id":97,"theme":"Famille, valeurs et société","titre":"Réussite et argent","contexte":"Sur les réseaux sociaux, la réussite est souvent montrée à travers l’argent et les biens matériels.","question":"La réussite se mesure-t-elle à l’argent ?"},{"id":98,"theme":"Famille, valeurs et société","titre":"L’ennui","contexte":"Activités extrascolaires, écrans, emplois du temps chargés : les enfants n’ont presque plus l’occasion de s’ennuyer.","question":"L’ennui est-il utile ?"},{"id":99,"theme":"Famille, valeurs et société","titre":"Le sommeil des adolescents","contexte":"Les adolescents dorment en moyenne moins que ce que recommandent les médecins, en partie à cause d’horaires scolaires matinaux.","question":"Faut-il commencer les cours plus tard le matin ?"},{"id":100,"theme":"Famille, valeurs et société","titre":"Apprendre le français","contexte":"Le français est parlé par plus de 320 millions de personnes sur les cinq continents.","question":"Apprendre le français est-il encore un atout aujourd’hui ?"}];
+const DEMO = !API_URL;
+
+const GRILLE = [
+  { cle:'Argumentation', titre:'Capacité à argumenter', max:1, pas:[0,0.25,0.5,0.75,1], desc:[
+    'Présenter une prise de position et argumenter pour justifier son point de vue.',
+    'Choisir des arguments pertinents et des formules exprimant l’opinion : argumentation claire et convaincante.',
+    'Faire un exposé structuré avec des connecteurs logiques appropriés.'] },
+  { cle:'LangueVocab', titre:'Syntaxe, vocabulaire', max:0.5, pas:[0,0.25,0.5], desc:[
+    'Syntaxe : règles syntaxiques et catégories grammaticales maîtrisées ; phrases appropriées et diversifiées.',
+    'Vocabulaire : gamme riche et variée (synonymes, paraphrase, reformulation…) pour éviter les répétitions.'] },
+  { cle:'Prononciation', titre:'Prononciation, intonation, accentuation, fluidité', max:0.5, pas:[0,0.25,0.5], desc:[
+    'Prononciation correcte, intonation et accentuation appropriées, aisance et fluidité.'] }
+];
+const NOMS_COURTS = { Argumentation:'Argumentation', LangueVocab:'Syntaxe & vocabulaire', Prononciation:'Prononciation & fluidité' };
+
+const COMMENTAIRES = {
+  'Argumentation': [
+    'Problématique clairement dégagée.', 'Prise de position nette et bien justifiée.',
+    'Arguments pertinents, illustrés par des exemples précis.', 'Plan annoncé et respecté.',
+    'Introduction trop rapide : présentez le sujet, la problématique et votre plan.',
+    'Arguments juxtaposés : hiérarchisez-les et reliez-les.', 'Manque d’exemples concrets.',
+    'Conclusion absente ou expédiée : faites un bilan et ouvrez le débat.',
+    'Exposé récité : parlez à partir de notes, pas d’un texte rédigé.', 'Hors sujet partiel : revenez à la question posée.'],
+  'Langue': [
+    'Connecteurs logiques variés et bien employés.', 'Connecteurs répétitifs (« et », « aussi », « donc »…).',
+    'Syntaxe variée : subordonnées, tournures nominales, hypothèses.', 'Phrases trop simples : variez les constructions.',
+    'Erreurs d’accord ou de conjugaison à surveiller.', 'Attention au subjonctif après les expressions d’opinion négatives.',
+    'Lexique riche et précis.', 'Répétitions lexicales : reformulez, utilisez des synonymes.'],
+  'Oral': [
+    'Débit fluide et naturel.', 'Hésitations fréquentes (« euh… ») : marquez plutôt des pauses.',
+    'Débit trop rapide : ralentissez pour convaincre.', 'Intonation monotone : variez-la pour mettre en relief vos idées.',
+    'Attention aux voyelles nasales.', 'Liaisons et enchaînements à soigner.',
+    'Exposé trop court : visez 4 à 5 minutes.', 'Très bonne gestion du temps.']
+};
+
+/* ═══════════════ ÉTAT & OUTILS ═══════════════ */
+const S = { role:null, eleve:null, code:null, token:null, sujets:[], depots:[], onglet:null, sujet:null,
+            eleves:[], tous:[], filtre:{theme:'', q:''}, pf:{classe:'', statut:'', q:''}, detail:null, eval:null };
+let A = nouvelAtelier();
+function nouvelAtelier(){ return { etape:'prep', prepRestant:300, prepTimer:null, notes:'', rec:null, t0:0, tick:null, enCours:false,
+  blob:null, mime:'', duree:0, url:'', source:'', nomFichier:'', analyse:null, ctx:null }; }
+
+const $ = s => document.querySelector(s);
+const h = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = x => x == null || isNaN(x) ? '–' : Number(x).toLocaleString('fr-FR', { maximumFractionDigits:2 });
+const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
+const fmtDuree = s => { if (s == null || !isFinite(s)) return '–'; s = Math.round(s); const m = Math.floor(s/60); return m ? m + ' min ' + String(s%60).padStart(2,'0') + ' s' : s + ' s'; };
+const fmtDate = iso => iso ? new Date(iso).toLocaleDateString('fr-FR', { day:'numeric', month:'short', year:'numeric' }) : '';
+const fmtDateH = iso => iso ? new Date(iso).toLocaleString('fr-FR', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }) : '';
+const moy = arr => arr.length ? arr.reduce((a,b) => a+b, 0) / arr.length : null;
+const sujetParId = id => S.sujets.find(s => String(s.id) === String(id));
+const mem = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
+              set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
+              del(k){ try { localStorage.removeItem(k); } catch(e){} } };
+
+function toast(msg, type){
+  document.querySelectorAll('.toast').forEach(t => t.remove());
+  const t = document.createElement('div'); t.className = 'toast ' + (type || ''); t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), type === 'erreur' ? 6000 : 3200);
+}
+async function occupe(btn, fn){
+  const html = btn ? btn.innerHTML : ''; if (btn){ btn.disabled = true; btn.innerHTML = '<span class="spin"></span> ' + html; }
+  try { return await fn(); } catch(e){ toast(e.message || String(e), 'erreur'); throw e; }
+  finally { if (btn && document.body.contains(btn)){ btn.disabled = false; btn.innerHTML = html; } }
+}
+async function appel(action, params = {}){
+  if (DEMO) return new Promise((ok, ko) => setTimeout(() => { try { ok(JSON.parse(JSON.stringify(Demo[action](params) ?? null))); } catch(e){ ko(e); } }, 300));
+  let r;
+  try { r = await fetch(API_URL, { method:'POST', body: JSON.stringify({ action, ...params }) }); }
+  catch(e){ throw new Error('Connexion au serveur impossible. Vérifiez votre connexion Internet.'); }
+  let j; try { j = await r.json(); } catch(e){ throw new Error('Réponse inattendue du serveur.'); }
+  if (!j.ok) throw new Error(j.error || 'Erreur du serveur.');
+  return j.data;
+}
+function bip(){ try { const c = new (window.AudioContext || window.webkitAudioContext)(); [0,.35].forEach(d => { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; o.connect(g); g.connect(c.destination); g.gain.setValueAtTime(.25, c.currentTime+d); g.gain.exponentialRampToValueAtTime(.001, c.currentTime+d+.3); o.start(c.currentTime+d); o.stop(c.currentTime+d+.3); }); } catch(e){} }
+function blobEnBase64(blob){ return new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = ko; r.readAsDataURL(blob); }); }
+
+/* ═══════════════ RENDU GÉNÉRAL ═══════════════ */
+function render(){
+  const app = $('#app');
+  const demo = '';
+  if (!S.role){ app.innerHTML = demo + entete() + `<main class="conteneur">${vueAccueil()}</main>`; return; }
+  app.innerHTML = demo + entete() + `<main class="conteneur">${S.role === 'eleve' ? vueEleve() : vueProf()}</main>`;
+  apresRendu();
+}
+function entete(){
+  let droite = '';
+  if (S.role === 'eleve') droite = `<span class="nom-entete">${h(S.eleve.nom)}</span><select id="niveauEleve" title="Mon niveau" style="width:auto;padding:5px 8px;font-size:.85rem">${['B2 / C1','C1 / B2'].map(n => `<option ${S.eleve.niveau===n?'selected':''}>${n}</option>`).join('')}</select><button class="btn fantome mini" data-action="deconnexion">Se déconnecter</button>`;
+  if (S.role === 'prof') droite = `<span class="nom-entete">Espace enseignante</span><button class="btn fantome mini" data-action="deconnexion">Se déconnecter</button>`;
+  return `<header class="entete"><div class="conteneur"><div class="logo">É</div><div><div class="titre">Atelier d’expression orale</div><div class="sous">Concours national de français · B2–C1</div></div><div class="droite">${droite}</div></div></header>`;
+}
+function vueAccueil(){
+  return `<section class="hero"><h1>Préparez votre exposé argumenté</h1>
+    <p class="muted">Un sujet d’actualité, 5 minutes pour vous préparer, 5 minutes pour convaincre.</p>
+    <div class="faits"><span class="pastille">🎲 100 sujets</span><span class="pastille">⏱ 5 min + 5 min</span><span class="pastille">🎙 Enregistrement ou dépôt audio</span><span class="pastille">📈 Note /2 et progrès</span></div></section>
+  <div class="portes" style="max-width:520px;grid-template-columns:1fr">
+    <div class="carte porte"><h2>Entrer dans mon espace</h2><p class="muted petit">Saisissez votre code d’accès personnel. Élèves : votre espace de travail. Enseignante : la vue globale de la classe.</p>
+      <form data-form="code"><input type="text" class="code-saisie" id="codeAcces" placeholder="Votre code" autocomplete="off" maxlength="20" required><button class="btn primaire">Entrer</button></form></div>
+  </div>`;
+}
+
+/* ═══════════════ ÉLÈVE ═══════════════ */
+async function entrerEleve(code, btn, silencieux){
+  const run = async () => {
+    const e = await appel('connexionEleve', { code });
+    S.role = 'eleve'; S.eleve = e; S.code = e.code; mem.set('atelier_eleve', e.code);
+    await chargerSujets(); S.depots = await appel('mesDepots', { code:S.code });
+    S.onglet = 'entrainement'; render();
+  };
+  if (silencieux){ try { await run(); } catch(e){ mem.del('atelier_eleve'); render(); } }
+  else await occupe(btn, run);
+}
+async function chargerSujets(){
+  if (S.sujets.length) return;
+  if (!DEMO){ try { S.sujets = await appel('sujets'); } catch(e){} }
+  if (!S.sujets || !S.sujets.length) S.sujets = SUJETS_INTEGRES;
+}
+function vueEleve(){
+  const nbAttente = S.depots.filter(d => d.total == null).length;
+  const onglets = [['entrainement','S’entraîner'],['enregistrements','Mes exposés' + (S.depots.length ? ` <span class="compteur" style="background:var(--encre2)">${S.depots.length}</span>` : '')],['progres','Mes progrès']];
+  const barre = `<nav class="onglets">${onglets.map(([k,l]) => `<button class="onglet ${S.onglet===k?'actif':''}" data-action="onglet" data-v="${k}">${l}</button>`).join('')}</nav>`;
+  if (S.onglet === 'enregistrements') return barre + vueMesDepots(nbAttente);
+  if (S.onglet === 'progres') return barre + `<div class="pile">${vueProgres(S.depots)}</div>`;
+  return barre + (S.sujet ? vueAtelier() : vueChoix());
+}
+function vueChoix(){
+  const faits = new Set(S.depots.map(d => String(d.sujetId)));
+  const themes = [...new Set(S.sujets.map(s => s.theme))];
+  return `<div class="pile">
+    <section class="carte tirage"><div><h2>Comme le jour du concours</h2><p>Tirez un sujet au sort, préparez-vous 5 minutes, puis présentez votre exposé pendant 5 minutes.</p></div>
+      <button class="btn primaire grand" data-action="tirer">🎲 Tirer un sujet au sort</button></section>
+    <section class="carte"><div class="ligne" style="margin-bottom:12px"><h2>Ou choisissez un sujet</h2><span class="espace"></span><span class="tag ${faits.size?'vert':''}">${[...faits].filter(id => sujetParId(id)).length} / ${S.sujets.length} sujets travaillés</span></div>
+      <div class="filtres"><input type="search" id="q" placeholder="Rechercher (mot-clé)…" value="${h(S.filtre.q)}"><select id="theme"><option value="">Tous les thèmes</option>${themes.map(t => `<option ${S.filtre.theme===t?'selected':''}>${h(t)}</option>`).join('')}</select></div>
+      <ol class="liste-sujets" id="listeSujets">${listeSujets(faits)}</ol></section></div>`;
+}
+function listeSujets(faits){
+  faits = faits || new Set(S.depots.map(d => String(d.sujetId)));
+  const q = S.filtre.q.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const l = S.sujets.filter(s => (!S.filtre.theme || s.theme === S.filtre.theme) &&
+    (!q || (s.titre + ' ' + s.question + ' ' + s.contexte).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q)));
+  if (!l.length) return `<li class="vide">Aucun sujet ne correspond.</li>`;
+  return l.map(s => `<li class="item-sujet ${faits.has(String(s.id))?'fait':''}" data-action="choisir" data-id="${h(s.id)}"><span class="num">${h(s.id)}</span><div><b>${h(s.titre)}</b><div class="q">${h(s.question)}</div><div style="margin-top:6px"><span class="tag">${h(s.theme)}</span></div></div>${faits.has(String(s.id))?'<span class="ok" title="Déjà travaillé">✓</span>':''}</li>`).join('');
+}
+function vueSujet(s){
+  return `<section class="carte sujet-carte"><div class="ligne"><span class="tag accent">Sujet n° ${h(s.id)}</span><span class="tag">${h(s.theme)}</span><span class="espace"></span>
+      ${A.enCours ? '' : `<button class="btn mini fantome" data-action="quitterSujet">← Changer de sujet</button>`}</div>
+    <h3 style="margin-top:12px">${h(s.titre)}</h3><p class="contexte">${h(s.contexte)}</p><p class="question">${h(s.question)}</p>
+    <p class="muted petit" style="margin-top:8px">Vous présenterez votre point de vue de façon argumentée et structurée.</p></section>`;
+}
+function vueAtelier(){
+  const s = S.sujet;
+  const ord = ['prep','expose','verif'];
+  const i = ord.indexOf(A.etape);
+  const etapes = [['Préparation','5 min'],['Exposé','5 min'],['Vérifier et envoyer','']].map((e,k) =>
+    `<div class="etape ${k===i?'actif':k<i?'fini':''}"><b>${k<i?'✓':k+1}</b>${e[0]} ${e[1]?`<span style="opacity:.7;font-weight:400">· ${e[1]}</span>`:''}</div>`).join('');
+  let corps = '';
+  const notes = `<div class="carte"><label class="lbl" for="notes">Mon brouillon <span class="muted" style="font-weight:400">(non envoyé)</span></label>
+      <textarea id="notes" rows="9" placeholder="Mots-clés, problématique, plan en 2 ou 3 parties, exemples…">${h(A.notes)}</textarea>
+      <p class="muted petit">Notez des mots-clés, pas des phrases : l’exposé doit rester un vrai discours oral.</p></div>`;
+  if (A.etape === 'prep'){
+    corps = `<div class="deux"><div class="carte"><div class="ligne"><h3>Préparation</h3><span class="espace"></span><span class="tag">5 minutes</span></div>
+        <div class="chrono" id="chronoPrep" style="margin:16px 0">${mmss(A.prepRestant)}</div>
+        <div class="ligne">${A.prepTimer ? `<button class="btn" data-action="pausePrep">⏸ Pause</button>` : `<button class="btn sombre" data-action="lancerPrep">▶ ${A.prepRestant<300?'Reprendre':'Lancer le chrono'}</button>`}
+          <button class="btn primaire" data-action="passerExpose">Je suis prêt(e) → Exposé</button></div>
+        <details class="methode" style="margin-top:16px" open><summary>Rappel de méthode</summary><ul>
+          <li><b>Introduction</b> : amorce, présentation du sujet, problématique, annonce du plan.</li>
+          <li><b>Développement</b> : 2 ou 3 arguments hiérarchisés, chacun illustré d’un exemple précis.</li>
+          <li><b>Position</b> : exprimez clairement votre opinion (« Je suis convaincu(e) que… », « Il me semble que… »).</li>
+          <li><b>Liens</b> : connecteurs variés (d’abord, en outre, certes… mais, par conséquent, en définitive…).</li>
+          <li><b>Conclusion</b> : bilan de votre réponse et ouverture.</li></ul></details></div>${notes}</div>`;
+  } else if (A.etape === 'expose'){
+    corps = `<div class="deux"><div class="carte"><div class="ligne"><h3>Exposé</h3><span class="espace"></span>${A.enCours?'<span class="rec-point"></span> <span class="petit">Enregistrement…</span>':'<span class="tag">objectif : 4 à 5 min</span>'}</div>
+        <div class="chrono" id="chronoExpose" style="margin:16px 0">0:00</div>
+        <div class="jauge"><div class="zone" style="left:${240/360*100}%;width:${90/360*100}%"></div><div class="rempli" id="jaugeExpose" style="width:0"></div></div>
+        <div class="jauge-legende"><span>0</span><span>2 min</span><span>4 min</span><span>5 min</span><span>6 min</span></div>
+        ${A.enCours ? `<div class="niveau" title="Niveau du micro"><i id="niveau"></i></div>` : ''}
+        <div class="ligne" style="margin-top:16px">${A.enCours ? `<button class="btn primaire grand" data-action="micStop">⏹ Terminer l’exposé</button>` : `<button class="btn primaire grand" data-action="micStart">🎙 Commencer l’enregistrement</button>`}</div>
+        ${A.enCours ? '' : `<div class="ou">ou</div><label class="depot-fichier"><input type="file" id="fichierAudio" accept="audio/*,.m4a,.mp3,.wav,.aac,.ogg,.webm,.3gp" hidden>📁 <b>Déposer un fichier audio</b><br><span class="muted petit">Enregistré avec le dictaphone de votre téléphone (m4a, mp3, wav…), 30 Mo max.</span></label>`}
+        </div>${notes}</div>`;
+  } else {
+    const court = A.duree && A.duree < 180, long = A.duree > 360;
+    corps = `<div class="carte" style="max-width:720px"><h3>Réécoutez-vous avant d’envoyer</h3>
+        <audio controls src="${A.url}"></audio>
+        <p class="muted petit">Durée : <b>${fmtDuree(A.duree)}</b>${A.nomFichier?` · ${h(A.nomFichier)}`:''}</p>
+        ${court ? `<div class="alerte ambre">Votre exposé dure moins de 3 minutes : au concours, vous disposez de 5 minutes. Vous pouvez recommencer pour l’étoffer.</div>` : ''}
+        ${long ? `<div class="alerte ambre">Votre exposé dépasse 6 minutes : entraînez-vous à respecter le temps imparti.</div>` : ''}
+        <label class="lbl" for="remarque" style="margin-top:14px">Un mot pour votre professeur <span class="muted" style="font-weight:400">(facultatif)</span></label>
+        <textarea id="remarque" rows="3" placeholder="Ex. : j’ai eu du mal avec la conclusion…"></textarea>
+        <div class="ligne" style="margin-top:14px"><button class="btn primaire grand" data-action="envoyer">📤 Envoyer à mon professeur</button><button class="btn" data-action="recommencer">↺ Recommencer</button></div></div>`;
+  }
+  return `<div class="pile">${vueSujet(s)}<div class="etapes">${etapes}</div>${corps}</div>`;
+}
+
+/* chronomètre de préparation */
+function lancerPrep(){
+  if (A.prepTimer) return;
+  A.prepTimer = setInterval(() => {
+    A.prepRestant--; const el = $('#chronoPrep'); if (el){ el.textContent = mmss(A.prepRestant); el.className = 'chrono' + (A.prepRestant <= 30 ? ' rouge' : A.prepRestant <= 60 ? ' ambre' : ''); }
+    if (A.prepRestant <= 0){ clearInterval(A.prepTimer); A.prepTimer = null; bip(); toast('Temps de préparation écoulé : place à l’exposé !'); A.etape = 'expose'; render(); }
+  }, 1000);
+  render();
+}
+function pausePrep(){ clearInterval(A.prepTimer); A.prepTimer = null; render(); }
+
+/* enregistrement */
+async function micStart(){
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined'){
+    toast('L’enregistrement direct n’est pas disponible sur ce navigateur : utilisez « Déposer un fichier audio ».', 'erreur'); return; }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true } }); }
+  catch(e){ toast('Micro inaccessible : autorisez le micro dans votre navigateur, ou déposez un fichier audio.', 'erreur'); return; }
+  const types = ['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg;codecs=opus'];
+  const mime = types.find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
+  let mr; try { mr = new MediaRecorder(stream, mime ? { mimeType:mime, audioBitsPerSecond:64000 } : {}); } catch(e){ mr = new MediaRecorder(stream); }
+  const morceaux = [];
+  mr.ondataavailable = e => { if (e.data && e.data.size) morceaux.push(e.data); };
+  mr.onstop = () => {
+    stream.getTracks().forEach(t => t.stop());
+    try { A.ctx && A.ctx.close(); } catch(e){}
+    const type = (mr.mimeType || mime || 'audio/webm').split(';')[0];
+    definirAudio(new Blob(morceaux, { type }), type, (Date.now() - A.t0) / 1000, 'micro', '');
+  };
+  try { const C = window.AudioContext || window.webkitAudioContext; A.ctx = new C(); const src = A.ctx.createMediaStreamSource(stream); A.analyse = A.ctx.createAnalyser(); A.analyse.fftSize = 512; src.connect(A.analyse); } catch(e){ A.analyse = null; }
+  A.rec = mr; A.t0 = Date.now(); A.enCours = true; mr.start(1000);
+  render();
+  A.tick = setInterval(majExpose, 200);
+}
+function majExpose(){
+  const t = (Date.now() - A.t0) / 1000;
+  const el = $('#chronoExpose'); if (el){ el.textContent = mmss(t); el.className = 'chrono ' + (t < 180 ? 'ambre' : t <= 330 ? 'vert' : 'rouge'); }
+  const j = $('#jaugeExpose'); if (j) j.style.width = Math.min(100, t / 360 * 100) + '%';
+  if (A.analyse){ const d = new Uint8Array(A.analyse.fftSize); A.analyse.getByteTimeDomainData(d); let m = 0; for (const v of d) m = Math.max(m, Math.abs(v - 128)); const n = $('#niveau'); if (n) n.style.width = Math.min(100, m / 64 * 100) + '%'; }
+  if (t >= 360){ toast('6 minutes atteintes : enregistrement arrêté.'); micStop(); }
+}
+function micStop(){ clearInterval(A.tick); A.tick = null; A.enCours = false; if (A.rec && A.rec.state !== 'inactive') A.rec.stop(); }
+function definirAudio(blob, mime, duree, source, nom){
+  if (A.url) URL.revokeObjectURL(A.url);
+  Object.assign(A, { blob, mime, duree, source, nomFichier:nom, url:URL.createObjectURL(blob), etape:'verif' });
+  render();
+}
+function fichierChoisi(f){
+  if (!f) return;
+  if (f.size > 30 * 1024 * 1024){ toast('Fichier trop volumineux (30 Mo maximum).', 'erreur'); return; }
+  const url = URL.createObjectURL(f); const au = new Audio();
+  const fin = d => { URL.revokeObjectURL(url); definirAudio(f, f.type || 'audio/mpeg', isFinite(d) ? d : null, 'fichier', f.name); };
+  au.onloadedmetadata = () => fin(au.duration); au.onerror = () => fin(null); au.src = url;
+}
+async function envoyer(btn){
+  if (!A.blob) return;
+  await occupe(btn, async () => {
+    const audio = await blobEnBase64(A.blob);
+    await appel('deposer', { code:S.code, sujetId:S.sujet.id, audio, mime:A.mime, duree:A.duree ? Math.round(A.duree) : '', remarque:($('#remarque')||{}).value || '', nomFichier:A.nomFichier });
+    S.depots = await appel('mesDepots', { code:S.code });
+    reinitAtelier(); S.sujet = null; S.onglet = 'enregistrements'; render();
+    toast('Exposé envoyé à votre professeur ✓', 'ok');
+  });
+}
+function reinitAtelier(){ clearInterval(A.prepTimer); clearInterval(A.tick); if (A.rec && A.rec.state !== 'inactive'){ A.rec.onstop = null; try { A.rec.stop(); A.rec.stream.getTracks().forEach(t => t.stop()); } catch(e){} } if (A.url) URL.revokeObjectURL(A.url); A = nouvelAtelier(); }
+
+function vueMesDepots(nbAttente){
+  if (!S.depots.length) return `<div class="carte vide"><div class="grand-icone">🎙</div><p>Vous n’avez encore envoyé aucun exposé.</p><button class="btn primaire" data-action="onglet" data-v="entrainement">Commencer un entraînement</button></div>`;
+  const l = [...S.depots].sort((a,b) => new Date(b.date) - new Date(a.date));
+  return `<div class="pile">${nbAttente ? `<div class="alerte ambre">${nbAttente} exposé${nbAttente>1?'s':''} en attente d’évaluation.</div>` : ''}${l.map(d => carteDepot(d, false)).join('')}</div>`;
+}
+function carteDepot(d, prof){
+  const ev = d.total != null;
+  return `<article class="carte depot"><div><div class="ligne"><b class="serif" style="font-size:1.08rem">${d.sujetId?`n° ${h(d.sujetId)} · `:''}${h(d.sujet)}</b></div>
+      <div class="meta"><span>${fmtDateH(d.date)}</span><span>· ${fmtDuree(d.duree)}</span>${ev?'<span class="tag vert">Évalué</span>':'<span class="tag ambre">En attente</span>'}</div>
+      ${ev ? `<div class="mini-crit">${GRILLE.map(c => `<span>${NOMS_COURTS[c.cle]} : <b>${fmt(d.notes[c.cle])}</b>/${fmt(c.max)}</span>`).join('')}</div>` : ''}
+      ${d.remarque ? `<p class="muted petit" style="margin-top:8px">${prof?'Remarque de l’élève':'Ma remarque'} : « ${h(d.remarque)} »</p>` : ''}
+      ${ev && d.commentaire ? `<div class="commentaire">${h(d.commentaire)}</div>` : ''}
+      <div id="lecteur-${h(d.id)}" style="margin-top:10px"><button class="btn mini" data-action="ecouter" data-id="${h(d.id)}">▶ Réécouter</button>${prof?` <button class="btn mini sombre" data-action="ouvrirEval" data-id="${h(d.id)}">${ev?'Modifier l’évaluation':'Évaluer'}</button>`:''}</div></div>
+    <div class="note-grosse">${ev ? `${fmt(d.total)}<small> / 2</small><div class="petit muted" style="font-weight:400">≈ ${fmt(d.total*10)} / 20</div>` : '<span class="muted" style="font-size:1rem">—</span>'}</div></article>`;
+}
+async function ecouter(id, btn){
+  await occupe(btn, async () => {
+    const r = await appel('ecouter', S.role === 'prof' ? { token:S.token, id } : { code:S.code, id });
+    const cible = document.getElementById('lecteur-' + id) || document.getElementById('lecteurEval');
+    if (!r || !r.audio){ toast('Pas d’audio pour cet exposé (données de démonstration).', 'erreur'); return; }
+    const a = document.createElement('audio'); a.controls = true; a.src = 'data:' + r.mime + ';base64,' + r.audio;
+    btn.replaceWith(a); a.play().catch(() => {});
+  });
+}
+
+/* progrès */
+function vueProgres(depots, titre){
+  const ev = depots.filter(d => d.total != null).sort((a,b) => new Date(a.date) - new Date(b.date));
+  if (!ev.length) return `<div class="carte vide"><div class="grand-icone">📈</div><p>${depots.length ? 'Vos exposés n’ont pas encore été évalués.' : 'Aucun exposé évalué pour le moment.'}</p><p class="petit">Vos notes et votre courbe de progrès apparaîtront ici.</p></div>`;
+  const totaux = ev.map(d => d.total);
+  const m = moy(totaux);
+  let tendance = '';
+  if (ev.length >= 4){ const k = Math.floor(ev.length/2); const d = moy(totaux.slice(-k)) - moy(totaux.slice(0,k));
+    tendance = d > 0.05 ? `<span class="tag vert">↗ en progrès (+${fmt(d)})</span>` : d < -0.05 ? `<span class="tag rouge">↘ en baisse (${fmt(d)})</span>` : `<span class="tag">→ stable</span>`; }
+  const crit = GRILLE.map(c => ({ ...c, m: moy(ev.map(d => d.notes[c.cle]).filter(x => x != null)) })).map(c => ({ ...c, ratio: c.m / c.max }));
+  const tri = [...crit].sort((a,b) => a.ratio - b.ratio);
+  const durees = depots.map(d => d.duree).filter(x => x);
+  const couleur = r => r >= .75 ? 'var(--vert)' : r >= .5 ? 'var(--ambre)' : 'var(--rouge)';
+  const derniers = [...ev].reverse().filter(d => d.commentaire).slice(0,3);
+  return `${titre||''}<div class="stats">
+      <div class="stat"><div class="val">${depots.length}</div><div class="lib">exposés envoyés</div></div>
+      <div class="stat"><div class="val">${fmt(m)}<span class="petit muted"> / 2</span></div><div class="lib">moyenne (≈ ${fmt(m*10)} / 20)</div></div>
+      <div class="stat"><div class="val">${fmt(Math.max(...totaux))}<span class="petit muted"> / 2</span></div><div class="lib">meilleure note</div></div>
+      <div class="stat"><div class="val">${durees.length ? mmss(moy(durees)) : '–'}</div><div class="lib">durée moyenne</div></div></div>
+    <div class="carte"><div class="ligne"><h3>Évolution de la note</h3><span class="espace"></span>${tendance}</div>${graphique(ev)}</div>
+    <div class="deux"><div class="carte"><h3>Par critère</h3>${crit.map(c => `<div class="crit-barre"><div class="haut"><span>${c.titre}</span><b>${fmt(c.m)} / ${fmt(c.max)}</b></div><div class="fond"><i style="width:${c.ratio*100}%;background:${couleur(c.ratio)}"></i></div></div>`).join('')}</div>
+      <div class="carte"><h3>Bilan</h3><p style="margin-top:10px">💪 <b>Point fort</b> : ${tri[tri.length-1].titre.toLowerCase()}.</p>
+        ${tri[0].ratio < 1 ? `<p>🎯 <b>À travailler en priorité</b> : ${tri[0].titre.toLowerCase()}.</p>` : ''}
+        ${derniers.length ? `<p class="groupe-puces" style="margin-top:14px">Derniers commentaires</p>${derniers.map(d => `<div class="commentaire"><span class="muted petit">${fmtDate(d.date)} · ${h(d.sujet)}</span><br>${h(d.commentaire)}</div>`).join('')}` : ''}</div></div>`;
+}
+function graphique(ev){
+  const W = 680, H = 230, g = 40, d = 16, t = 14, b = 34, n = ev.length;
+  const x = i => n === 1 ? (g + W - d) / 2 : g + i * (W - g - d) / (n - 1);
+  const y = v => H - b - v / 2 * (H - t - b);
+  const grille = [0,.5,1,1.5,2].map(v => `<line x1="${g}" x2="${W-d}" y1="${y(v)}" y2="${y(v)}" stroke="#e8e2d5" ${v===0?'':'stroke-dasharray="3 4"'}/><text x="${g-8}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`).join('');
+  const pas = Math.ceil(n / 10);
+  const etiq = ev.map((e,i) => i % pas === 0 || i === n-1 ? `<text x="${x(i)}" y="${H-12}" text-anchor="middle">${new Date(e.date).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</text>` : '').join('');
+  const pts = ev.map((e,i) => `${x(i)},${y(e.total)}`).join(' ');
+  const aire = `${x(0)},${y(0)} ${pts} ${x(n-1)},${y(0)}`;
+  return `<svg class="graph" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Évolution des notes">${grille}
+    <polygon points="${aire}" fill="rgba(180,80,43,.08)"/><polyline points="${pts}" fill="none" stroke="#b4502b" stroke-width="2.5" stroke-linejoin="round"/>
+    ${ev.map((e,i) => `<circle cx="${x(i)}" cy="${y(e.total)}" r="5" fill="#fff" stroke="#b4502b" stroke-width="2.5"><title>${fmtDate(e.date)} – ${h(e.sujet)} : ${fmt(e.total)} / 2</title></circle>`).join('')}${etiq}</svg>`;
+}
+
+/* ═══════════════ ENSEIGNANT ═══════════════ */
+async function entrer(code, btn){
+  await occupe(btn, async () => {
+    const r = await appel('connexion', { code });
+    if (r.role === 'prof'){
+      S.token = r.token; mem.set('atelier_prof', r.token);
+      await chargerProf(); S.role = 'prof'; S.onglet = 'global'; render();
+    } else {
+      const e = r.eleve; S.role = 'eleve'; S.eleve = e; S.code = e.code; mem.set('atelier_eleve', e.code);
+      await chargerSujets(); S.depots = await appel('mesDepots', { code:S.code });
+      S.onglet = 'entrainement'; render();
+    }
+  });
+}
+async function chargerProf(){
+  const [data] = await Promise.all([appel('tableau', { token:S.token }), chargerSujets()]);
+  S.eleves = data.eleves; S.tous = data.depots;
+}
+function vueProf(){
+  if (S.detail) return vueDetailEleve();
+  const attente = S.tous.filter(d => d.total == null).sort((a,b) => new Date(a.date) - new Date(b.date));
+  const ev = S.tous.filter(d => d.total != null);
+  const onglets = [['global','Vue globale'], ['aevaluer', 'À évaluer' + (attente.length ? ` <span class="compteur">${attente.length}</span>` : '')], ['depots','Tous les exposés'], ['eleves','Gestion des élèves'], ['parametres','Paramètres']];
+  const stats = `<div class="stats" style="margin-bottom:18px">
+    <div class="stat"><div class="val">${S.eleves.filter(e => e.actif).length}</div><div class="lib">élèves actifs</div></div>
+    <div class="stat"><div class="val">${S.tous.length}</div><div class="lib">exposés reçus</div></div>
+    <div class="stat"><div class="val" style="color:${attente.length?'var(--accent)':'inherit'}">${attente.length}</div><div class="lib">à évaluer</div></div>
+    <div class="stat"><div class="val">${fmt(moy(ev.map(d => d.total)))}<span class="petit muted"> / 2</span></div><div class="lib">moyenne générale</div></div></div>`;
+  const barre = `<nav class="onglets">${onglets.map(([k,l]) => `<button class="onglet ${S.onglet===k?'actif':''}" data-action="onglet" data-v="${k}">${l}</button>`).join('')}<span class="espace"></span><button class="btn mini fantome" data-action="actualiser" style="align-self:center">↻ Actualiser</button></nav>`;
+  let c = '';
+  if (S.onglet === 'depots') c = vueTousDepots();
+  else if (S.onglet === 'eleves') c = vueEleves();
+  else if (S.onglet === 'parametres') c = vueParametres();
+  else if (S.onglet === 'global') c = vueGlobale();
+  else c = attente.length ? `<div class="pile">${attente.map(d => `<div class="carte a-evaluer"><div class="info"><b>${h(d.nom)}</b> <span class="tag">${h(d.classe)}</span><div class="serif" style="margin-top:4px">${d.sujetId?`n° ${h(d.sujetId)} · `:''}${h(d.sujet)}</div><div class="muted petit">${fmtDateH(d.date)} · ${fmtDuree(d.duree)}${d.remarque?' · 💬 remarque':''}</div></div><button class="btn primaire" data-action="ouvrirEval" data-id="${h(d.id)}">Évaluer</button></div>`).join('')}</div>`
+      : `<div class="carte vide"><div class="grand-icone">✅</div><p>Tous les exposés reçus ont été évalués.</p></div>`;
+  return stats + barre + c;
+}
+function vueTousDepots(){
+  const classes = [...new Set(S.eleves.map(e => e.classe).filter(Boolean))].sort();
+  const q = S.pf.q.trim().toLowerCase();
+  const l = S.tous.filter(d => (!S.pf.classe || d.classe === S.pf.classe) && (!S.pf.statut || (S.pf.statut === 'ev' ? d.total != null : d.total == null)) && (!q || (d.nom + ' ' + d.sujet).toLowerCase().includes(q)))
+    .sort((a,b) => new Date(b.date) - new Date(a.date));
+  return `<div class="carte"><div class="filtres"><input type="search" id="pfq" placeholder="Élève ou sujet…" value="${h(S.pf.q)}">
+      <select id="pfclasse"><option value="">Toutes les classes</option>${classes.map(c => `<option ${S.pf.classe===c?'selected':''}>${h(c)}</option>`).join('')}</select>
+      <select id="pfstatut"><option value="">Tous les statuts</option><option value="att" ${S.pf.statut==='att'?'selected':''}>En attente</option><option value="ev" ${S.pf.statut==='ev'?'selected':''}>Évalués</option></select></div>
+    <div class="defile"><table class="table"><thead><tr><th>Date</th><th>Élève</th><th>Classe</th><th>Sujet</th><th>Durée</th><th>Note /2</th><th></th></tr></thead><tbody>
+    ${l.map(d => `<tr class="clic" data-action="ouvrirEval" data-id="${h(d.id)}"><td>${fmtDateH(d.date)}</td><td><b>${h(d.nom)}</b></td><td>${h(d.classe)}</td><td>${d.sujetId?`<span class="muted">n° ${h(d.sujetId)}</span> `:''}${h(d.sujet)}</td><td>${d.duree?mmss(d.duree):'–'}</td><td><b>${fmt(d.total)}</b></td><td>${d.total!=null?'<span class="tag vert">Évalué</span>':'<span class="tag ambre">À évaluer</span>'}</td></tr>`).join('') || `<tr><td colspan="7" class="vide">Aucun exposé.</td></tr>`}
+    </tbody></table></div></div>`;
+}
+function vueEleves(){
+  const lignes = [...S.eleves].sort((a,b) => (a.classe + a.nom).localeCompare(b.classe + b.nom, 'fr')).map(e => {
+    const ds = S.tous.filter(d => d.code === e.code), ev = ds.filter(d => d.total != null);
+    const der = ds.map(d => d.date).sort().pop();
+    return `<tr class="clic" data-action="detail" data-code="${h(e.code)}" style="${e.actif?'':'opacity:.5'}"><td class="code">${h(e.code)}</td><td><b>${h(e.nom)}</b></td><td>${h(e.classe)}</td><td>${h(e.niveau)}</td><td>${ds.length}</td><td>${ds.length - ev.length || ''}</td><td><b>${fmt(moy(ev.map(d => d.total)))}</b></td><td>${der?fmtDate(der):'–'}</td>
+      <td><button class="btn mini" data-action="basculer" data-code="${h(e.code)}">${e.actif?'Désactiver':'Réactiver'}</button></td></tr>`; }).join('');
+  return `<div class="pile"><div class="carte"><h3>Ajouter des élèves</h3><p class="muted petit">Un nom par ligne : un code d’accès personnel est créé pour chacun.</p>
+      <div class="deux" style="margin-top:10px"><textarea id="nouveauxNoms" rows="5" placeholder="Nguyễn Minh Anh&#10;Trần Bảo Ngọc&#10;…"></textarea>
+      <div><label class="lbl" for="nouvelleClasse">Classe</label><input type="text" id="nouvelleClasse" placeholder="HSG"><button class="btn sombre" style="margin-top:12px" data-action="ajouterEleves">Créer les codes</button></div></div></div>
+    <div class="carte"><div class="ligne" style="margin-bottom:8px"><h3>Élèves (${S.eleves.length})</h3><span class="espace"></span><button class="btn mini" data-action="copierCodes">📋 Copier la liste des codes</button></div>
+      <div class="defile"><table class="table"><thead><tr><th>Code</th><th>Nom</th><th>Classe</th><th>Niveau</th><th>Exposés</th><th>En attente</th><th>Moyenne /2</th><th>Dernier</th><th></th></tr></thead><tbody>${lignes || '<tr><td colspan="9" class="vide">Aucun élève.</td></tr>'}</tbody></table></div></div></div>`;
+}
+function vueDetailEleve(){
+  const e = S.eleves.find(x => x.code === S.detail) || {};
+  const ds = S.tous.filter(d => d.code === S.detail).sort((a,b) => new Date(b.date) - new Date(a.date));
+  const i = S.eleves.findIndex(x => x.code === S.detail), n = S.eleves.length;
+  const autre = k => S.eleves[(i + k + n) % n].code;
+  const ong = S.detailOnglet || 'progres';
+  const tabs = [['progres','Ses progrès'],['exposes',`Ses exposés <span class="compteur" style="background:var(--encre2)">${ds.length}</span>`]];
+  return `<div class="pile"><div class="ligne"><button class="btn mini" data-action="retourGlobal">← Vue globale</button><span class="espace"></span>
+      <button class="btn mini" data-action="detail" data-code="${h(autre(-1))}">‹ Élève précédent</button><button class="btn mini" data-action="detail" data-code="${h(autre(1))}">Élève suivant ›</button></div>
+    <div class="carte" style="background:var(--encre);color:#fff;border:0"><div class="muted petit" style="color:rgba(255,255,255,.7)">Espace de travail de l’élève</div>
+      <div class="ligne" style="margin-top:4px"><h2>${h(e.nom)}</h2><span class="tag">${h(e.classe)}</span><span class="tag accent">${h(e.niveau)}</span><span class="code" style="opacity:.8">${h(e.code)}</span></div></div>
+    <nav class="onglets" style="margin-bottom:0">${tabs.map(([k,l]) => `<button class="onglet ${ong===k?'actif':''}" data-action="detailOnglet" data-v="${k}">${l}</button>`).join('')}</nav>
+    ${ong === 'exposes' ? (ds.map(d => carteDepot(d, true)).join('') || '<div class="carte vide">Aucun exposé envoyé.</div>') : vueProgres(ds)}</div>`;
+}
+function sparkline(ev){
+  if (ev.length < 2) return '';
+  const W = 120, H = 34, x = i => 3 + i * (W - 6) / (ev.length - 1), y = v => H - 3 - v / 2 * (H - 6);
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><polyline points="${ev.map((e,i) => x(i) + ',' + y(e.total)).join(' ')}" fill="none" stroke="#b4502b" stroke-width="2"/><circle cx="${x(ev.length-1)}" cy="${y(ev[ev.length-1].total)}" r="3" fill="#b4502b"/></svg>`;
+}
+function vueGlobale(){
+  const actifs = S.eleves.filter(e => e.actif).sort((a,b) => a.code.localeCompare(b.code));
+  const evs = S.tous.filter(d => d.total != null);
+  const critClasse = GRILLE.map(c => { const m = moy(evs.map(d => d.notes[c.cle]).filter(x => x != null)); return { ...c, m, r: m == null ? 0 : m / c.max }; });
+  const coul = r => r >= .75 ? 'var(--vert)' : r >= .5 ? 'var(--ambre)' : 'var(--rouge)';
+  const cartes = actifs.map(e => {
+    const ds = S.tous.filter(d => d.code === e.code), ev = ds.filter(d => d.total != null).sort((a,b) => new Date(a.date) - new Date(b.date));
+    const att = ds.length - ev.length, m = moy(ev.map(d => d.total)), der = ev[ev.length-1];
+    const crit = GRILLE.map(c => { const v = moy(ev.map(d => d.notes[c.cle]).filter(x => x != null)); return `<div title="${c.titre}" style="flex:1"><div class="petit muted" style="font-size:.72rem">${NOMS_COURTS[c.cle].split(' ')[0]}</div><div class="fond" style="height:6px;background:#ece8de;border-radius:9px;overflow:hidden"><i style="display:block;height:100%;width:${v==null?0:v/c.max*100}%;background:${v==null?'transparent':coul(v/c.max)}"></i></div></div>`; }).join('');
+    return `<article class="carte" style="cursor:pointer;padding:16px" data-action="detail" data-code="${h(e.code)}">
+      <div class="ligne"><b class="serif" style="font-size:1.08rem">${h(e.nom)}</b><span class="espace"></span><span class="tag accent">${h(e.niveau)}</span></div>
+      <div class="code muted petit">${h(e.code)}</div>
+      <div class="ligne" style="margin-top:10px;align-items:flex-end"><div><div class="serif" style="font-size:1.7rem;font-weight:700;line-height:1">${fmt(m)}<span class="petit muted" style="font-weight:400"> / 2</span></div><div class="petit muted">moyenne · ${ev.length} évalué${ev.length>1?'s':''}</div></div><span class="espace"></span>${sparkline(ev)}</div>
+      <div class="ligne" style="gap:8px;margin-top:12px">${crit}</div>
+      <div class="ligne petit" style="margin-top:12px">${att ? `<span class="tag ambre">${att} à évaluer</span>` : ''}${der ? `<span class="muted">Dernier : ${fmtDate(der.date)} · ${fmt(der.total)}/2</span>` : `<span class="muted">${ds.length ? 'En attente de note' : 'Aucun exposé'}</span>`}<span class="espace"></span><span style="color:var(--accent);font-weight:600">Ouvrir son espace →</span></div></article>`;
+  }).join('');
+  return `<div class="pile"><div class="carte"><h3>La classe par critère</h3>${critClasse.map(c => `<div class="crit-barre"><div class="haut"><span>${c.titre}</span><b>${fmt(c.m)} / ${fmt(c.max)}</b></div><div class="fond"><i style="width:${c.r*100}%;background:${coul(c.r)}"></i></div></div>`).join('')}</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px">${cartes || '<div class="carte vide">Aucun élève actif.</div>'}</div></div>`;
+}
+function vueParametres(){
+  return `<div class="pile" style="max-width:640px"><div class="carte"><h3>Code d’accès de l’enseignante</h3><p class="muted petit">Gardez-le pour vous : il ouvre la vue de toute la classe.</p>
+      <div class="ligne" style="margin-top:12px"><input type="text" class="code-saisie" id="nouveauMdp" placeholder="Nouveau code (6 caractères min.)" style="flex:1"><button class="btn sombre" data-action="changerMdp">Enregistrer</button></div></div>
+    <div class="carte"><h3>Sujets</h3><p class="muted">${S.sujets.length} sujets disponibles. ${DEMO ? '' : 'Pour en ajouter ou en modifier, éditez l’onglet « Sujets » de la feuille Google (ID, Thème, Titre, Contexte, Question).'}</p></div>
+    <div class="carte"><h3>Où sont les données ?</h3><p class="muted">${DEMO ? 'Mode démonstration : aucune donnée n’est conservée.' : 'Enregistrements audio : dossier Google Drive « Atelier oral – enregistrements » (un sous-dossier par élève). Notes et commentaires : onglet « Depots » de la feuille Google.'}</p></div></div>`;
+}
+
+/* évaluation */
+function ouvrirEval(id){
+  const d = S.tous.find(x => x.id === id); if (!d) return;
+  S.eval = { id, notes:{ ...d.notes }, commentaire:d.commentaire || '' };
+  fermerModal();
+  const voile = document.createElement('div'); voile.className = 'voile'; voile.id = 'voile';
+  voile.innerHTML = `<div class="modal">${vueEval(d)}</div>`;
+  voile.addEventListener('mousedown', e => { if (e.target === voile) fermerModal(); });
+  document.body.appendChild(voile); document.body.style.overflow = 'hidden';
+}
+function fermerModal(){ const v = $('#voile'); if (v){ v.remove(); document.body.style.overflow = ''; } }
+function vueEval(d){
+  const s = sujetParId(d.sujetId);
+  const autres = S.tous.filter(x => x.total == null && x.id !== d.id).length;
+  return `<div class="modal-tete"><div><div class="muted petit">${h(d.nom)} · ${h(d.classe)} · ${fmtDateH(d.date)} · ${fmtDuree(d.duree)}</div><h3 style="margin-top:4px">${d.sujetId?`n° ${h(d.sujetId)} · `:''}${h(d.sujet)}</h3></div><button class="btn mini fermer" data-action="fermer">✕</button></div>
+  <div class="modal-corps eval"><div class="pile">
+      ${s ? `<div class="carte sujet-carte" style="padding:14px 16px"><p class="contexte" style="margin-top:0">${h(s.contexte)}</p><p class="serif" style="font-weight:600">${h(s.question)}</p></div>` : ''}
+      <div class="carte" style="padding:14px 16px"><b>Enregistrement</b><div id="lecteurEval" style="margin-top:8px"><button class="btn sombre" data-action="ecouter" data-id="${h(d.id)}">▶ Écouter l’exposé</button>
+        ${!DEMO && d.fichier ? ` <a class="btn mini" href="https://drive.google.com/file/d/${h(d.fichier)}/view" target="_blank" rel="noopener">Ouvrir dans Drive</a>` : ''}</div>
+        ${d.duree && d.duree < 180 ? `<div class="alerte ambre" style="margin-top:10px">Exposé court (${fmtDuree(d.duree)}).</div>` : ''}</div>
+      ${d.remarque ? `<div class="carte" style="padding:14px 16px"><b>Remarque de l’élève</b><p class="muted">« ${h(d.remarque)} »</p></div>` : ''}
+      <div class="carte" style="padding:14px 16px"><label class="lbl" for="commentaire">Commentaire pour l’élève</label>
+        <textarea id="commentaire" rows="6" placeholder="Points forts, points à améliorer, conseil…">${h(S.eval.commentaire)}</textarea>
+        ${Object.entries(COMMENTAIRES).map(([g, l]) => `<div class="groupe-puces">${g}</div><div class="puces">${l.map(c => `<button class="puce" data-action="puce" data-t="${h(c)}">${h(c)}</button>`).join('')}</div>`).join('')}</div>
+    </div><div>
+      ${GRILLE.map(c => `<div class="critere"><div class="tete"><b>${c.titre}</b><span class="muted petit">/ ${fmt(c.max)} pt</span></div><ul>${c.desc.map(x => `<li>${x}</li>`).join('')}</ul>
+        <div class="pas">${c.pas.map(p => `<button data-action="note" data-cle="${c.cle}" data-v="${p}" class="${S.eval.notes[c.cle]===p?'choisi':''}">${fmt(p)}</button>`).join('')}</div></div>`).join('')}
+      <div class="total-eval"><span>Total</span><span><span class="val" id="totalEval">${totalEval()}</span> / 2</span></div>
+      <div class="ligne"><button class="btn primaire" data-action="enregistrerEval" data-suivant="0">Enregistrer</button>${autres ? `<button class="btn sombre" data-action="enregistrerEval" data-suivant="1">Enregistrer et suivant →</button>` : ''}</div>
+    </div></div>`;
+}
+function totalEval(){ const n = S.eval.notes; return GRILLE.every(c => n[c.cle] != null) ? fmt(GRILLE.reduce((s,c) => s + n[c.cle], 0)) : '…'; }
+async function enregistrerEval(btn, suivant){
+  const n = S.eval.notes;
+  if (!GRILLE.every(c => n[c.cle] != null)){ toast('Attribuez une note à chacun des trois critères.', 'erreur'); return; }
+  const commentaire = $('#commentaire').value.trim();
+  await occupe(btn, async () => {
+    const r = await appel('evaluer', { token:S.token, id:S.eval.id, notes:n, commentaire });
+    const d = S.tous.find(x => x.id === S.eval.id);
+    Object.assign(d, { notes:{ ...n }, total:r.total, commentaire, evalueLe:r.evalueLe, statut:'Évalué' });
+    toast('Évaluation enregistrée ✓', 'ok');
+    const prochain = suivant && S.tous.filter(x => x.total == null).sort((a,b) => new Date(a.date) - new Date(b.date))[0];
+    render();
+    if (prochain) ouvrirEval(prochain.id); else fermerModal();
+  });
+}
+
+/* ═══════════════ ÉVÉNEMENTS ═══════════════ */
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-action]'); if (!el) return;
+  const a = el.dataset.action;
+  if (a === 'deconnexion'){ if (A.enCours && !confirm('Un enregistrement est en cours. Quitter ?')) return; reinitAtelier(); mem.del('atelier_eleve'); mem.del('atelier_prof'); Object.assign(S, { role:null, eleve:null, code:null, token:null, depots:[], sujet:null, detail:null, tous:[], eleves:[] }); render(); }
+  else if (a === 'onglet'){ if (A.enCours){ toast('Terminez d’abord votre enregistrement.', 'erreur'); return; } S.onglet = el.dataset.v; S.detail = null; S.detailOnglet = null; render(); window.scrollTo(0,0); }
+  else if (a === 'tirer'){ const faits = new Set(S.depots.map(d => String(d.sujetId))); const neufs = S.sujets.filter(s => !faits.has(String(s.id))); const p = neufs.length ? neufs : S.sujets; S.sujet = p[Math.floor(Math.random() * p.length)]; reinitAtelier(); render(); window.scrollTo(0,0); }
+  else if (a === 'choisir'){ S.sujet = sujetParId(el.dataset.id); reinitAtelier(); render(); window.scrollTo(0,0); }
+  else if (a === 'quitterSujet'){ if (A.blob && !confirm('Abandonner cet enregistrement ?')) return; reinitAtelier(); S.sujet = null; render(); }
+  else if (a === 'lancerPrep') lancerPrep();
+  else if (a === 'pausePrep') pausePrep();
+  else if (a === 'passerExpose'){ clearInterval(A.prepTimer); A.prepTimer = null; A.etape = 'expose'; render(); }
+  else if (a === 'micStart') micStart();
+  else if (a === 'micStop') micStop();
+  else if (a === 'recommencer'){ if (A.url) URL.revokeObjectURL(A.url); Object.assign(A, { blob:null, url:'', duree:0, nomFichier:'', etape:'expose' }); render(); }
+  else if (a === 'envoyer') envoyer(el);
+  else if (a === 'ecouter'){ e.stopPropagation(); ecouter(el.dataset.id, el); }
+  else if (a === 'ouvrirEval'){ e.stopPropagation(); ouvrirEval(el.dataset.id); }
+  else if (a === 'fermer') fermerModal();
+  else if (a === 'note'){ S.eval.notes[el.dataset.cle] = Number(el.dataset.v); el.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('choisi', b === el)); $('#totalEval').textContent = totalEval(); }
+  else if (a === 'puce'){ const t = $('#commentaire'); t.value = (t.value.trim() ? t.value.trim() + '\n' : '') + el.dataset.t; t.focus(); }
+  else if (a === 'enregistrerEval') enregistrerEval(el, el.dataset.suivant === '1');
+  else if (a === 'actualiser') await occupe(el, async () => { await chargerProf(); render(); toast('Données actualisées'); });
+  else if (a === 'detail'){ S.detail = el.dataset.code; render(); window.scrollTo(0,0); }
+  else if (a === 'detailOnglet'){ S.detailOnglet = el.dataset.v; render(); }
+  else if (a === 'retourGlobal'){ S.detail = null; S.onglet = 'global'; render(); window.scrollTo(0,0); }
+  else if (a === 'basculer'){ e.stopPropagation(); await occupe(el, async () => { const r = await appel('basculerEleve', { token:S.token, code:el.dataset.code }); S.eleves.find(x => x.code === el.dataset.code).actif = r.actif; render(); }); }
+  else if (a === 'ajouterEleves'){
+    const noms = $('#nouveauxNoms').value.split('\n').map(x => x.trim()).filter(Boolean), classe = $('#nouvelleClasse').value.trim();
+    if (!noms.length){ toast('Saisissez au moins un nom.', 'erreur'); return; }
+    await occupe(el, async () => { const crees = await appel('ajouterEleves', { token:S.token, liste:noms.map(nom => ({ nom, classe })) }); S.eleves.push(...crees); render();
+      toast(`${crees.length} code${crees.length>1?'s':''} créé${crees.length>1?'s':''} : ` + crees.map(c => `${c.nom} → ${c.code}`).join(', '), 'ok'); });
+  }
+  else if (a === 'copierCodes'){ const t = [...S.eleves].filter(x => x.actif).sort((a,b) => (a.classe + a.nom).localeCompare(b.classe + b.nom, 'fr')).map(x => `${x.nom}\t${x.code}\t${x.niveau}`).join('\n');
+    try { await navigator.clipboard.writeText(t); toast('Liste copiée : collez-la dans Word ou Excel.', 'ok'); } catch(err){ prompt('Copiez la liste :', t); } }
+  else if (a === 'changerMdp') await occupe(el, async () => { const n = await appel('changerCodeProf', { token:S.token, nouveau:$('#nouveauMdp').value }); $('#nouveauMdp').value = ''; toast('Nouveau code enseignante : ' + n, 'ok'); });
+});
+document.addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target.dataset.form, btn = e.target.querySelector('button');
+  if (f === 'code') entrer($('#codeAcces').value.trim().toUpperCase(), btn).catch(() => {});
+});
+document.addEventListener('input', e => {
+  const id = e.target.id;
+  if (id === 'q'){ S.filtre.q = e.target.value; $('#listeSujets').innerHTML = listeSujets(); }
+  else if (id === 'notes') A.notes = e.target.value;
+  else if (id === 'pfq'){ S.pf.q = e.target.value; const pos = e.target.selectionStart; render(); const n = $('#pfq'); n.focus(); n.setSelectionRange(pos, pos); }
+});
+document.addEventListener('change', e => {
+  const id = e.target.id;
+  if (id === 'theme'){ S.filtre.theme = e.target.value; $('#listeSujets').innerHTML = listeSujets(); }
+  else if (id === 'niveauEleve'){ const n = e.target.value; appel('changerNiveau', { code:S.code, niveau:n }).then(r => { S.eleve.niveau = r.niveau; toast('Niveau enregistré : ' + n, 'ok'); }).catch(err => toast(err.message, 'erreur')); }
+  else if (id === 'fichierAudio') fichierChoisi(e.target.files[0]);
+  else if (id === 'pfclasse'){ S.pf.classe = e.target.value; render(); }
+  else if (id === 'pfstatut'){ S.pf.statut = e.target.value; render(); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fermerModal(); });
+window.addEventListener('beforeunload', e => { if (A.enCours || A.blob){ e.preventDefault(); e.returnValue = ''; } });
+function apresRendu(){ if (A.enCours) majExpose(); }
+
+/* ═══════════════ MODE DÉMONSTRATION ═══════════════ */
+const Demo = {};
+
+/* ═══════════════ DÉMARRAGE ═══════════════ */
+(async () => {
+  const tok = mem.get('atelier_prof'), code = mem.get('atelier_eleve');
+  if (tok && !DEMO){ try { S.token = tok; await chargerProf(); S.role = 'prof'; S.onglet = 'global'; render(); return; } catch(e){ mem.del('atelier_prof'); S.token = null; } }
+  if (code && !DEMO){ await entrerEleve(code, null, true); return; }
+  render();
+})();
+</script>
+</body>
+</html>
