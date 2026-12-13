@@ -215,6 +215,23 @@ const fmtDuree = s => { if (s == null || !isFinite(s)) return '–'; s = Math.ro
 const fmtDate = iso => iso ? new Date(iso).toLocaleDateString('fr-FR', { day:'numeric', month:'short', year:'numeric' }) : '';
 const fmtDateH = iso => iso ? new Date(iso).toLocaleString('fr-FR', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }) : '';
 const moy = arr => arr.length ? arr.reduce((a,b) => a+b, 0) / arr.length : null;
+const eff = d => d.total != null ? { total:d.total, notes:d.notes, commentaire:d.commentaire, source:'prof' }
+  : (d.ia && d.ia.total != null ? { total:d.ia.total, notes:d.ia.notes, commentaire:d.ia.commentaire, source:'ia' } : null);
+const avecEff = d => { const e = eff(d); return e ? { ...d, total:e.total, notes:e.notes, commentaire:e.commentaire, source:e.source } : null; };
+async function versWav(blob, maxSec = 420){
+  const C = window.AudioContext || window.webkitAudioContext;
+  const ctx = new C(); const buf = await ctx.decodeAudioData(await blob.arrayBuffer()); try { ctx.close(); } catch(e){}
+  const sr = 16000, dur = Math.min(buf.duration, maxSec);
+  const off = new OfflineAudioContext(1, Math.ceil(dur * sr), sr);
+  const src = off.createBufferSource(); src.buffer = buf; src.connect(off.destination); src.start(0);
+  const out = (await off.startRendering()).getChannelData(0);
+  const ab = new ArrayBuffer(44 + out.length * 2), v = new DataView(ab);
+  const w = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+  w(0,'RIFF'); v.setUint32(4, 36 + out.length * 2, true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40, out.length * 2, true);
+  for (let i = 0; i < out.length; i++){ const x = Math.max(-1, Math.min(1, out[i])); v.setInt16(44 + i*2, x < 0 ? x * 0x8000 : x * 0x7FFF, true); }
+  return { blob:new Blob([ab], { type:'audio/wav' }), duree:dur };
+}
 const sujetParId = id => S.sujets.find(s => String(s.id) === String(id));
 const mem = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
               set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
@@ -415,29 +432,52 @@ function fichierChoisi(f){
 async function envoyer(btn){
   if (!A.blob) return;
   await occupe(btn, async () => {
-    const audio = await blobEnBase64(A.blob);
-    await appel('deposer', { code:S.code, sujetId:S.sujet.id, audio, mime:A.mime, duree:A.duree ? Math.round(A.duree) : '', remarque:($('#remarque')||{}).value || '', nomFichier:A.nomFichier });
+    let b = A.blob, mime = A.mime, nom = A.nomFichier, duree = A.duree;
+    try { const w = await versWav(A.blob); b = w.blob; mime = 'audio/wav'; nom = (nom ? nom.replace(/\.[^.]+$/, '') : 'expose') + '.wav'; if (!duree) duree = w.duree; } catch(e){}
+    const audio = await blobEnBase64(b);
+    const r = await appel('deposer', { code:S.code, sujetId:S.sujet.id, audio, mime, duree:duree ? Math.round(duree) : '', remarque:($('#remarque')||{}).value || '', nomFichier:nom });
     S.depots = await appel('mesDepots', { code:S.code });
-    reinitAtelier(); S.sujet = null; S.onglet = 'enregistrements'; render();
-    toast('Exposé envoyé à votre professeur ✓', 'ok');
+    reinitAtelier(); S.sujet = null; S.onglet = 'enregistrements'; S.iaEnCours = r.id; render();
+    toast('Exposé envoyé ✓ Analyse automatique en cours…', 'ok');
+    lancerIA(r.id);
   });
+}
+async function lancerIA(id){
+  try {
+    const r = await appel('evaluerIA', S.role === 'prof' ? { token:S.token, id } : { code:S.code, id });
+    if (r && r.statut === 'ok') toast('Évaluation automatique prête ✓', 'ok');
+  } catch(e){ toast(e.message, 'erreur'); }
+  S.iaEnCours = null;
+  try { if (S.role === 'eleve') S.depots = await appel('mesDepots', { code:S.code }); else if (S.role === 'prof') await chargerProf(); } catch(e){}
+  render();
+}
+function vueIA(d, prof){
+  if (S.iaEnCours === d.id) return `<div class="alerte ambre" style="margin-top:10px"><span class="spin"></span> Analyse automatique en cours (30 s à 1 min)…</div>`;
+  if (!d.ia) return '';
+  if (d.ia.statut !== 'OK') return prof ? `<div class="alerte rouge petit" style="margin-top:10px">${h(d.ia.statut)}</div>` : '';
+  return `<div style="margin-top:10px;border:1px dashed var(--trait);border-radius:12px;padding:10px 14px;background:#fbfaf6">
+    <div class="ligne"><b class="petit">🤖 Évaluation automatique${d.total != null ? '' : ' (provisoire)'}</b><span class="espace"></span><b>${fmt(d.ia.total)} / 2</b></div>
+    <div class="mini-crit">${GRILLE.map(c => `<span>${NOMS_COURTS[c.cle]} : <b>${fmt(d.ia.notes[c.cle])}</b>/${fmt(c.max)}</span>`).join('')}</div>
+    ${d.ia.commentaire ? `<div class="commentaire" style="border-left-color:var(--encre2)">${h(d.ia.commentaire)}</div>` : ''}
+    ${d.ia.transcription ? `<details style="margin-top:8px"><summary class="petit" style="cursor:pointer">Voir la transcription</summary><p class="petit" style="white-space:pre-line">${h(d.ia.transcription)}</p></details>` : ''}</div>`;
 }
 function reinitAtelier(){ clearInterval(A.prepTimer); clearInterval(A.tick); if (A.rec && A.rec.state !== 'inactive'){ A.rec.onstop = null; try { A.rec.stop(); A.rec.stream.getTracks().forEach(t => t.stop()); } catch(e){} } if (A.url) URL.revokeObjectURL(A.url); A = nouvelAtelier(); }
 
 function vueMesDepots(nbAttente){
   if (!S.depots.length) return `<div class="carte vide"><div class="grand-icone">🎙</div><p>Vous n’avez encore envoyé aucun exposé.</p><button class="btn primaire" data-action="onglet" data-v="entrainement">Commencer un entraînement</button></div>`;
   const l = [...S.depots].sort((a,b) => new Date(b.date) - new Date(a.date));
-  return `<div class="pile">${nbAttente ? `<div class="alerte ambre">${nbAttente} exposé${nbAttente>1?'s':''} en attente d’évaluation.</div>` : ''}${l.map(d => carteDepot(d, false)).join('')}</div>`;
+  return `<div class="pile">${nbAttente ? `<div class="alerte ambre">${nbAttente} exposé${nbAttente>1?'s':''} en attente de la note du professeur.</div>` : ''}${l.map(d => carteDepot(d, false)).join('')}</div>`;
 }
 function carteDepot(d, prof){
-  const ev = d.total != null;
+  const ev = d.total != null, e = eff(d);
   return `<article class="carte depot"><div><div class="ligne"><b class="serif" style="font-size:1.08rem">${d.sujetId?`n° ${h(d.sujetId)} · `:''}${h(d.sujet)}</b></div>
-      <div class="meta"><span>${fmtDateH(d.date)}</span><span>· ${fmtDuree(d.duree)}</span>${ev?'<span class="tag vert">Évalué</span>':'<span class="tag ambre">En attente</span>'}</div>
+      <div class="meta"><span>${fmtDateH(d.date)}</span><span>· ${fmtDuree(d.duree)}</span>${ev?'<span class="tag vert">Évalué par le professeur</span>':e?'<span class="tag">Évaluation automatique</span>':'<span class="tag ambre">En attente</span>'}</div>
       ${ev ? `<div class="mini-crit">${GRILLE.map(c => `<span>${NOMS_COURTS[c.cle]} : <b>${fmt(d.notes[c.cle])}</b>/${fmt(c.max)}</span>`).join('')}</div>` : ''}
       ${d.remarque ? `<p class="muted petit" style="margin-top:8px">${prof?'Remarque de l’élève':'Ma remarque'} : « ${h(d.remarque)} »</p>` : ''}
       ${ev && d.commentaire ? `<div class="commentaire">${h(d.commentaire)}</div>` : ''}
+      ${vueIA(d, prof)}
       <div id="lecteur-${h(d.id)}" style="margin-top:10px"><button class="btn mini" data-action="ecouter" data-id="${h(d.id)}">▶ Réécouter</button>${prof?` <button class="btn mini sombre" data-action="ouvrirEval" data-id="${h(d.id)}">${ev?'Modifier l’évaluation':'Évaluer'}</button>`:''}</div></div>
-    <div class="note-grosse">${ev ? `${fmt(d.total)}<small> / 2</small><div class="petit muted" style="font-weight:400">≈ ${fmt(d.total*10)} / 20</div>` : '<span class="muted" style="font-size:1rem">—</span>'}</div></article>`;
+    <div class="note-grosse">${e ? `${fmt(e.total)}<small> / 2</small><div class="petit muted" style="font-weight:400">≈ ${fmt(e.total*10)} / 20${e.source==='ia'?' · IA':''}</div>` : '<span class="muted" style="font-size:1rem">—</span>'}</div></article>`;
 }
 async function ecouter(id, btn){
   await occupe(btn, async () => {
@@ -451,7 +491,7 @@ async function ecouter(id, btn){
 
 /* progrès */
 function vueProgres(depots, titre){
-  const ev = depots.filter(d => d.total != null).sort((a,b) => new Date(a.date) - new Date(b.date));
+  const ev = depots.map(avecEff).filter(Boolean).sort((a,b) => new Date(a.date) - new Date(b.date));
   if (!ev.length) return `<div class="carte vide"><div class="grand-icone">📈</div><p>${depots.length ? 'Vos exposés n’ont pas encore été évalués.' : 'Aucun exposé évalué pour le moment.'}</p><p class="petit">Vos notes et votre courbe de progrès apparaîtront ici.</p></div>`;
   const totaux = ev.map(d => d.total);
   const m = moy(totaux);
@@ -504,7 +544,7 @@ async function entrer(code, btn){
 }
 async function chargerProf(){
   const [data] = await Promise.all([appel('tableau', { token:S.token }), chargerSujets()]);
-  S.eleves = data.eleves; S.tous = data.depots;
+  S.eleves = data.eleves; S.tous = data.depots; S.iaActive = !!data.iaActive;
 }
 function vueProf(){
   if (S.detail) return vueDetailEleve();
@@ -575,7 +615,7 @@ function vueGlobale(){
   const critClasse = GRILLE.map(c => { const m = moy(evs.map(d => d.notes[c.cle]).filter(x => x != null)); return { ...c, m, r: m == null ? 0 : m / c.max }; });
   const coul = r => r >= .75 ? 'var(--vert)' : r >= .5 ? 'var(--ambre)' : 'var(--rouge)';
   const cartes = actifs.map(e => {
-    const ds = S.tous.filter(d => d.code === e.code), ev = ds.filter(d => d.total != null).sort((a,b) => new Date(a.date) - new Date(b.date));
+    const ds = S.tous.filter(d => d.code === e.code), ev = ds.map(avecEff).filter(Boolean).sort((a,b) => new Date(a.date) - new Date(b.date));
     const att = ds.length - ev.length, m = moy(ev.map(d => d.total)), der = ev[ev.length-1];
     const crit = GRILLE.map(c => { const v = moy(ev.map(d => d.notes[c.cle]).filter(x => x != null)); return `<div title="${c.titre}" style="flex:1"><div class="petit muted" style="font-size:.72rem">${NOMS_COURTS[c.cle].split(' ')[0]}</div><div class="fond" style="height:6px;background:#ece8de;border-radius:9px;overflow:hidden"><i style="display:block;height:100%;width:${v==null?0:v/c.max*100}%;background:${v==null?'transparent':coul(v/c.max)}"></i></div></div>`; }).join('');
     return `<article class="carte" style="cursor:pointer;padding:16px" data-action="detail" data-code="${h(e.code)}">
@@ -591,6 +631,12 @@ function vueGlobale(){
 function vueParametres(){
   return `<div class="pile" style="max-width:640px"><div class="carte"><h3>Code d’accès de l’enseignante</h3><p class="muted petit">Gardez-le pour vous : il ouvre la vue de toute la classe.</p>
       <div class="ligne" style="margin-top:12px"><input type="text" class="code-saisie" id="nouveauMdp" placeholder="Nouveau code (6 caractères min.)" style="flex:1"><button class="btn sombre" data-action="changerMdp">Enregistrer</button></div></div>
+    <div class="carte"><h3>Évaluation automatique (IA)</h3>
+      <p>${S.iaActive ? '<span class="tag vert">Activée</span>' : '<span class="tag ambre">Non activée</span>'}</p>
+      <p class="muted petit">Dès l’envoi d’un exposé, l’IA Gemini de Google le transcrit, propose une note pour chaque critère de la grille et un commentaire. Vous gardez le dernier mot : votre évaluation remplace la sienne.</p>
+      <p class="petit">1. Ouvrez <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> avec votre compte Google.<br>2. Cliquez sur « Create API key », puis copiez la clé.<br>3. Collez-la ci-dessous et enregistrez.</p>
+      <div class="ligne" style="margin-top:10px"><input type="password" id="cleIA" placeholder="Clé API Gemini" autocomplete="off" style="flex:1"><button class="btn sombre" data-action="cleIA">Enregistrer</button></div>
+      ${S.iaActive ? '<button class="btn mini fantome" style="margin-top:8px" data-action="cleIAoff">Désactiver l’IA</button>' : ''}</div>
     <div class="carte"><h3>Sujets</h3><p class="muted">${S.sujets.length} sujets disponibles. ${DEMO ? '' : 'Pour en ajouter ou en modifier, éditez l’onglet « Sujets » de la feuille Google (ID, Thème, Titre, Contexte, Question).'}</p></div>
     <div class="carte"><h3>Où sont les données ?</h3><p class="muted">${DEMO ? 'Mode démonstration : aucune donnée n’est conservée.' : 'Enregistrements audio : dossier Google Drive « Atelier oral – enregistrements » (un sous-dossier par élève). Notes et commentaires : onglet « Depots » de la feuille Google.'}</p></div></div>`;
 }
@@ -616,6 +662,10 @@ function vueEval(d){
         ${!DEMO && d.fichier ? ` <a class="btn mini" href="https://drive.google.com/file/d/${h(d.fichier)}/view" target="_blank" rel="noopener">Ouvrir dans Drive</a>` : ''}</div>
         ${d.duree && d.duree < 180 ? `<div class="alerte ambre" style="margin-top:10px">Exposé court (${fmtDuree(d.duree)}).</div>` : ''}</div>
       ${d.remarque ? `<div class="carte" style="padding:14px 16px"><b>Remarque de l’élève</b><p class="muted">« ${h(d.remarque)} »</p></div>` : ''}
+      <div class="carte" style="padding:14px 16px"><div class="ligne"><b>Proposition de l’IA</b><span class="espace"></span>
+          ${d.ia && d.ia.statut === 'OK' ? `<button class="btn mini sombre" data-action="reprendreIA" data-id="${h(d.id)}">Reprendre cette proposition</button>` : ''}
+          ${S.iaActive ? `<button class="btn mini" data-action="relancerIA" data-id="${h(d.id)}">${d.ia ? '↻ Relancer' : '🤖 Analyser'}</button>` : ''}</div>
+        ${vueIA(d, true) || `<p class="muted petit">${S.iaActive ? 'Pas encore d’analyse automatique pour cet exposé.' : 'Évaluation automatique non activée (onglet Paramètres).'}</p>`}</div>
       <div class="carte" style="padding:14px 16px"><label class="lbl" for="commentaire">Commentaire pour l’élève</label>
         <textarea id="commentaire" rows="6" placeholder="Points forts, points à améliorer, conseil…">${h(S.eval.commentaire)}</textarea>
         ${Object.entries(COMMENTAIRES).map(([g, l]) => `<div class="groupe-puces">${g}</div><div class="puces">${l.map(c => `<button class="puce" data-action="puce" data-t="${h(c)}">${h(c)}</button>`).join('')}</div>`).join('')}</div>
@@ -662,6 +712,10 @@ document.addEventListener('click', async e => {
   else if (a === 'ouvrirEval'){ e.stopPropagation(); ouvrirEval(el.dataset.id); }
   else if (a === 'fermer') fermerModal();
   else if (a === 'note'){ S.eval.notes[el.dataset.cle] = Number(el.dataset.v); el.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('choisi', b === el)); $('#totalEval').textContent = totalEval(); }
+  else if (a === 'reprendreIA'){ const d = S.tous.find(x => x.id === el.dataset.id); if (!d || !d.ia) return; S.eval.notes = { ...d.ia.notes }; $('#commentaire').value = d.ia.commentaire || '';
+    document.querySelectorAll('.pas button').forEach(b => b.classList.toggle('choisi', S.eval.notes[b.dataset.cle] === Number(b.dataset.v))); $('#totalEval').textContent = totalEval(); toast('Proposition reprise : vous pouvez l’ajuster.'); }
+  else if (a === 'relancerIA'){ const id = el.dataset.id; fermerModal(); S.iaEnCours = id; render(); toast('Analyse automatique en cours…'); await lancerIA(id); }
+  else if (a === 'cleIA' || a === 'cleIAoff') await occupe(el, async () => { const r = await appel('definirCleIA', { token:S.token, cle: a === 'cleIA' ? $('#cleIA').value : '' }); S.iaActive = r.iaActive; render(); toast(r.iaActive ? 'Évaluation automatique activée ✓' : 'Évaluation automatique désactivée', 'ok'); });
   else if (a === 'puce'){ const t = $('#commentaire'); t.value = (t.value.trim() ? t.value.trim() + '\n' : '') + el.dataset.t; t.focus(); }
   else if (a === 'enregistrerEval') enregistrerEval(el, el.dataset.suivant === '1');
   else if (a === 'actualiser') await occupe(el, async () => { await chargerProf(); render(); toast('Données actualisées'); });
