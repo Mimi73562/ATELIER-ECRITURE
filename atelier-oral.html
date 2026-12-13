@@ -300,7 +300,7 @@ async function chargerSujets(){
   if (!S.sujets || !S.sujets.length) S.sujets = SUJETS_INTEGRES;
 }
 function vueEleve(){
-  const nbAttente = S.depots.filter(d => d.total == null).length;
+  const nbAttente = S.depots.filter(d => !eff(d)).length;
   const onglets = [['entrainement','S’entraîner'],['enregistrements','Mes exposés' + (S.depots.length ? ` <span class="compteur" style="background:var(--encre2)">${S.depots.length}</span>` : '')],['progres','Mes progrès']];
   const barre = `<nav class="onglets">${onglets.map(([k,l]) => `<button class="onglet ${S.onglet===k?'actif':''}" data-action="onglet" data-v="${k}">${l}</button>`).join('')}</nav>`;
   if (S.onglet === 'enregistrements') return barre + vueMesDepots(nbAttente);
@@ -456,7 +456,7 @@ function vueIA(d, prof){
   if (!d.ia) return '';
   if (d.ia.statut !== 'OK') return prof ? `<div class="alerte rouge petit" style="margin-top:10px">${h(d.ia.statut)}</div>` : '';
   return `<div style="margin-top:10px;border:1px dashed var(--trait);border-radius:12px;padding:10px 14px;background:#fbfaf6">
-    <div class="ligne"><b class="petit">🤖 Évaluation automatique${d.total != null ? '' : ' (provisoire)'}</b><span class="espace"></span><b>${fmt(d.ia.total)} / 2</b></div>
+    <div class="ligne"><b class="petit">🤖 Évaluation par l’IA${d.total != null ? ' (remplacée par la note du professeur)' : ''}</b><span class="espace"></span><b>${fmt(d.ia.total)} / 2</b></div>
     <div class="mini-crit">${GRILLE.map(c => `<span>${NOMS_COURTS[c.cle]} : <b>${fmt(d.ia.notes[c.cle])}</b>/${fmt(c.max)}</span>`).join('')}</div>
     ${d.ia.commentaire ? `<div class="commentaire" style="border-left-color:var(--encre2)">${h(d.ia.commentaire)}</div>` : ''}
     ${d.ia.transcription ? `<details style="margin-top:8px"><summary class="petit" style="cursor:pointer">Voir la transcription</summary><p class="petit" style="white-space:pre-line">${h(d.ia.transcription)}</p></details>` : ''}</div>`;
@@ -466,12 +466,12 @@ function reinitAtelier(){ clearInterval(A.prepTimer); clearInterval(A.tick); if 
 function vueMesDepots(nbAttente){
   if (!S.depots.length) return `<div class="carte vide"><div class="grand-icone">🎙</div><p>Vous n’avez encore envoyé aucun exposé.</p><button class="btn primaire" data-action="onglet" data-v="entrainement">Commencer un entraînement</button></div>`;
   const l = [...S.depots].sort((a,b) => new Date(b.date) - new Date(a.date));
-  return `<div class="pile">${nbAttente ? `<div class="alerte ambre">${nbAttente} exposé${nbAttente>1?'s':''} en attente de la note du professeur.</div>` : ''}${l.map(d => carteDepot(d, false)).join('')}</div>`;
+  return `<div class="pile">${nbAttente ? `<div class="alerte ambre">${nbAttente} exposé${nbAttente>1?'s':''} en attente d’évaluation.</div>` : ''}${l.map(d => carteDepot(d, false)).join('')}</div>`;
 }
 function carteDepot(d, prof){
   const ev = d.total != null, e = eff(d);
   return `<article class="carte depot"><div><div class="ligne"><b class="serif" style="font-size:1.08rem">${d.sujetId?`n° ${h(d.sujetId)} · `:''}${h(d.sujet)}</b></div>
-      <div class="meta"><span>${fmtDateH(d.date)}</span><span>· ${fmtDuree(d.duree)}</span>${ev?'<span class="tag vert">Évalué par le professeur</span>':e?'<span class="tag">Évaluation automatique</span>':'<span class="tag ambre">En attente</span>'}</div>
+      <div class="meta"><span>${fmtDateH(d.date)}</span><span>· ${fmtDuree(d.duree)}</span>${e?'<span class="tag vert">Évalué</span>'+(e.source==='ia'?' <span class="tag">IA</span>':' <span class="tag">Professeur</span>'):'<span class="tag ambre">En attente</span>'}</div>
       ${ev ? `<div class="mini-crit">${GRILLE.map(c => `<span>${NOMS_COURTS[c.cle]} : <b>${fmt(d.notes[c.cle])}</b>/${fmt(c.max)}</span>`).join('')}</div>` : ''}
       ${d.remarque ? `<p class="muted petit" style="margin-top:8px">${prof?'Remarque de l’élève':'Ma remarque'} : « ${h(d.remarque)} »</p>` : ''}
       ${ev && d.commentaire ? `<div class="commentaire">${h(d.commentaire)}</div>` : ''}
@@ -548,8 +548,8 @@ async function chargerProf(){
 }
 function vueProf(){
   if (S.detail) return vueDetailEleve();
-  const attente = S.tous.filter(d => d.total == null).sort((a,b) => new Date(a.date) - new Date(b.date));
-  const ev = S.tous.filter(d => d.total != null);
+  const attente = S.tous.filter(d => !eff(d)).sort((a,b) => new Date(a.date) - new Date(b.date));
+  const ev = S.tous.map(avecEff).filter(Boolean);
   const onglets = [['global','Vue globale'], ['aevaluer', 'À évaluer' + (attente.length ? ` <span class="compteur">${attente.length}</span>` : '')], ['depots','Tous les exposés'], ['eleves','Gestion des élèves'], ['parametres','Paramètres']];
   const stats = `<div class="stats" style="margin-bottom:18px">
     <div class="stat"><div class="val">${S.eleves.filter(e => e.actif).length}</div><div class="lib">élèves actifs</div></div>
@@ -569,18 +569,18 @@ function vueProf(){
 function vueTousDepots(){
   const classes = [...new Set(S.eleves.map(e => e.classe).filter(Boolean))].sort();
   const q = S.pf.q.trim().toLowerCase();
-  const l = S.tous.filter(d => (!S.pf.classe || d.classe === S.pf.classe) && (!S.pf.statut || (S.pf.statut === 'ev' ? d.total != null : d.total == null)) && (!q || (d.nom + ' ' + d.sujet).toLowerCase().includes(q)))
+  const l = S.tous.filter(d => (!S.pf.classe || d.classe === S.pf.classe) && (!S.pf.statut || (S.pf.statut === 'ev' ? !!eff(d) : !eff(d))) && (!q || (d.nom + ' ' + d.sujet).toLowerCase().includes(q)))
     .sort((a,b) => new Date(b.date) - new Date(a.date));
   return `<div class="carte"><div class="filtres"><input type="search" id="pfq" placeholder="Élève ou sujet…" value="${h(S.pf.q)}">
       <select id="pfclasse"><option value="">Toutes les classes</option>${classes.map(c => `<option ${S.pf.classe===c?'selected':''}>${h(c)}</option>`).join('')}</select>
       <select id="pfstatut"><option value="">Tous les statuts</option><option value="att" ${S.pf.statut==='att'?'selected':''}>En attente</option><option value="ev" ${S.pf.statut==='ev'?'selected':''}>Évalués</option></select></div>
     <div class="defile"><table class="table"><thead><tr><th>Date</th><th>Élève</th><th>Classe</th><th>Sujet</th><th>Durée</th><th>Note /2</th><th></th></tr></thead><tbody>
-    ${l.map(d => `<tr class="clic" data-action="ouvrirEval" data-id="${h(d.id)}"><td>${fmtDateH(d.date)}</td><td><b>${h(d.nom)}</b></td><td>${h(d.classe)}</td><td>${d.sujetId?`<span class="muted">n° ${h(d.sujetId)}</span> `:''}${h(d.sujet)}</td><td>${d.duree?mmss(d.duree):'–'}</td><td><b>${fmt(d.total)}</b></td><td>${d.total!=null?'<span class="tag vert">Évalué</span>':'<span class="tag ambre">À évaluer</span>'}</td></tr>`).join('') || `<tr><td colspan="7" class="vide">Aucun exposé.</td></tr>`}
+    ${l.map(d => `<tr class="clic" data-action="ouvrirEval" data-id="${h(d.id)}"><td>${fmtDateH(d.date)}</td><td><b>${h(d.nom)}</b></td><td>${h(d.classe)}</td><td>${d.sujetId?`<span class="muted">n° ${h(d.sujetId)}</span> `:''}${h(d.sujet)}</td><td>${d.duree?mmss(d.duree):'–'}</td><td><b>${fmt(eff(d)&&eff(d).total)}</b></td><td>${eff(d)?'<span class="tag vert">Évalué</span>'+(eff(d).source==='ia'?' <span class="tag">IA</span>':''):'<span class="tag ambre">À évaluer</span>'}</td></tr>`).join('') || `<tr><td colspan="7" class="vide">Aucun exposé.</td></tr>`}
     </tbody></table></div></div>`;
 }
 function vueEleves(){
   const lignes = [...S.eleves].sort((a,b) => (a.classe + a.nom).localeCompare(b.classe + b.nom, 'fr')).map(e => {
-    const ds = S.tous.filter(d => d.code === e.code), ev = ds.filter(d => d.total != null);
+    const ds = S.tous.filter(d => d.code === e.code), ev = ds.map(avecEff).filter(Boolean);
     const der = ds.map(d => d.date).sort().pop();
     return `<tr class="clic" data-action="detail" data-code="${h(e.code)}" style="${e.actif?'':'opacity:.5'}"><td class="code">${h(e.code)}</td><td><b>${h(e.nom)}</b></td><td>${h(e.classe)}</td><td>${h(e.niveau)}</td><td>${ds.length}</td><td>${ds.length - ev.length || ''}</td><td><b>${fmt(moy(ev.map(d => d.total)))}</b></td><td>${der?fmtDate(der):'–'}</td>
       <td><button class="btn mini" data-action="basculer" data-code="${h(e.code)}">${e.actif?'Désactiver':'Réactiver'}</button></td></tr>`; }).join('');
@@ -611,7 +611,7 @@ function sparkline(ev){
 }
 function vueGlobale(){
   const actifs = S.eleves.filter(e => e.actif).sort((a,b) => a.code.localeCompare(b.code));
-  const evs = S.tous.filter(d => d.total != null);
+  const evs = S.tous.map(avecEff).filter(Boolean);
   const critClasse = GRILLE.map(c => { const m = moy(evs.map(d => d.notes[c.cle]).filter(x => x != null)); return { ...c, m, r: m == null ? 0 : m / c.max }; });
   const coul = r => r >= .75 ? 'var(--vert)' : r >= .5 ? 'var(--ambre)' : 'var(--rouge)';
   const cartes = actifs.map(e => {
@@ -654,7 +654,7 @@ function ouvrirEval(id){
 function fermerModal(){ const v = $('#voile'); if (v){ v.remove(); document.body.style.overflow = ''; } }
 function vueEval(d){
   const s = sujetParId(d.sujetId);
-  const autres = S.tous.filter(x => x.total == null && x.id !== d.id).length;
+  const autres = S.tous.filter(x => !eff(x) && x.id !== d.id).length;
   return `<div class="modal-tete"><div><div class="muted petit">${h(d.nom)} · ${h(d.classe)} · ${fmtDateH(d.date)} · ${fmtDuree(d.duree)}</div><h3 style="margin-top:4px">${d.sujetId?`n° ${h(d.sujetId)} · `:''}${h(d.sujet)}</h3></div><button class="btn mini fermer" data-action="fermer">✕</button></div>
   <div class="modal-corps eval"><div class="pile">
       ${s ? `<div class="carte sujet-carte" style="padding:14px 16px"><p class="contexte" style="margin-top:0">${h(s.contexte)}</p><p class="serif" style="font-weight:600">${h(s.question)}</p></div>` : ''}
@@ -686,7 +686,7 @@ async function enregistrerEval(btn, suivant){
     const d = S.tous.find(x => x.id === S.eval.id);
     Object.assign(d, { notes:{ ...n }, total:r.total, commentaire, evalueLe:r.evalueLe, statut:'Évalué' });
     toast('Évaluation enregistrée ✓', 'ok');
-    const prochain = suivant && S.tous.filter(x => x.total == null).sort((a,b) => new Date(a.date) - new Date(b.date))[0];
+    const prochain = suivant && S.tous.filter(x => !eff(x)).sort((a,b) => new Date(a.date) - new Date(b.date))[0];
     render();
     if (prochain) ouvrirEval(prochain.id); else fermerModal();
   });
