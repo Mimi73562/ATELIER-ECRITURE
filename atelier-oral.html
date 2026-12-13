@@ -252,7 +252,7 @@ function render(){
 }
 function entete(){
   let droite = '';
-  if (S.role === 'eleve') droite = `<span class="nom-entete">${h(S.eleve.nom)}</span><select id="niveauEleve" title="Mon niveau" style="width:auto;padding:5px 8px;font-size:.85rem">${['B2 / C1','C1 / B2'].map(n => `<option ${S.eleve.niveau===n?'selected':''}>${n}</option>`).join('')}</select><button class="btn fantome mini" data-action="deconnexion">Se déconnecter</button>`;
+  if (S.role === 'eleve') droite = `<span class="nom-entete">${h(S.eleve.nom)}</span><select id="niveauEleve" title="Mon niveau" style="width:auto;padding:5px 8px;font-size:.85rem;color:#1d2740;background:#fff">${['B2 / C1','C1 / B2'].map(n => `<option ${S.eleve.niveau===n?'selected':''}>${n}</option>`).join('')}</select><button class="btn fantome mini" data-action="deconnexion">Se déconnecter</button>`;
   if (S.role === 'prof') droite = `<span class="nom-entete">Espace enseignante</span><button class="btn fantome mini" data-action="deconnexion">Se déconnecter</button>`;
   return `<header class="entete"><div class="conteneur"><div class="logo">É</div><div><div class="titre">Atelier d’expression orale</div><div class="sous">Concours national de français · B2–C1</div></div><div class="droite">${droite}</div></div></header>`;
 }
