@@ -331,13 +331,28 @@ function vueChoix(){
       <div class="filtres"><input type="search" id="q" placeholder="Rechercher (mot-clé)…" value="${h(S.filtre.q)}"><select id="theme"><option value="">Tous les thèmes</option>${themes.map(t => `<option ${S.filtre.theme===t?'selected':''}>${h(t)}</option>`).join('')}</select></div>
       <ol class="liste-sujets" id="listeSujets">${listeSujets(faits)}</ol></section></div>`;
 }
+function vueSujetsProf(){
+  const themes = [...new Set(S.sujets.map(s => s.theme))];
+  return `<section class="carte"><div class="ligne" style="margin-bottom:12px"><h2>Liste des sujets</h2><span class="espace"></span><span class="tag">${S.sujets.length} sujets</span></div>
+    <div class="filtres"><input type="search" id="q" placeholder="Rechercher (mot-clé)…" value="${h(S.filtre.q)}"><select id="theme"><option value="">Tous les thèmes</option>${themes.map(t => `<option ${S.filtre.theme===t?'selected':''}>${h(t)}</option>`).join('')}</select></div>
+    <ol class="liste-sujets" id="listeSujets">${listeSujets()}</ol></section>`;
+}
 function listeSujets(faits){
+  if (S.role === 'prof') return listeSujetsProf();
   faits = faits || new Set(S.depots.map(d => String(d.sujetId)));
   const q = S.filtre.q.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
   const l = S.sujets.filter(s => (!S.filtre.theme || s.theme === S.filtre.theme) &&
     (!q || (s.titre + ' ' + s.question + ' ' + s.contexte).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q)));
   if (!l.length) return `<li class="vide">Aucun sujet ne correspond.</li>`;
   return l.map(s => `<li class="item-sujet ${faits.has(String(s.id))?'fait':''}" data-action="choisir" data-id="${h(s.id)}"><span class="num">${h(s.id)}</span><div><b>${h(s.titre)}</b><div class="q">${h(s.question)}</div><div style="margin-top:6px"><span class="tag">${h(s.theme)}</span></div></div>${faits.has(String(s.id))?'<span class="ok" title="Déjà travaillé">✓</span>':''}</li>`).join('');
+}
+function listeSujetsProf(){
+  const q = S.filtre.q.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const l = S.sujets.filter(s => (!S.filtre.theme || s.theme === S.filtre.theme) &&
+    (!q || (s.titre + ' ' + s.question + ' ' + s.contexte).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q)));
+  if (!l.length) return `<li class="vide">Aucun sujet ne correspond.</li>`;
+  return l.map(s => { const n = new Set((S.tous||[]).filter(d => String(d.sujetId) === String(s.id)).map(d => d.code || d.nom)).size;
+    return `<li class="item-sujet" style="cursor:default"><span class="num">${h(s.id)}</span><div><b>${h(s.titre)}</b>${s.contexte ? `<div class="muted petit" style="margin-top:4px">${h(s.contexte)}</div>` : ''}<div class="q">${h(s.question)}</div><div style="margin-top:6px"><span class="tag">${h(s.theme)}</span>${n ? ` <span class="tag vert">${n} élève${n>1?'s':''}</span>` : ''}</div></div></li>`; }).join('');
 }
 function vueSujet(s){
   return `<section class="carte sujet-carte"><div class="ligne"><span class="tag accent">Sujet n° ${h(s.id)}</span><span class="tag">${h(s.theme)}</span><span class="espace"></span>
@@ -570,7 +585,7 @@ function vueProf(){
   if (S.detail) return vueDetailEleve();
   const attente = S.tous.filter(d => !eff(d)).sort((a,b) => new Date(a.date) - new Date(b.date));
   const ev = S.tous.map(avecEff).filter(Boolean);
-  const onglets = [['global','Vue globale'], ['aevaluer', 'À évaluer' + (attente.length ? ` <span class="compteur">${attente.length}</span>` : '')], ['depots','Tous les exposés'], ['eleves','Gestion des élèves'], ['parametres','Paramètres']];
+  const onglets = [['global','Vue globale'], ['aevaluer', 'À évaluer' + (attente.length ? ` <span class="compteur">${attente.length}</span>` : '')], ['depots','Tous les exposés'], ['sujets','Sujets (' + S.sujets.length + ')'], ['eleves','Gestion des élèves'], ['parametres','Paramètres']];
   const stats = `<div class="stats" style="margin-bottom:18px">
     <div class="stat"><div class="val">${S.eleves.filter(e => e.actif).length}</div><div class="lib">élèves actifs</div></div>
     <div class="stat"><div class="val">${S.tous.length}</div><div class="lib">exposés reçus</div></div>
@@ -582,6 +597,7 @@ function vueProf(){
   else if (S.onglet === 'eleves') c = vueEleves();
   else if (S.onglet === 'parametres') c = vueParametres();
   else if (S.onglet === 'global') c = vueGlobale();
+  else if (S.onglet === 'sujets') c = vueSujetsProf();
   else c = attente.length ? `<div class="pile">${attente.map(d => `<div class="carte a-evaluer"><div class="info"><b>${h(d.nom)}</b> <span class="tag">${h(d.classe)}</span><div class="serif" style="margin-top:4px">${d.sujetId?`n° ${h(d.sujetId)} · `:''}${h(d.sujet)}</div><div class="muted petit">${fmtDateH(d.date)} · ${fmtDuree(d.duree)}${d.remarque?' · 💬 remarque':''}</div></div><button class="btn primaire" data-action="ouvrirEval" data-id="${h(d.id)}">Évaluer</button></div>`).join('')}</div>`
       : `<div class="carte vide"><div class="grand-icone">✅</div><p>Tous les exposés reçus ont été évalués.</p></div>`;
   return stats + barre + c;
