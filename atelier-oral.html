@@ -179,21 +179,32 @@ const GRILLE = [
     'Prononciation correcte, intonation et accentuation appropriées, aisance et fluidité.'] }
 ];
 const SOUS = [
-  { cle:'position', crit:'Argumentation', max:0.25, titre:'Prise de position et problématique', desc:'Position nette sur la question posée ; problématique dégagée à partir du sujet.' },
-  { cle:'arguments', crit:'Argumentation', max:0.5, titre:'Arguments, exemples et formules d’opinion', desc:'Arguments pertinents et hiérarchisés, illustrés d’exemples précis ; formules variées exprimant l’opinion.' },
-  { cle:'structure', crit:'Argumentation', max:0.25, titre:'Structure et connecteurs', desc:'Introduction (amorce, problématique, plan), développement suivi, conclusion ; connecteurs logiques appropriés.' },
-  { cle:'syntaxe', crit:'LangueVocab', max:0.25, titre:'Syntaxe', desc:'Règles syntaxiques et catégories grammaticales maîtrisées ; constructions appropriées et diversifiées.' },
-  { cle:'vocabulaire', crit:'LangueVocab', max:0.25, titre:'Vocabulaire', desc:'Lexique riche, précis et varié (synonymes, paraphrase, reformulation), sans répétitions.' },
-  { cle:'prononciation', crit:'Prononciation', max:0.25, titre:'Prononciation', desc:'Sons corrects : voyelles, nasales, liaisons, finales muettes.' },
-  { cle:'fluidite', crit:'Prononciation', max:0.25, titre:'Intonation, accentuation et fluidité', desc:'Intonation et accentuation appropriées, aisance, débit régulier, peu d’hésitations.' }
+  { cle:'introduction', crit:'Argumentation', max:0.125, titre:'Introduction', desc:'Amorce, présentation du sujet et problématique fidèle à la question posée.' },
+  { cle:'plan', crit:'Argumentation', max:0.125, titre:'Plan annoncé et suivi', desc:'Plan clairement annoncé puis réellement suivi, avec des transitions.' },
+  { cle:'position', crit:'Argumentation', max:0.125, titre:'Prise de position', desc:'Opinion nette sur la question posée, cohérente du début à la fin.' },
+  { cle:'arguments', crit:'Argumentation', max:0.125, titre:'Pertinence des arguments', desc:'Au moins deux arguments pertinents, en rapport direct avec la question.' },
+  { cle:'developpement', crit:'Argumentation', max:0.125, titre:'Développement des arguments', desc:'Arguments expliqués, hiérarchisés, pas seulement énumérés.' },
+  { cle:'exemples', crit:'Argumentation', max:0.125, titre:'Exemples précis', desc:'Exemples concrets et variés qui illustrent chaque argument.' },
+  { cle:'nuance', crit:'Argumentation', max:0.125, titre:'Nuance et connecteurs', desc:'Concession ou point de vue opposé ; connecteurs logiques variés et justes.' },
+  { cle:'conclusion', crit:'Argumentation', max:0.125, titre:'Conclusion', desc:'Bilan qui répond à la problématique, et ouverture.' },
+  { cle:'correction', crit:'LangueVocab', max:0.125, titre:'Correction grammaticale', desc:'Accords, conjugaisons, articles, prépositions, négation : erreurs rares.' },
+  { cle:'structures', crit:'LangueVocab', max:0.125, titre:'Variété des structures', desc:'Subordonnées, subjonctif, hypothèse, tournures nominales ou passives.' },
+  { cle:'lexique', crit:'LangueVocab', max:0.125, titre:'Richesse et précision du lexique', desc:'Vocabulaire précis et spécifique au thème, registre adapté.' },
+  { cle:'reformulation', crit:'LangueVocab', max:0.125, titre:'Reformulation, pas de répétitions', desc:'Synonymes, paraphrases, formules d’opinion variées.' },
+  { cle:'phonemes', crit:'Prononciation', max:0.125, titre:'Sons (voyelles, nasales)', desc:'Voyelles, nasales, u/ou, é/è, r prononcés correctement.' },
+  { cle:'liaisons', crit:'Prononciation', max:0.125, titre:'Liaisons et finales', desc:'Liaisons, enchaînements et finales muettes corrects.' },
+  { cle:'intonation', crit:'Prononciation', max:0.125, titre:'Intonation et accentuation', desc:'Intonation expressive, rythme et accentuation du français.' },
+  { cle:'fluidite', crit:'Prononciation', max:0.125, titre:'Aisance et fluidité', desc:'Débit régulier, peu d’hésitations, parole libre (ni lue ni récitée), temps respecté.' }
 ];
 const pasDe = max => Array.from({ length: Math.round(max * 8) + 1 }, (_, i) => i / 8);
 const sommes = det => { const n = { Argumentation:0, LangueVocab:0, Prononciation:0 }; SOUS.forEach(c => { n[c.crit] += det[c.cle].note; }); return n; };
+const detValide = det => !!det && SOUS.every(c => det[c.cle] && det[c.cle].note != null);
+const marque = (x, c) => x.note >= c.max ? '<b style="color:var(--vert)">✓ Acquis</b>' : '<b style="color:var(--rouge)">✗ Non acquis</b>';
 function vueDetail(det, titre){
-  if (!det) return '';
+  if (!detValide(det)) return '';
   return `<details style="margin-top:8px"${titre ? '' : ' open'}><summary class="petit" style="cursor:pointer;font-weight:600">${titre || 'Détail de la note'}</summary>
     <table class="table" style="margin-top:6px;font-size:.86rem"><tbody>${GRILLE.map(g => `<tr><td colspan="3" style="background:#f3f0e8;font-weight:700;padding:6px 10px">${g.titre} <span class="muted" style="font-weight:400">· ${fmt(SOUS.filter(c => c.crit === g.cle).reduce((t,c) => t + ((det[c.cle]||{}).note||0), 0))} / ${fmt(g.max)}</span></td></tr>` +
-      SOUS.filter(c => c.crit === g.cle).map(c => { const x = det[c.cle] || {}; return `<tr><td style="width:34%">${c.titre}</td><td style="width:70px;white-space:nowrap"><b>${fmt(x.note)}</b> / ${fmt(c.max)}</td><td class="muted">${h(x.justification || '')}</td></tr>`; }).join('')).join('')}</tbody></table></details>`;
+      SOUS.filter(c => c.crit === g.cle).map(c => { const x = det[c.cle] || {}; return `<tr><td style="width:34%">${c.titre}</td><td style="width:110px;white-space:nowrap">${marque(x, c)}</td><td class="muted">${h(x.justification || '')}</td></tr>`; }).join('')).join('')}</tbody></table></details>`;
 }
 const NOMS_COURTS = { Argumentation:'Argumentation', LangueVocab:'Syntaxe & vocabulaire', Prononciation:'Prononciation & fluidité' };
 
@@ -518,7 +529,7 @@ function vueProgres(depots, titre){
   if (ev.length >= 4){ const k = Math.floor(ev.length/2); const d = moy(totaux.slice(-k)) - moy(totaux.slice(0,k));
     tendance = d > 0.05 ? `<span class="tag vert">↗ en progrès (+${fmt(d)})</span>` : d < -0.05 ? `<span class="tag rouge">↘ en baisse (${fmt(d)})</span>` : `<span class="tag">→ stable</span>`; }
   const crit = GRILLE.map(c => ({ ...c, m: moy(ev.map(d => d.notes[c.cle]).filter(x => x != null)) })).map(c => ({ ...c, ratio: c.m / c.max }));
-  const avecDet = ev.filter(d => d.detailEff);
+  const avecDet = ev.filter(d => detValide(d.detailEff));
   const sousM = SOUS.map(c => { const m = moy(avecDet.map(d => (d.detailEff[c.cle]||{}).note).filter(x => x != null)); return { ...c, m, ratio: m == null ? null : m / c.max }; }).filter(c => c.m != null);
   const tri = (sousM.length ? [...sousM] : [...crit]).sort((a,b) => a.ratio - b.ratio);
   const durees = depots.map(d => d.duree).filter(x => x);
@@ -531,7 +542,7 @@ function vueProgres(depots, titre){
       <div class="stat"><div class="val">${durees.length ? mmss(moy(durees)) : '–'}</div><div class="lib">durée moyenne</div></div></div>
     <div class="carte"><div class="ligne"><h3>Évolution de la note</h3><span class="espace"></span>${tendance}</div>${graphique(ev)}</div>
     <div class="deux"><div class="carte"><h3>Par critère</h3>${crit.map(c => `<div class="crit-barre"><div class="haut"><span><b>${c.titre}</b></span><b>${fmt(c.m)} / ${fmt(c.max)}</b></div><div class="fond"><i style="width:${c.ratio*100}%;background:${couleur(c.ratio)}"></i></div></div>` +
-        sousM.filter(x => x.crit === c.cle).map(x => `<div class="crit-barre" style="margin-left:16px"><div class="haut petit"><span>${x.titre}</span><span>${fmt(x.m)} / ${fmt(x.max)}</span></div><div class="fond" style="height:6px"><i style="width:${x.ratio*100}%;background:${couleur(x.ratio)}"></i></div></div>`).join('')).join('')}
+        sousM.filter(x => x.crit === c.cle).map(x => `<div class="crit-barre" style="margin-left:16px"><div class="haut petit"><span>${x.titre}</span><span>acquis ${Math.round(x.ratio*100)} %</span></div><div class="fond" style="height:6px"><i style="width:${x.ratio*100}%;background:${couleur(x.ratio)}"></i></div></div>`).join('')).join('')}
         ${sousM.length ? `<p class="muted petit">Détail calculé sur ${avecDet.length} exposé${avecDet.length>1?'s':''} noté${avecDet.length>1?'s':''} avec la grille détaillée.</p>` : ''}</div>
       <div class="carte"><h3>Bilan</h3><p style="margin-top:10px">💪 <b>Point fort</b> : ${tri[tri.length-1].titre.toLowerCase()}.</p>
         ${tri[0].ratio < 1 ? `<p>🎯 <b>À travailler en priorité</b> : ${tri[0].titre.toLowerCase()}.</p>` : ''}
@@ -667,7 +678,7 @@ function vueParametres(){
 /* évaluation */
 function ouvrirEval(id){
   const d = S.tous.find(x => x.id === id); if (!d) return;
-  S.eval = { id, det: d.detail ? JSON.parse(JSON.stringify(d.detail)) : {}, commentaire:d.commentaire || '' };
+  S.eval = { id, det: detValide(d.detail) ? JSON.parse(JSON.stringify(d.detail)) : {}, commentaire:d.commentaire || '' };
   fermerModal();
   const voile = document.createElement('div'); voile.className = 'voile'; voile.id = 'voile';
   voile.innerHTML = `<div class="modal">${vueEval(d)}</div>`;
@@ -696,7 +707,7 @@ function vueEval(d){
       ${GRILLE.map(g => `<div class="critere"><div class="tete"><b>${g.titre}</b><span class="petit"><b id="st-${g.cle}">${sousTotal(g.cle)}</b> / ${fmt(g.max)} pt</span></div>
         ${SOUS.filter(c => c.crit === g.cle).map(c => `<div style="margin-top:10px"><div class="ligne"><span style="font-weight:600;font-size:.92rem">${c.titre}</span><span class="espace"></span><span class="muted petit">/ ${fmt(c.max)}</span></div>
           <div class="muted petit" style="margin:2px 0 6px">${c.desc}</div>
-          <div class="pas">${pasDe(c.max).map(p => `<button data-action="note" data-cle="${c.cle}" data-v="${p}" class="${(S.eval.det[c.cle]||{}).note===p?'choisi':''}">${fmt(p)}</button>`).join('')}</div></div>`).join('')}</div>`).join('')}
+          <div class="pas">${pasDe(c.max).map(p => `<button data-action="note" data-cle="${c.cle}" data-v="${p}" class="${(S.eval.det[c.cle]||{}).note===p?'choisi':''}">${p === 0 ? '✗ Non acquis' : p === c.max ? '✓ Acquis (' + fmt(p) + ')' : fmt(p)}</button>`).join('')}</div></div>`).join('')}</div>`).join('')}
       <div class="total-eval"><span>Total</span><span><span class="val" id="totalEval">${totalEval()}</span> / 2</span></div>
       <div class="ligne"><button class="btn primaire" data-action="enregistrerEval" data-suivant="0">Enregistrer</button>${autres ? `<button class="btn sombre" data-action="enregistrerEval" data-suivant="1">Enregistrer et suivant →</button>` : ''}</div>
     </div></div>`;
@@ -707,7 +718,7 @@ function totalEval(){ return detComplet() ? fmt(SOUS.reduce((t,c) => t + S.eval.
 function majTotaux(){ GRILLE.forEach(g => { const e = document.getElementById('st-' + g.cle); if (e) e.textContent = sousTotal(g.cle); }); $('#totalEval').textContent = totalEval();
   document.querySelectorAll('.pas button').forEach(b => b.classList.toggle('choisi', (S.eval.det[b.dataset.cle]||{}).note === Number(b.dataset.v))); }
 async function enregistrerEval(btn, suivant){
-  if (!detComplet()){ toast('Attribuez une note à chacun des 7 sous-critères.', 'erreur'); return; }
+  if (!detComplet()){ toast('Indiquez « acquis » ou « non acquis » pour chacun des 16 items.', 'erreur'); return; }
   const det = S.eval.det, n = sommes(det);
   const commentaire = $('#commentaire').value.trim();
   await occupe(btn, async () => {
@@ -741,7 +752,7 @@ document.addEventListener('click', async e => {
   else if (a === 'ouvrirEval'){ e.stopPropagation(); ouvrirEval(el.dataset.id); }
   else if (a === 'fermer') fermerModal();
   else if (a === 'note'){ const k = el.dataset.cle; S.eval.det[k] = { ...(S.eval.det[k] || {}), note:Number(el.dataset.v) }; majTotaux(); }
-  else if (a === 'reprendreIA'){ const d = S.tous.find(x => x.id === el.dataset.id); if (!d || !d.ia) return; if (!d.ia.detail){ toast('Cette analyse date d’avant la grille détaillée : cliquez sur « Relancer ».', 'erreur'); return; }
+  else if (a === 'reprendreIA'){ const d = S.tous.find(x => x.id === el.dataset.id); if (!d || !d.ia) return; if (!detValide(d.ia.detail)){ toast('Cette analyse date d’avant la nouvelle grille : cliquez sur « Relancer ».', 'erreur'); return; }
     S.eval.det = JSON.parse(JSON.stringify(d.ia.detail)); $('#commentaire').value = d.ia.commentaire || ''; majTotaux(); toast('Proposition reprise : vous pouvez l’ajuster.'); }
   else if (a === 'relancerIA'){ const id = el.dataset.id; fermerModal(); S.iaEnCours = id; render(); toast('Analyse automatique en cours…'); await lancerIA(id); }
   else if (a === 'cleIA' || a === 'cleIAoff') await occupe(el, async () => { const r = await appel('definirCleIA', { token:S.token, cle: a === 'cleIA' ? $('#cleIA').value : '' }); S.iaActive = r.iaActive; render(); toast(r.iaActive ? 'Évaluation automatique activée ✓' : 'Évaluation automatique désactivée', 'ok'); });
