@@ -196,10 +196,10 @@ const SOUS = [
   { cle:'intonation', crit:'Prononciation', max:0.125, titre:'Intonation et accentuation', desc:'Intonation expressive, rythme et accentuation du français.' },
   { cle:'fluidite', crit:'Prononciation', max:0.125, titre:'Aisance et fluidité', desc:'Débit régulier, peu d’hésitations, parole libre (ni lue ni récitée), temps respecté.' }
 ];
-const pasDe = max => Array.from({ length: Math.round(max * 8) + 1 }, (_, i) => i / 8);
+const pasDe = max => Array.from({ length: Math.round(max * 40) + 1 }, (_, i) => Math.round(i * 25) / 1000);
 const sommes = det => { const n = { Argumentation:0, LangueVocab:0, Prononciation:0 }; SOUS.forEach(c => { n[c.crit] += det[c.cle].note; }); return n; };
 const detValide = det => !!det && SOUS.every(c => det[c.cle] && det[c.cle].note != null);
-const marque = (x, c) => x.note >= c.max ? '<b style="color:var(--vert)">✓ Acquis</b>' : '<b style="color:var(--rouge)">✗ Non acquis</b>';
+const marque = (x, c) => { const r = x.note / c.max; return `<b style="color:${r >= 0.99 ? 'var(--vert)' : r >= 0.6 ? 'var(--ambre)' : 'var(--rouge)'}">${fmt(x.note)}</b> / ${fmt(c.max)}`; };
 function vueDetail(det, titre){
   if (!detValide(det)) return '';
   return `<details style="margin-top:8px"${titre ? '' : ' open'}><summary class="petit" style="cursor:pointer;font-weight:600">${titre || 'Détail de la note'}</summary>
@@ -542,7 +542,7 @@ function vueProgres(depots, titre){
       <div class="stat"><div class="val">${durees.length ? mmss(moy(durees)) : '–'}</div><div class="lib">durée moyenne</div></div></div>
     <div class="carte"><div class="ligne"><h3>Évolution de la note</h3><span class="espace"></span>${tendance}</div>${graphique(ev)}</div>
     <div class="deux"><div class="carte"><h3>Par critère</h3>${crit.map(c => `<div class="crit-barre"><div class="haut"><span><b>${c.titre}</b></span><b>${fmt(c.m)} / ${fmt(c.max)}</b></div><div class="fond"><i style="width:${c.ratio*100}%;background:${couleur(c.ratio)}"></i></div></div>` +
-        sousM.filter(x => x.crit === c.cle).map(x => `<div class="crit-barre" style="margin-left:16px"><div class="haut petit"><span>${x.titre}</span><span>acquis ${Math.round(x.ratio*100)} %</span></div><div class="fond" style="height:6px"><i style="width:${x.ratio*100}%;background:${couleur(x.ratio)}"></i></div></div>`).join('')).join('')}
+        sousM.filter(x => x.crit === c.cle).map(x => `<div class="crit-barre" style="margin-left:16px"><div class="haut petit"><span>${x.titre}</span><span>${fmt(x.m)} / ${fmt(x.max)}</span></div><div class="fond" style="height:6px"><i style="width:${x.ratio*100}%;background:${couleur(x.ratio)}"></i></div></div>`).join('')).join('')}
         ${sousM.length ? `<p class="muted petit">Détail calculé sur ${avecDet.length} exposé${avecDet.length>1?'s':''} noté${avecDet.length>1?'s':''} avec la grille détaillée.</p>` : ''}</div>
       <div class="carte"><h3>Bilan</h3><p style="margin-top:10px">💪 <b>Point fort</b> : ${tri[tri.length-1].titre.toLowerCase()}.</p>
         ${tri[0].ratio < 1 ? `<p>🎯 <b>À travailler en priorité</b> : ${tri[0].titre.toLowerCase()}.</p>` : ''}
@@ -707,7 +707,7 @@ function vueEval(d){
       ${GRILLE.map(g => `<div class="critere"><div class="tete"><b>${g.titre}</b><span class="petit"><b id="st-${g.cle}">${sousTotal(g.cle)}</b> / ${fmt(g.max)} pt</span></div>
         ${SOUS.filter(c => c.crit === g.cle).map(c => `<div style="margin-top:10px"><div class="ligne"><span style="font-weight:600;font-size:.92rem">${c.titre}</span><span class="espace"></span><span class="muted petit">/ ${fmt(c.max)}</span></div>
           <div class="muted petit" style="margin:2px 0 6px">${c.desc}</div>
-          <div class="pas">${pasDe(c.max).map(p => `<button data-action="note" data-cle="${c.cle}" data-v="${p}" class="${(S.eval.det[c.cle]||{}).note===p?'choisi':''}">${p === 0 ? '✗ Non acquis' : p === c.max ? '✓ Acquis (' + fmt(p) + ')' : fmt(p)}</button>`).join('')}</div></div>`).join('')}</div>`).join('')}
+          <div class="pas">${pasDe(c.max).map(p => `<button data-action="note" data-cle="${c.cle}" data-v="${p}" class="${(S.eval.det[c.cle]||{}).note===p?'choisi':''}">${fmt(p)}</button>`).join('')}</div></div>`).join('')}</div>`).join('')}
       <div class="total-eval"><span>Total</span><span><span class="val" id="totalEval">${totalEval()}</span> / 2</span></div>
       <div class="ligne"><button class="btn primaire" data-action="enregistrerEval" data-suivant="0">Enregistrer</button>${autres ? `<button class="btn sombre" data-action="enregistrerEval" data-suivant="1">Enregistrer et suivant →</button>` : ''}</div>
     </div></div>`;
@@ -718,7 +718,7 @@ function totalEval(){ return detComplet() ? fmt(SOUS.reduce((t,c) => t + S.eval.
 function majTotaux(){ GRILLE.forEach(g => { const e = document.getElementById('st-' + g.cle); if (e) e.textContent = sousTotal(g.cle); }); $('#totalEval').textContent = totalEval();
   document.querySelectorAll('.pas button').forEach(b => b.classList.toggle('choisi', (S.eval.det[b.dataset.cle]||{}).note === Number(b.dataset.v))); }
 async function enregistrerEval(btn, suivant){
-  if (!detComplet()){ toast('Indiquez « acquis » ou « non acquis » pour chacun des 16 items.', 'erreur'); return; }
+  if (!detComplet()){ toast('Attribuez une note à chacun des 16 items.', 'erreur'); return; }
   const det = S.eval.det, n = sommes(det);
   const commentaire = $('#commentaire').value.trim();
   await occupe(btn, async () => {
